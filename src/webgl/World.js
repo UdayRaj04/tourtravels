@@ -30,18 +30,43 @@ export class World {
     this.animate();
   }
 
+  /** Returns true when running in a portrait / narrow-phone viewport */
+  isMobile() {
+    return window.innerWidth < 768;
+  }
+
+  /** Camera settings for the opening shot, adjusted per viewport */
+  getMobileCamDefaults() {
+    if (this.isMobile()) {
+      // Wider FOV fills the narrow portrait screen; pull camera back & raise it
+      // so the terrain centre stays visible rather than being cut off
+      return {
+        fov: 82,
+        pos: new THREE.Vector3(0, 12, 22),
+        look: new THREE.Vector3(0, 6, -18),
+      };
+    }
+    return {
+      fov: 52,
+      pos: new THREE.Vector3(0, 7.2, 28),
+      look: new THREE.Vector3(0, 8.5, -43),
+    };
+  }
+
   init() {
     this.scene = new THREE.Scene();
     this.scene.background = new THREE.Color(0xb9d8df);
 
+    const camDefaults = this.getMobileCamDefaults();
+
     this.camera = new THREE.PerspectiveCamera(
-      52,
+      camDefaults.fov,
       window.innerWidth / window.innerHeight,
       0.1,
       600
     );
-    this.defaultCamPos = new THREE.Vector3(0, 7.2, 28);
-    this.defaultCamLook = new THREE.Vector3(0, 8.5, -43);
+    this.defaultCamPos = camDefaults.pos;
+    this.defaultCamLook = camDefaults.look;
     this.camera.position.copy(this.defaultCamPos);
     this.camera.lookAt(this.defaultCamLook);
 
@@ -56,7 +81,8 @@ export class World {
       powerPreference: 'high-performance'
     });
     this.renderer.setSize(window.innerWidth, window.innerHeight);
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    const maxDPR = window.innerWidth < 768 ? 1 : 2;
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, maxDPR));
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -280,42 +306,86 @@ export class World {
     if (this.isInspecting || this.isFreeExploring) return;
 
     const p = Math.min(Math.max(progress, 0), 1);
+    const mobile = this.isMobile();
 
-    if (p < 0.35) {
-      const t = p / 0.35;
-      this.targetCamPos.x = THREE.MathUtils.lerp(0, -6, t);
-      this.targetCamPos.y = THREE.MathUtils.lerp(5.8, 4.8, t);
-      this.targetCamPos.z = THREE.MathUtils.lerp(23.5, 11, t);
+    if (mobile) {
+      // ── Mobile path: wider FOV + shallower sweep keeps everything in frame ──
+      if (p < 0.35) {
+        const t = p / 0.35;
+        this.targetCamPos.x = THREE.MathUtils.lerp(0,   -3,   t);
+        this.targetCamPos.y = THREE.MathUtils.lerp(12,  10,   t);
+        this.targetCamPos.z = THREE.MathUtils.lerp(22,  14,   t);
 
-      this.targetLookAt.x = THREE.MathUtils.lerp(0, -10, t);
-      this.targetLookAt.y = THREE.MathUtils.lerp(7.2, 5.8, t);
-      this.targetLookAt.z = THREE.MathUtils.lerp(-25, -16, t);
-    } else if (p < 0.7) {
-      const t = (p - 0.35) / 0.35;
-      this.targetCamPos.x = THREE.MathUtils.lerp(-6, -12, t);
-      this.targetCamPos.y = THREE.MathUtils.lerp(4.8, 10.5, t);
-      this.targetCamPos.z = THREE.MathUtils.lerp(11, -2, t);
+        this.targetLookAt.x = THREE.MathUtils.lerp(0,   -5,   t);
+        this.targetLookAt.y = THREE.MathUtils.lerp(6,    5,   t);
+        this.targetLookAt.z = THREE.MathUtils.lerp(-18, -12,  t);
+      } else if (p < 0.7) {
+        const t = (p - 0.35) / 0.35;
+        this.targetCamPos.x = THREE.MathUtils.lerp(-3,  -7,   t);
+        this.targetCamPos.y = THREE.MathUtils.lerp(10,  14,   t);
+        this.targetCamPos.z = THREE.MathUtils.lerp(14,   4,   t);
 
-      this.targetLookAt.x = THREE.MathUtils.lerp(-10, -24, t);
-      this.targetLookAt.y = THREE.MathUtils.lerp(5.8, 16, t);
-      this.targetLookAt.z = THREE.MathUtils.lerp(-16, -40, t);
+        this.targetLookAt.x = THREE.MathUtils.lerp(-5,  -12,  t);
+        this.targetLookAt.y = THREE.MathUtils.lerp(5,   10,   t);
+        this.targetLookAt.z = THREE.MathUtils.lerp(-12, -24,  t);
+      } else {
+        const t = (p - 0.7) / 0.3;
+        this.targetCamPos.x = THREE.MathUtils.lerp(-7,   3,   t);
+        this.targetCamPos.y = THREE.MathUtils.lerp(14,  18,   t);
+        this.targetCamPos.z = THREE.MathUtils.lerp(4,   14,   t);
+
+        this.targetLookAt.x = THREE.MathUtils.lerp(-12,  -4,  t);
+        this.targetLookAt.y = THREE.MathUtils.lerp(10,    8,  t);
+        this.targetLookAt.z = THREE.MathUtils.lerp(-24, -32,  t);
+      }
     } else {
-      const t = (p - 0.7) / 0.3;
-      this.targetCamPos.x = THREE.MathUtils.lerp(-12, 5, t);
-      this.targetCamPos.y = THREE.MathUtils.lerp(10.5, 20, t);
-      this.targetCamPos.z = THREE.MathUtils.lerp(-2, 16, t);
+      // ── Desktop path (original) ──
+      if (p < 0.35) {
+        const t = p / 0.35;
+        this.targetCamPos.x = THREE.MathUtils.lerp(0, -6, t);
+        this.targetCamPos.y = THREE.MathUtils.lerp(5.8, 4.8, t);
+        this.targetCamPos.z = THREE.MathUtils.lerp(23.5, 11, t);
 
-      this.targetLookAt.x = THREE.MathUtils.lerp(-24, -8, t);
-      this.targetLookAt.y = THREE.MathUtils.lerp(16, 12, t);
-      this.targetLookAt.z = THREE.MathUtils.lerp(-40, -45, t);
+        this.targetLookAt.x = THREE.MathUtils.lerp(0, -10, t);
+        this.targetLookAt.y = THREE.MathUtils.lerp(7.2, 5.8, t);
+        this.targetLookAt.z = THREE.MathUtils.lerp(-25, -16, t);
+      } else if (p < 0.7) {
+        const t = (p - 0.35) / 0.35;
+        this.targetCamPos.x = THREE.MathUtils.lerp(-6, -12, t);
+        this.targetCamPos.y = THREE.MathUtils.lerp(4.8, 10.5, t);
+        this.targetCamPos.z = THREE.MathUtils.lerp(11, -2, t);
+
+        this.targetLookAt.x = THREE.MathUtils.lerp(-10, -24, t);
+        this.targetLookAt.y = THREE.MathUtils.lerp(5.8, 16, t);
+        this.targetLookAt.z = THREE.MathUtils.lerp(-16, -40, t);
+      } else {
+        const t = (p - 0.7) / 0.3;
+        this.targetCamPos.x = THREE.MathUtils.lerp(-12, 5, t);
+        this.targetCamPos.y = THREE.MathUtils.lerp(10.5, 20, t);
+        this.targetCamPos.z = THREE.MathUtils.lerp(-2, 16, t);
+
+        this.targetLookAt.x = THREE.MathUtils.lerp(-24, -8, t);
+        this.targetLookAt.y = THREE.MathUtils.lerp(16, 12, t);
+        this.targetLookAt.z = THREE.MathUtils.lerp(-40, -45, t);
+      }
     }
   }
 
   onWindowResize() {
+    const camDefaults = this.getMobileCamDefaults();
+    this.camera.fov = camDefaults.fov;
     this.camera.aspect = window.innerWidth / window.innerHeight;
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(window.innerWidth, window.innerHeight);
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    const maxDPR = window.innerWidth < 768 ? 1 : 2;
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, maxDPR));
+
+    // Re-anchor default positions so scroll camera uses correct coords for this viewport
+    if (!this.isInspecting && !this.isFreeExploring) {
+      this.defaultCamPos.copy(camDefaults.pos);
+      this.defaultCamLook.copy(camDefaults.look);
+      this.updateScrollCamera(this.scrollProgress);
+    }
   }
 
   animate() {
@@ -343,8 +413,12 @@ export class World {
       this.currentCamPos.lerp(this.targetCamPos, 0.045);
       this.currentLookAt.lerp(this.targetLookAt, 0.045);
 
-      const parallaxX = this.mouse.x * (this.isInspecting ? 0.3 : 1.4);
-      const parallaxY = -this.mouse.y * (this.isInspecting ? 0.2 : 0.85);
+      const mobile = this.isMobile();
+      const parallaxStrengthX = this.isInspecting ? 0.3 : (mobile ? 0.5  : 1.4);
+      const parallaxStrengthY = this.isInspecting ? 0.2 : (mobile ? 0.3  : 0.85);
+
+      const parallaxX = this.mouse.x * parallaxStrengthX;
+      const parallaxY = -this.mouse.y * parallaxStrengthY;
 
       this.camera.position.x = this.currentCamPos.x + parallaxX;
       this.camera.position.y = this.currentCamPos.y + parallaxY;

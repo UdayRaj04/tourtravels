@@ -80,6 +80,7 @@ export default function ThreeDBackground({ onWorldReady }) {
       <div
         ref={containerRef}
         id="webgl-container"
+        className="bg-[#081847]/90 backdrop-blur-md"
         style={{
           position: 'fixed',
           top: 0,
@@ -87,6 +88,7 @@ export default function ThreeDBackground({ onWorldReady }) {
           width: '100vw',
           height: '100vh',
           zIndex: 0,
+          backgroundcolor: '#081847',
           pointerEvents: isExploring ? 'auto' : 'none',
           overflow: 'hidden',
         }}
