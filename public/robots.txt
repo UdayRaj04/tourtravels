@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin
 Disallow: /api/
 
-Sitemap: https://soniatravels.com/sitemap.xml
+Sitemap: https://thesoniatravels.com/sitemap.xml
