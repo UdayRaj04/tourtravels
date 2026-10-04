@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Global defaults ─── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background-color: transparent;
+  color: #081847;
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+h1, h2, h3 { font-family: 'Cinzel', Georgia, serif; }
+
+/* ─── WebGL Background Canvas Container ─── */
+#webgl-container {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 0 !important;
+  pointer-events: none;
+}
+
+#webgl-container canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+/* ─── Glassmorphism & Translucent Section Cards ─── */
+.glass-panel {
+  background: rgba(255, 251, 243, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(232, 220, 200, 0.6);
+}
+
+.glass-dark {
+  background: rgba(8, 24, 71, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* ─── Marquee / ticker ─── */
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marqueeReverse {
+  0%   { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+  width: max-content;
+}
+
+.animate-marquee-reverse {
+  animation: marqueeReverse 40s linear infinite;
+  width: max-content;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 35s linear infinite;
+}
+.marquee-track:hover { animation-play-state: paused; }
+
+/* ─── Pulse ring for WhatsApp button ─── */
+@keyframes pulseRing {
+  0%   { transform: scale(1);   opacity: 0.8; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+.pulse-ring::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(196, 82, 42, 0.5);
+  animation: pulseRing 2s ease-out infinite;
+}
+
+/* ─── Custom scrollbar ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: rgba(255, 251, 243, 0.5); }
+::-webkit-scrollbar-thumb { background: #c4522a; border-radius: 3px; }
+
+/* ─── Trip card image zoom & tilt ─── */
+.trip-img { transition: transform 0.5s ease; }
+.trip-card:hover .trip-img { transform: scale(1.06); }
+
+/* ─── Premium Luxury Gold & Glass Utilities ─── */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #FFF5C0 0%, #FFD700 40%, #FFA800 80%, #E68A00 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-saffron-gradient {
+  background: linear-gradient(135deg, #FFEAA7 0%, #FFAD13 60%, #F47C20 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-glow-border {
+  border: 1px solid rgba(255, 173, 19, 0.35);
+  box-shadow: 0 0 20px rgba(255, 173, 19, 0.15);
+}
+
+.glass-gold {
+  background: rgba(8, 24, 71, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 173, 19, 0.25);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+}
+
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+/* ─── Gold underline decoration ─── */
+.gold-underline::after {
+  content: '';
+  display: block;
+  width: 56px;
+  height: 3px;
+  background: linear-gradient(90deg, #ffad13, #f47c20);
+  border-radius: 2px;
+  margin-top: 10px;
+}
