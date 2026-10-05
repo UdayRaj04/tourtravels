@@ -28,7 +28,7 @@ export default function TripDetailPage() {
       "price": trip.price ? trip.price.replace(/[^0-9]/g, '') : "0",
       "priceCurrency": "INR",
       "availability": trip.status === 'open' ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
-      "url": `https://soniatravels.com/trips/${trip.slug}`
+      "url": `https://thesoniatravels.com/trips/${trip.slug}`
     },
     "provider": {
       "@type": "TravelAgency",
@@ -294,7 +294,7 @@ export default function TripDetailPage() {
       <section className="relative bg-[#081847] text-white overflow-hidden">
         {/* Background cover image */}
         <div
-          className="absolute inset-0 bg-cover bg-center opacity-25 pointer-events-none"
+          className="absolute inset-0 bg-cover bg-center opacity-50 pointer-events-none"
           style={{ backgroundImage: `url(${trip.image})` }}
         />
         {/* Dark gradient */}
@@ -443,10 +443,10 @@ export default function TripDetailPage() {
 
         {/* All sections scroll */}
         <OverviewSection />
+        <VideoSection />
         <ItinerarySection />
         <InclusionsSection />
         <GallerySection />
-        <VideoSection />
 
         {/* Bottom CTA strip */}
         <div className="sticky bottom-4 z-30 flex gap-2 bg-white/95 backdrop-blur-md p-3 rounded-2xl shadow-xl border border-[#e8dcc8]">
@@ -480,10 +480,10 @@ export default function TripDetailPage() {
         <div className="flex border-b border-[#e8dcc8] mb-8 overflow-x-auto gap-2">
           {[
             { id: 'overview',   label: 'Overview & Highlights' },
+            { id: 'video',      label: '▶ Watch Video' },
             { id: 'itinerary',  label: 'Day-by-Day Itinerary' },
             { id: 'inclusions', label: 'Inclusions & Exclusions' },
             { id: 'gallery',    label: 'Photo Gallery' },
-            { id: 'video',      label: '▶ Watch Video' },
           ].map((tab) => (
             <button
               key={tab.id}

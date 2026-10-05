@@ -1,5 +1,19 @@
 export const trips = [
   {
+  "id": "delhi-ayodhya-varanasi-gaya-tour",
+  "title": "Delhi Ayodhya Varanasi Gaya Tour",
+  "subtitle": "A spiritual and cultural journey covering Delhi, Mathura, Vrindavan, Agra, Ayodhya, Prayagraj, Varanasi, Gaya and Bodh Gaya.",
+  "category": "Spiritual and pilgrimage tour",
+  "duration": "7 nights / 8 days",
+  "price": "₹54,999",
+  "status": "open",
+  "nextDeparture": "Open for booking",
+  "description": "A fixed group departure covering Delhi, Mathura, Vrindavan, Agra, Naimisharanya, Ayodhya, Prayagraj, Varanasi, Gaya and Bodh Gaya with round-trip airfare included.",
+  "image": "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800&q=80",
+  "slug": "delhi-ayodhya-varanasi-gaya-tour",
+  "detailUrl": "/trips/delhi-ayodhya-varanasi-gaya-tour"
+},
+  {
     "id": "assam-meghalaya-tour",
     "title": "Assam and Meghalaya",
     "subtitle": "A six-day Northeast journey through Guwahati, Shillong, Cherrapunji, Dawki and Mawlynnong.",

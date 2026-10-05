@@ -1,5 +1,131 @@
 // Comprehensive trip details for Sonia Travels (All 21 Trips)
 export const tripDetails = {
+  "delhi-ayodhya-varanasi-gaya-tour": {
+  "videoUrl": "https://youtu.be/kiZ7wjWN_Gs?si=G4EZVz2CIjfB2sZx",
+  "gallery": [
+    {
+      "src": "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800&q=80",
+      "alt": "Taj Mahal Agra",
+      "caption": "Taj Mahal - Agra"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1599661046289-e31897846e41?w=800&q=80",
+      "alt": "Varanasi Ghats",
+      "caption": "Sacred Ghats of Varanasi"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1605649487212-47bdab064df7?w=800&q=80",
+      "alt": "Ayodhya Temple",
+      "caption": "Ayodhya - Shri Ram Janmabhoomi"
+    }
+  ],
+  "overview": "Experience a 7N/8Days fixed group departure covering Delhi, Mathura, Vrindavan, Agra, Naimisharanya, Ayodhya, Prayagraj, Varanasi, Gaya and Bodh Gaya with round-trip airfare included.",
+  "highlights": [
+    "Delhi Sightseeing",
+    "Mathura & Vrindavan",
+    "Taj Mahal & Agra Fort",
+    "Naimisharanya Tirth",
+    "Shri Ram Janmabhoomi, Ayodhya",
+    "Triveni Sangam, Prayagraj",
+    "Kashi Vishwanath Temple, Varanasi",
+    "Mahabodhi Temple, Bodh Gaya",
+    "Vishnupad Temple, Gaya",
+    "Round-Trip Airfare",
+    "Pure Vegetarian South Indian Food",
+    "Multilingual Tour Manager"
+  ],
+  "itinerary": [
+    {
+      "day": 1,
+      "title": "Day 1: Arrival in Delhi",
+      "description": "On arrival at Delhi, our representative will warmly welcome you and transfer you for Delhi local sightseeing.📍 Places Covered:🔴 Red Fort 🕌 Jama Masjid 🏛️ Humayun's Tomb 🗼 India Gate🗼 Qutub Minar🌸 Lotus Temple🛕 Akshardham Temple🌙 Overnight stay at Delhi Hotel.",
+      "meals": "Breakfast, Lunch, Dinner",
+      "accommodation": "Hotel Arch / Arch Plaza / Similar"
+    },
+    {
+      "day": 2,
+      "title": "Day 2: Delhi → Mathura → Vrindavan → Agra",
+      "description": "🌅 After breakfast, proceed towards Agra via the spiritual destinations of Mathura & Vrindavan.📍 Mathura Sightseeing: 🙏 Shri Krishna Janmabhoomi 🛕 Dwarkadhish Temple 📍 Vrindavan Sightseeing 🌸 Prem Mandir 🙏 Banke Bihari Temple 🛕 ISKCON Temple 🌿 Nidhivan 🚍 After sightseeing, proceed towards Agra. 🏨 Check-in at the hotel.🌙 Overnight stay at Agra.",
+      "meals": "Breakfast, Lunch, Dinner",
+      "accommodation": "Hotel Neelclark / Mapple Grand / Similar"
+    },
+    {
+      "day": 3,
+      "title": "Day 3: Agra → Naimisharanya",
+      "description": "After breakfast, explore the historical wonders of Agra.📍 Agra Sightseeing: 💎 Taj Mahal 🏰 Agra Fort 🚍 After sightseeing, proceed towards Naimisharanya. 🙏 On arrival, visit Naimisharanya Tirth. 🏨 Check-in at hotel.🌙 Overnight stay at Naimisharanya.",
+      "meals": "Breakfast, Lunch, Dinner",
+      "accommodation": "Hotel Vishwanath Palace / Similar"
+    },
+    {
+      "day": 4,
+      "title": "Day 4: Naimisharanya → Ayodhya",
+      "description": "After breakfast, proceed towards the holy city of Ayodhya.🙏 On arrival, check in at the hotel and freshen up.📍 Ayodhya Sightseeing:🛕 Shri Ram Janmabhoomi 🙏 Hanuman Garhi 🏛️ Janki Bhawan 🌸 Kanak Bhawan 🌊 Saryu River / Ghats ✨ Evening Ganga Aarti 🌙 Overnight stay at Ayodhya.",
+      "meals": "Breakfast, Lunch, Dinner",
+      "accommodation": "Hotel Awadh Sunshine / Ram Lala / Similar"
+    },
+    {
+      "day": 5,
+      "title": "Day 5: Ayodhya → Prayagraj → Varanasi",
+      "description": "After breakfast, continue Ayodhya Darshan. 📍 Places Covered: 🙏 Sita Rasoi 🌊 Saryu River Ghats 🛕 Treta Ke Thakur 🚍 Later proceed towards Prayagraj. 📍 Prayagraj Sightseeing: 🌊 Triveni Sangam 🙏 Bade Hanuman Ji Temple 🛕 Alopi Devi Temple 🚍 After sightseeing, proceed towards Varanasi. 🏨 Check-in at hotel. 🌙 Overnight stay at Varanasi.",
+      "meals": "Breakfast, Lunch, Dinner",
+      "accommodation": "Hotel Rudram / Zion Inn / Similar"
+    },
+    {
+      "day": 6,
+      "title": "Day 6: Varanasi Darshan",
+      "description": "After breakfast, proceed for Varanasi sightseeing.📍 Places Covered: 🕉️ Kashi Vishwanath Temple🌺 Annapurna Temple 🙏 Sankat Mochan Temple 🇮🇳 Bharat Mata Temple 🎓 BHU – Banaras Hindu University 🛍️ Evening free for shopping in Varanasi (optional & on your own). 🌙 Overnight stay at Varanasi.",
+      "meals": "Breakfast, Lunch, Dinner",
+      "accommodation": "Hotel Rudram / Zion Inn / Similar"
+    },
+    {
+      "day": 7,
+      "title": "Day 7: Varanasi → Bodh Gaya → Gaya → Bodh Gaya",
+      "description": "After breakfast, proceed towards Bodh Gaya. 🏨 Check-in at the hotel and freshen up. 📍 Bodh Gaya & Gaya Sightseeing: ☸️ Mahabodhi Temple 🗿 Great Buddha Statue 🙏 Mangla Gauri Shakti Peetha 🛕 Vishnupad Temple 🕉️ Pind Daan / Ancestor Rituals: Perform Pind Daan rituals for your ancestors at Gaya (as per individual requirement; applicable ritual/pooja charges extra where applicable).🌙 Overnight stay at Bodh Gaya.",
+      "meals": "Breakfast, Lunch, Dinner",
+      "accommodation": "Hotel Taj Darbar / Similar"
+    },
+    {
+      "day": 8,
+      "title": "Day 8: Gaya → Departure",
+      "description": "After breakfast, check out from the hotel. 🚗 Our representative will transfer you to the Airport / Railway Station for your onward journey.",
+      "meals": "Breakfast",
+      "accommodation": "Departure"
+    }
+  ],
+  "inclusions": [
+    "Hotel Stay Below Suggested",
+    "Breakfast, Lunch & Dinner",
+    "Pure Vegetarian Homely Cooked South Indian Food",
+    "Daily Tea / Coffee",
+    "Luxury Transportation as Per Group Size",
+    "Fuel, Toll, Tax, Driver Allowance & Parking",
+    "Monument Tickets",
+    "Boat Charges",
+    "E-Rickshaw Charges",
+    "Round Trip Flight Tickets",
+    "Tour Manager Hindi / Kannada / Tamil / Telugu / English Speaking"
+  ],
+  "exclusions": [
+    "Meals other than those mentioned in the itinerary",
+    "VIP Darshan Tickets",
+    "Darshan Tickets wherever applicable",
+    "Pooja / Ritual Tickets & Charges",
+    "Camera Charges",
+    "Adventure Activities",
+    "Personal Expenses",
+    "Any service / location not specifically mentioned in the itinerary"
+  ],
+  "bestTime": "October to November",
+  "difficulty": "Easy",
+  "altitude": "Standard",
+  "languages": [
+    "Hindi",
+    "Kannada",
+    "Tamil",
+    "Telugu",
+    "English"
+  ]
+},
   "assam-meghalaya-tour": {
     "videoUrl": "https://youtu.be/kiZ7wjWN_Gs?si=G4EZVz2CIjfB2sZx",
     "gallery": [
