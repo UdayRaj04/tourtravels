@@ -65,7 +65,7 @@ export default function ToolsPage() {
       {/* ── Hero Banner ── */}
       <section className="relative flex items-end overflow-hidden bg-[#081847] backdrop-blur-md py-16 lg:py-20 ">
         <div className="absolute inset-0 opacity-25 pointer-events-none">
-          <img src={HERO_IMG} alt="Planning Tools" className="w-full h-full object-cover opacity-50" />
+          <img src='/images/1082.jpg' alt="Planning Tools" className="w-full h-full object-cover opacity-50" />
         </div>
         <div className="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 text-center w-full">
           <p className="text-[#ffad13] text-[0.62rem] font-bold uppercase tracking-[0.48em] mb-3">
