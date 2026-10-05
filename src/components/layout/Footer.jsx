@@ -16,7 +16,7 @@ export default function Footer() {
 
       {/* ── CTA Banner ── */}
       <div className="relative" style={{ background: 'linear-gradient(90deg,#0b1f55 0%,#102264 50%,#0b1f55 100%)' }}>
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-6 sm:py-10 flex flex-col md:flex-row items-center justify-between gap-6">
           <div>
             <p className="text-xs uppercase tracking-[0.25em] text-[#ffad13] font-semibold mb-1">Ready to Travel?</p>
             <h2 className="text-xl sm:text-2xl font-bold text-white" style={{ fontFamily: 'Cinzel, serif' }}>
@@ -32,7 +32,7 @@ export default function Footer() {
               style={{ background: 'linear-gradient(135deg,#25d366,#128c7e)', boxShadow: '0 4px 18px rgba(37,211,102,0.35)' }}
             >
               <WhatsAppSVG />
-              Chat on WhatsApp
+              WhatsApp
             </a>
             <a
               href={`tel:${PHONE}`}

@@ -80,6 +80,22 @@ export default function VideoPage() {
       />
       {/* ── Hero ── */}
       <section className="relative bg-[#081847] text-white overflow-hidden">
+      {/* Background image at low opacity */}
+        <div
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style={{
+            backgroundImage: "url('/images/hero4c3d.jpg')",
+            opacity: 0.50,
+          }}
+        />
+        {/* Dark gradient overlay */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background: 'linear-gradient(170deg, #050e2e 0%, #0d1f5c 55%, #1a0a3a 100%)',
+            opacity: 0.60,
+          }}
+        />
         <div
           className="absolute inset-0 opacity-10 pointer-events-none"
           style={{
@@ -129,6 +145,12 @@ export default function VideoPage() {
               Instagram Reels
             </button>
           </div>
+        </div>
+        {/* Bottom wave */}
+        <div className="absolute bottom-0 left-0 right-0 h-8 overflow-hidden">
+          <svg viewBox="0 0 1440 32" preserveAspectRatio="none" className="w-full h-full">
+            <path d="M0,32 C360,0 1080,0 1440,32 L1440,32 L0,32 Z" fill="#fffbf3"  />
+          </svg>
         </div>
       </section>
 

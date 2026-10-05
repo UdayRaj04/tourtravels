@@ -33,7 +33,7 @@ export default function TripsPage() {
       />
       {/* ── Hero banner ── */}
       <section className="relative flex items-end overflow-hidden bg-[#081847]/75 backdrop-blur-md" style={{ minHeight: '60vh' }}>
-        <div className="absolute inset-0 scale-[1.06] opacity-30 pointer-events-none">
+        <div className="absolute inset-0 scale-[1.06] opacity-45 pointer-events-none">
           <img
             src={HERO_IMG}
             alt="Varanasi ghats at dawn"
@@ -42,7 +42,7 @@ export default function TripsPage() {
         </div>
         <div className="absolute inset-0 bg-gradient-to-b from-[#081847]/30 via-[#081847]/60 to-[#081847]/90" />
 
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-14 pt-24 sm:pt-32 sm:px-8 lg:px-10">
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-14 pt-10 sm:pt-20 sm:px-8 lg:px-10">
           <div className="mb-8 h-px w-24 origin-left bg-gradient-to-r from-[#f47c20] to-transparent" />
           <p className="text-[#ffad13] text-[0.62rem] font-semibold uppercase tracking-[0.48em]">
             All pilgrimage packages · From New Delhi
@@ -73,10 +73,16 @@ export default function TripsPage() {
             </a>
           </div>
         </div>
+        {/* Bottom wave */}
+        <div className="absolute bottom-0 left-0 right-0 h-8 overflow-hidden">
+          <svg viewBox="0 0 1440 32" preserveAspectRatio="none" className="w-full h-full">
+            <path d="M0,32 C360,0 1080,0 1440,32 L1440,32 L0,32 Z" fill="#fffbf3"  />
+          </svg>
+        </div>
       </section>
 
       {/* ── Filters (Fully scrollable inline section within document flow) ── */}
-      <section className="bg-[#fffbf3]/85 backdrop-blur-md border-b border-[#e8dcc8] py-6 shadow-sm relative z-10">
+      <section className="bg-[#fffbf3] backdrop-blur-md border-b border-[#e8dcc8] py-6 shadow-sm relative z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Search */}
           <div className="relative mb-5">

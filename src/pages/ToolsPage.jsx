@@ -63,9 +63,9 @@ export default function ToolsPage() {
         canonical="/tools"
       />
       {/* ── Hero Banner ── */}
-      <section className="relative flex items-end overflow-hidden bg-[#081847]/80 backdrop-blur-md py-16 lg:py-20 border-b border-white/10">
+      <section className="relative flex items-end overflow-hidden bg-[#081847] backdrop-blur-md py-16 lg:py-20 ">
         <div className="absolute inset-0 opacity-25 pointer-events-none">
-          <img src={HERO_IMG} alt="Planning Tools" className="w-full h-full object-cover" />
+          <img src={HERO_IMG} alt="Planning Tools" className="w-full h-full object-cover opacity-50" />
         </div>
         <div className="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 text-center w-full">
           <p className="text-[#ffad13] text-[0.62rem] font-bold uppercase tracking-[0.48em] mb-3">
@@ -77,6 +77,12 @@ export default function ToolsPage() {
           <p className="text-white/80 mt-4 max-w-2xl mx-auto text-base leading-relaxed">
             Calculators, packing checklists, weather advisories, and budget estimators designed for families planning fixed departure yatras from Delhi.
           </p>
+        </div>
+        {/* Bottom wave */}
+        <div className="absolute bottom-0 left-0 right-0 h-8 overflow-hidden">
+          <svg viewBox="0 0 1440 32" preserveAspectRatio="none" className="w-full h-full">
+            <path d="M0,32 C360,0 1080,0 1440,32 L1440,32 L0,32 Z" fill="#fffbf3" fillOpacity="0.75" />
+          </svg>
         </div>
       </section>
 

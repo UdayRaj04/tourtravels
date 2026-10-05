@@ -51,7 +51,7 @@ export default function App() {
               <Header />
 
               {/* Main content area */}
-              <main className="flex-1 pt-16 pb-16 sm:pb-0 relative z-10">
+              <main className="flex-1 pt-16 sm:pb-0 relative z-10">
                 <Routes>
                   <Route path="/" element={<HomePage />} />
                   <Route path="/trips" element={<TripsPage />} />
