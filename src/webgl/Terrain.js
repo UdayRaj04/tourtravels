@@ -55,6 +55,13 @@ export class Terrain {
         y = y * (1 - blend) + 5.2 * blend;
       }
 
+      // Ram Mandir Sacred Temple Plateau (x ~ -22, z ~ -15)
+      const distToRamTemple = Math.hypot(x - (-22), z - (-15));
+      if (distToRamTemple < 10.0) {
+        const blend = Math.cos((distToRamTemple / 10.0) * (Math.PI / 2));
+        y = y * (1 - blend) + 2.5 * blend;
+      }
+
       // Glacial river bed carve along central winding path
       const riverX = Math.sin(z * 0.08) * 3.5 + Math.cos(z * 0.04) * 2.0 - 0.5;
       const distToRiver = Math.abs(x - riverX);
@@ -71,7 +78,13 @@ export class Terrain {
       pos.setY(i, y);
 
       // Warm Himalayan rock, wet earth, river stones, and monsoon meadow greens.
-      if (y > 18) {
+      if (distToRamTemple < 5.2) {
+        // Sandstone plaza paving under Ram Mandir
+        color.setRGB(0.58, 0.46, 0.36);
+      } else if (distToRamTemple < 9.5) {
+        // Sacred temple courtyard garden border
+        color.setRGB(0.28, 0.42, 0.22);
+      } else if (y > 18) {
         color.setRGB(0.42 + Math.random() * 0.05, 0.30 + Math.random() * 0.04, 0.24);
       } else if (y > 11) {
         color.setRGB(0.31, 0.39, 0.22);

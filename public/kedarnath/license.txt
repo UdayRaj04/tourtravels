@@ -1,0 +1,8 @@
+Model Information:
+* title:	Kedarnath
+* source:	https://sketchfab.com/3d-models/kedarnath-b68fcc66632a4c66add60b3e5071a2d2
+* author:	DCGohel (https://sketchfab.com/deep444)
+
+Model License:
+* license type:	SKETCHFAB Standard (https://sketchfab.com/licenses)
+* requirements:	Under basic restrictions, use worldwide, on all types of media, commercially or not, and in all types of derivative works

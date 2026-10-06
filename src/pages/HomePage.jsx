@@ -162,7 +162,7 @@ export default function HomePage() {
       <HeroSection />
 
       {/* ── 2. Next Departures Strip (translucent blur) ── */}
-      <div className="bg-[#060f2a]/80 backdrop-blur-md border-b border-white/10">
+      {/* <div className="bg-[#060f2a]/80 backdrop-blur-md border-b border-white/10">
         <div className="mx-auto max-w-7xl px-5 py-5 sm:px-8 lg:px-10">
           <div className="mb-3 flex items-center justify-between gap-4">
             <span className="text-[0.58rem] font-semibold uppercase tracking-[0.34em] text-[#ffad13]">
@@ -195,7 +195,78 @@ export default function HomePage() {
             ))}
           </div>
         </div>
+      </div> */}
+      {/* ── 2. Next Departures Strip (translucent glassmorphism) ── */}
+      <div className="relative z-20 bg-gradient-to-r from-[#050f2c]/90 via-[#0a1847]/90 to-[#050f2c]/90 backdrop-blur-xl border-t border-b border-[#ffad13]/20 shadow-2xl py-6">
+        {/* Top gold accent line */}
+        <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#ffad13] to-transparent" />
+        
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5">
+              <span className="relative flex h-2.5 w-2.5">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#ffad13] opacity-75" />
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#ffad13]" />
+              </span>
+              <span className="text-xs font-bold uppercase tracking-[0.32em] text-[#ffad13]">
+                Upcoming Fixed Departures
+              </span>
+              <span className="hidden sm:inline-block text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#ffad13]/15 text-[#ffad13] border border-[#ffad13]/30 font-semibold">
+                Guaranteed Seats
+              </span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-[11px] font-medium text-white/50">
+                Book your seats now
+              </span>
+            </div>
+          </div>
+
+          <div
+            className="flex snap-x snap-mandatory items-center gap-4 overflow-x-auto pb-2 pt-1"
+            style={{ scrollbarWidth: 'none' }}
+          >
+            {upcomingDepartures.map((dep, i) => (
+              <Link
+                key={i}
+                to={dep.url}
+                className="group relative flex min-w-[17rem] shrink-0 snap-start items-center gap-3.5 rounded-2xl border border-white/15 bg-gradient-to-b from-white/12 to-white/5 p-3.5 text-xs text-white transition-all duration-300 hover:-translate-y-1 hover:border-[#ffad13] hover:bg-white/18 hover:shadow-[0_8px_25px_rgba(255,173,19,0.25)]"
+              >
+                {/* Date Badge */}
+                <div className="flex shrink-0 flex-col items-center justify-center rounded-xl bg-gradient-to-br from-[#132b68] to-[#0a1847] border border-[#ffad13]/30 px-3 py-1.5 text-center shadow-md">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#ffad13]">
+                    {dep.date.split(' ')[1] || 'DEP'}
+                  </span>
+                  <span className="text-sm font-extrabold text-white" style={{ fontFamily: 'Cinzel, serif' }}>
+                    {dep.date.split(' ')[0]}
+                  </span>
+                </div>
+
+                {/* Tour Info */}
+                <div className="flex flex-col min-w-0 flex-1">
+                  <div className="flex items-center gap-1.5 mb-1">
+                    <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                    <span className="text-[10px] font-semibold text-emerald-400 uppercase tracking-wider">
+                      Booking Open
+                    </span>
+                  </div>
+                  <span className="truncate font-semibold text-white group-hover:text-[#ffad13] transition-colors text-sm">
+                    {dep.tour}
+                  </span>
+                </div>
+
+                {/* Arrow */}
+                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/10 group-hover:bg-[#ffad13] group-hover:text-[#081847] text-white/70 transition-all duration-200">
+                  <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z" />
+                  </svg>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
       </div>
+
 
       {/* ── 3. Stats Section ── */}
       <section className="bg-[#060f2a]/75 backdrop-blur-md py-12 sm:py-16">

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 
 /* ─────────────────────────────────────────────────────────────
    5 REALISTIC SONIA TRAVELS LOGO POLE POSITIONS
@@ -24,6 +25,10 @@ export class TravelElements {
     this.createHotAirBalloon();
     this.createMountainJeep();
     this.createTourPosterStands();
+    this.createTajMahal();
+    this.createKedarnath();
+    this.createIndiaGate();
+    this.createRamTemple();
   }
 
   createCableCarSystem() {
@@ -611,5 +616,420 @@ export class TravelElements {
         poster.group.rotation.z = Math.sin(time * 0.9 + poster.phase) * 0.006;
       });
     }
+
+    // 5. Taj Mahal gentle bob + glow pulse
+    if (this.tajMahalGroup) {
+      this.tajMahalGroup.position.y = this.tajBaseY + Math.sin(time * 0.28) * 0.12;
+      this.tajMahalGroup.rotation.y = this.tajBaseRotY + Math.sin(time * 0.11) * 0.018;
+      if (this.tajGlow) {
+        this.tajGlow.intensity = 2.2 + Math.sin(time * 0.6) * 0.5;
+      }
+      if (this.tajRimLight) {
+        this.tajRimLight.intensity = 1.0 + Math.sin(time * 0.45 + 1.2) * 0.3;
+      }
+    }
+
+    // 6. Kedarnath Temple — fire-lamp flicker + mountain-wind bob
+    if (this.kedarnathGroup) {
+      this.kedarnathGroup.position.y = this.kedBaseY + Math.sin(time * 0.32 + 1.1) * 0.09;
+      this.kedarnathGroup.rotation.y = this.kedBaseRotY + Math.sin(time * 0.09 + 0.5) * 0.014;
+      // Fire lamp flicker — faster, orange
+      if (this.kedGlow) {
+        this.kedGlow.intensity = 3.2 + Math.sin(time * 3.8) * 0.6 + Math.sin(time * 7.1) * 0.3;
+      }
+      if (this.kedRimLight) {
+        this.kedRimLight.intensity = 0.9 + Math.sin(time * 0.38 + 2.0) * 0.2;
+      }
+    }
+
+    // 7. India Gate / Gateway — patriotic golden spotlight glow
+    if (this.indiaGateGroup) {
+      this.indiaGateGroup.position.y = this.indiaGateBaseY + Math.sin(time * 0.3 + 0.4) * 0.08;
+      this.indiaGateGroup.rotation.y = this.indiaGateBaseRotY + Math.sin(time * 0.1 + 2.2) * 0.015;
+      if (this.indiaGateGlow) {
+        this.indiaGateGlow.intensity = 3.0 + Math.sin(time * 0.7) * 0.5;
+      }
+    }
+
+    // 9. Ram Temple — grand divine saffron aura
+    if (this.ramTempleGroup) {
+      this.ramTempleGroup.position.y = this.ramBaseY + Math.sin(time * 0.22 + 3.0) * 0.14;
+      this.ramTempleGroup.rotation.y = this.ramBaseRotY + Math.sin(time * 0.07) * 0.01;
+      if (this.ramGlow) {
+        this.ramGlow.intensity = 3.8 + Math.sin(time * 0.45 + 1.5) * 0.8;
+      }
+    }
+  }
+
+  /* ── Taj Mahal GLTF model ─────────────────────────────────── */
+  createTajMahal() {
+    const loader = new GLTFLoader();
+
+    // Pivot group — lets us reposition without touching GLTF internals
+    const group = new THREE.Group();
+
+    // Position: centred in scene, pushed back so it sits in the valley mid-ground.
+    // The camera sweep passes through z ≈ -18 to -45, so z=-34 keeps it visible.
+    group.position.set(12, -2, -42);
+    group.rotation.y = Math.PI; // face camera (GLTF front faces +z, camera looks -z)
+    this.scene.add(group);
+
+    this.tajMahalGroup = group;
+    this.tajBaseY = group.position.y;
+    this.tajBaseRotY = group.rotation.y;
+
+    // ── Golden accent lights that make it glow even before model loads ──
+    const glow = new THREE.PointLight(0xffe4a0, 2.5, 28, 1.8);
+    glow.position.set(0, 4, 0);
+    group.add(glow);
+    this.tajGlow = glow;
+
+    // Cool blue rim light from behind (moonlight / sky reflection)
+    const rimLight = new THREE.DirectionalLight(0xa8c8ff, 1.1);
+    rimLight.position.set(0, 8, 10);
+    rimLight.target.position.set(0, 0, 0);
+    group.add(rimLight);
+    group.add(rimLight.target);
+    this.tajRimLight = rimLight;
+
+    // ── Load the GLTF ──
+    loader.load(
+      '/taj_mahal_3d_model/scene.gltf',
+      (gltf) => {
+        const model = gltf.scene;
+
+        // Auto-compute bounding box to scale it to fit ~14 world units tall
+        const box = new THREE.Box3().setFromObject(model);
+        const size = new THREE.Vector3();
+        box.getSize(size);
+
+        // Target height ≈ 9 units so the dome is nicely visible above terrain
+        const targetHeight = 9;
+        const scaleFactor = targetHeight / size.y;
+        model.scale.setScalar(scaleFactor);
+
+        // Re-centre so the base sits exactly at group origin (y=0)
+        box.setFromObject(model);
+        const centre = new THREE.Vector3();
+        box.getCenter(centre);
+        model.position.x = -centre.x;
+        model.position.y = -box.min.y; // base flush with y=0
+        model.position.z = -centre.z;
+
+        // Enhance all materials — more reflective, slightly warm tint
+        model.traverse((child) => {
+          if (child.isMesh) {
+            child.castShadow = true;
+            child.receiveShadow = true;
+            if (child.material) {
+              const mats = Array.isArray(child.material) ? child.material : [child.material];
+              mats.forEach(mat => {
+                // Brighten white marble
+                if (mat.color) {
+                  mat.color.r = Math.min(mat.color.r * 1.18, 1);
+                  mat.color.g = Math.min(mat.color.g * 1.12, 1);
+                  mat.color.b = Math.min(mat.color.b * 1.08, 1);
+                }
+                if (mat.roughness !== undefined) mat.roughness = Math.max(mat.roughness - 0.15, 0.05);
+                if (mat.metalness !== undefined) mat.metalness = Math.min(mat.metalness + 0.08, 1);
+              });
+            }
+          }
+        });
+
+        group.add(model);
+        this.tajModel = model;
+
+        // Re-seat group Y so the model base aligns with terrain surface
+        group.position.y = 0.5;
+        this.tajBaseY = group.position.y;
+      },
+      undefined,
+      (err) => {
+        console.warn('Taj Mahal model load error:', err);
+        // Fallback: simple white dome placeholder
+        const dome = new THREE.Mesh(
+          new THREE.SphereGeometry(2.5, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2),
+          new THREE.MeshStandardMaterial({ color: 0xf5f0e8, roughness: 0.2 })
+        );
+        dome.position.y = 2.5;
+        group.add(dome);
+      }
+    );
+  }
+  
+  /* ── Kedarnath Temple GLTF model ──────────────────────────── */
+  createKedarnath() {
+    const loader = new GLTFLoader();
+
+    const group = new THREE.Group();
+
+    // Left side of scene, mid-ground — nicely visible in early scroll
+    // x:-13 balances Taj Mahal at x:12 on the right
+    group.position.set(16, -1.5, -6);
+    // Slight angle toward the camera path
+    group.rotation.y = Math.PI * -0.70;
+    this.scene.add(group);
+
+    this.kedarnathGroup = group;
+    this.kedBaseY      = group.position.y;
+    this.kedBaseRotY   = group.rotation.y;
+
+    // ── Warm saffron/fire lamp glow — temple lamps ──
+    const fireGlow = new THREE.PointLight(0xff8c30, 3.2, 22, 2.0);
+    fireGlow.position.set(0, 3, 0);
+    group.add(fireGlow);
+    this.kedGlow = fireGlow;
+
+    // Cool mountain-mist rim from left
+    const rimLight = new THREE.DirectionalLight(0xc8e0ff, 0.9);
+    rimLight.position.set(-6, 10, 4);
+    rimLight.target.position.set(0, 0, 0);
+    group.add(rimLight);
+    group.add(rimLight.target);
+    this.kedRimLight = rimLight;
+
+    // ── Load GLTF ──
+    loader.load(
+      '/kedarnath/scene.gltf',
+      (gltf) => {
+        const model = gltf.scene;
+
+        // Auto-scale: target height ≈ 7 units (temple + shikhara)
+        const box = new THREE.Box3().setFromObject(model);
+        const size = new THREE.Vector3();
+        box.getSize(size);
+
+        const targetHeight = 7;
+        const scaleFactor  = targetHeight / size.y;
+        model.scale.setScalar(scaleFactor);
+
+        // Centre base at group origin
+        box.setFromObject(model);
+        const centre = new THREE.Vector3();
+        box.getCenter(centre);
+        model.position.x = -centre.x;
+        model.position.y = -box.min.y;
+        model.position.z = -centre.z;
+
+        // Enhance materials — warm stone tones, saffron highlights
+        model.traverse((child) => {
+          if (child.isMesh) {
+            child.castShadow    = true;
+            child.receiveShadow = true;
+            if (child.material) {
+              const mats = Array.isArray(child.material) ? child.material : [child.material];
+              mats.forEach(mat => {
+                // Warm golden-stone tint
+                if (mat.color) {
+                  mat.color.r = Math.min(mat.color.r * 1.22, 1);
+                  mat.color.g = Math.min(mat.color.g * 1.08, 1);
+                  mat.color.b = Math.min(mat.color.b * 0.88, 1);
+                }
+                // Stone surface — slightly rough, low metalness
+                if (mat.roughness !== undefined) mat.roughness = Math.max(mat.roughness - 0.1, 0.25);
+                if (mat.metalness !== undefined) mat.metalness = Math.min(mat.metalness + 0.04, 0.3);
+              });
+            }
+          }
+        });
+
+        group.add(model);
+        this.kedModel = model;
+
+        // Seat base on terrain surface
+        group.position.y = 3.5;
+        this.kedBaseY    = group.position.y;
+      },
+      undefined,
+      (err) => {
+        console.warn('Kedarnath model load error:', err);
+        // Fallback: pyramid silhouette
+        const body = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.8, 2.2, 4, 8),
+          new THREE.MeshStandardMaterial({ color: 0xc8a060, roughness: 0.7 })
+        );
+        body.position.y = 2;
+        const shikhara = new THREE.Mesh(
+          new THREE.ConeGeometry(0.9, 3.5, 8),
+          new THREE.MeshStandardMaterial({ color: 0xd4b070, roughness: 0.5 })
+        );
+        shikhara.position.y = 5.75;
+        group.add(body);
+        group.add(shikhara);
+      }
+    );
+  }
+
+  /* ── India Gate / Gateway GLTF model ────────────────────── */
+  createIndiaGate() {
+    const loader = new GLTFLoader();
+    const group = new THREE.Group();
+
+    // Position: Right foreground near entry path
+    group.position.set(-14, 0.5, 5);
+    group.rotation.y = -Math.PI * 0.25;
+    this.scene.add(group);
+
+    this.indiaGateGroup = group;
+    this.indiaGateBaseY = group.position.y;
+    this.indiaGateBaseRotY = group.rotation.y;
+
+    // Warm golden spotlight
+    const glow = new THREE.PointLight(0xffb040, 3.0, 22, 1.8);
+    glow.position.set(0, 4, 0);
+    group.add(glow);
+    this.indiaGateGlow = glow;
+
+    loader.load(
+      '/india_gate_lowpoly_3d_model/scene.gltf',
+      (gltf) => {
+        const model = gltf.scene;
+
+        const box = new THREE.Box3().setFromObject(model);
+        const size = new THREE.Vector3();
+        box.getSize(size);
+
+        const targetHeight = 7.0;
+        const scaleFactor = targetHeight / size.y;
+        model.scale.setScalar(scaleFactor);
+
+        box.setFromObject(model);
+        const centre = new THREE.Vector3();
+        box.getCenter(centre);
+        model.position.x = -centre.x;
+        model.position.y = -box.min.y;
+        model.position.z = -centre.z;
+
+        model.traverse((child) => {
+          if (child.isMesh) {
+            child.castShadow = true;
+            child.receiveShadow = true;
+            if (child.material) {
+              const mats = Array.isArray(child.material) ? child.material : [child.material];
+              mats.forEach(mat => {
+                if (mat.color) {
+                  mat.color.r = Math.min(mat.color.r * 1.2, 1);
+                  mat.color.g = Math.min(mat.color.g * 1.1, 1);
+                }
+              });
+            }
+          }
+        });
+
+        group.add(model);
+        this.indiaGateModel = model;
+        group.position.y = -1.7;
+        this.indiaGateBaseY = group.position.y;
+      },
+      undefined,
+      (err) => {
+        console.warn('India Gate model load error:', err);
+      }
+    );
+  }
+
+  /* ── Ram Temple GLTF model ──────────────────────────────── */
+  createRamTemple() {
+    const loader = new GLTFLoader();
+    const group = new THREE.Group();
+
+    // Position: Sacred Temple Plateau on left ridge
+    group.position.set(-22, 2.5, -15);
+    group.rotation.y = Math.PI * -0.70;
+    this.scene.add(group);
+
+    this.ramTempleGroup = group;
+    this.ramBaseY = group.position.y;
+    this.ramBaseRotY = group.rotation.y;
+
+    // ── Sandstone Temple Plinth Platform ──
+    const plinthMat = new THREE.MeshStandardMaterial({
+      color: 0x9e7c65,
+      roughness: 0.75,
+      metalness: 0.05
+    });
+
+    const basePlinth = new THREE.Mesh(
+      new THREE.CylinderGeometry(8.2, 8.8, 0.4, 16),
+      plinthMat
+    );
+    basePlinth.position.y = -0.2;
+    group.add(basePlinth);
+
+    const topPlinth = new THREE.Mesh(
+      new THREE.CylinderGeometry(7.0, 7.5, 0.3, 16),
+      plinthMat
+    );
+    topPlinth.position.y = 0.15;
+    group.add(topPlinth);
+
+    // Divine saffron & golden aura light
+    const glow = new THREE.PointLight(0xff9900, 3.8, 35, 1.8);
+    glow.position.set(0, 5, 0);
+    group.add(glow);
+    this.ramGlow = glow;
+
+    // Warm directional highlight
+    const highlight = new THREE.DirectionalLight(0xffe5b4, 1.2);
+    highlight.position.set(5, 12, 10);
+    group.add(highlight);
+
+    loader.load(
+      '/ram_temple/scene.gltf',
+      (gltf) => {
+        const model = gltf.scene;
+
+        const box = new THREE.Box3().setFromObject(model);
+        const size = new THREE.Vector3();
+        box.getSize(size);
+
+        const targetHeight = 11.0;
+        const scaleFactor = targetHeight / size.y;
+        model.scale.setScalar(scaleFactor);
+
+        box.setFromObject(model);
+        const centre = new THREE.Vector3();
+        box.getCenter(centre);
+        model.position.x = -centre.x;
+        model.position.y = -box.min.y;
+        model.position.z = -centre.z;
+
+        model.traverse((child) => {
+          if (child.isMesh) {
+            child.castShadow = true;
+            child.receiveShadow = true;
+            if (child.material) {
+              const mats = Array.isArray(child.material) ? child.material : [child.material];
+              mats.forEach(mat => {
+                const matName = (mat.name || '').toLowerCase();
+                // Flag / Saffron accent check
+                if (matName.includes('material_3') || (mat.color && mat.color.r > 0.6 && mat.color.g < 0.25)) {
+                  mat.color.setHex(0xff4500); // Divine Saffron Flag
+                  if (mat.roughness !== undefined) mat.roughness = 0.3;
+                } else {
+                  // Ayodhya Bansi Pahadpur Pink Sandstone warm tint
+                  if (mat.color) {
+                    mat.color.lerp(new THREE.Color(0xf4b38a), 0.45);
+                  }
+                  if (mat.roughness !== undefined) mat.roughness = 0.45;
+                  if (mat.metalness !== undefined) mat.metalness = 0.05;
+                }
+              });
+            }
+          }
+        });
+
+        group.add(model);
+        this.ramModel = model;
+        group.position.y = 2.5;
+        this.ramBaseY = group.position.y;
+      },
+      undefined,
+      (err) => {
+        console.warn('Ram Temple model load error:', err);
+      }
+    );
   }
 }
+

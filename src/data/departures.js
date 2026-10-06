@@ -1,13 +1,13 @@
 export const upcomingDepartures = [
   {
     date: '24 Sept 2026',
-    tour: 'Exclusive Gujarat with Two Jyotirlingas',
-    url: '/gujarat',
+    tour: 'Delhi Agra Jaipur Varanasi Tour',
+    url: '/trips/delhi-agra-jaipur-varanasi-tour',
     active: true,
   },
   {
     date: '24 Sept 2026',
-    tour: 'Gujarat with Madhya Pradesh – Four Jyotirlingas',
+    tour: 'Exclusive Gujarat ',
     url: '/gujarat',
     active: true,
   },
