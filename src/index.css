@@ -142,3 +142,110 @@ h1, h2, h3 { font-family: 'Cinzel', Georgia, serif; }
   border-radius: 2px;
   margin-top: 10px;
 }
+
+/* ─── Modern Fluid Animations & Organic Gradients ─── */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(0.5deg); }
+}
+
+@keyframes floatReverse {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(10px) rotate(-0.5deg); }
+}
+
+@keyframes shimmerSlide {
+  0% { transform: translateX(-150%) skewX(-20deg); }
+  100% { transform: translateX(250%) skewX(-20deg); }
+}
+
+@keyframes radarPulse {
+  0% { transform: scale(0.95); opacity: 0.9; }
+  50% { transform: scale(1.8); opacity: 0; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+@keyframes auraBreath {
+  0%, 100% { transform: scale(1); opacity: 0.25; }
+  50% { transform: scale(1.15); opacity: 0.45; }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: floatReverse 7s ease-in-out infinite;
+}
+
+.animate-aura-breath {
+  animation: auraBreath 8s ease-in-out infinite;
+}
+
+/* ─── Modern Layered Glassmorphic Aesthetic ─── */
+.glass-morphic-floating {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.03) 100%), rgba(8, 24, 71, 0.65);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.glass-morphic-floating:hover {
+  border-color: rgba(255, 173, 19, 0.55);
+  box-shadow: 0 25px 60px rgba(244, 124, 32, 0.22), 0 0 30px rgba(255, 173, 19, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.glass-morphic-light {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 251, 243, 0.85) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(232, 220, 200, 0.8);
+  box-shadow: 0 16px 40px rgba(8, 24, 71, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.glass-morphic-light:hover {
+  border-color: rgba(244, 124, 32, 0.45);
+  box-shadow: 0 22px 55px rgba(244, 124, 32, 0.16), inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+/* ─── Shimmer Overlay Effect on Hover ─── */
+.hover-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.hover-shimmer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.2) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translateX(-150%) skewX(-25deg);
+  transition: transform 0s;
+  pointer-events: none;
+}
+
+.hover-shimmer:hover::before {
+  animation: shimmerSlide 1.2s ease-in-out;
+}
+
+/* ─── Organic Ambient Color Orbs ─── */
+.organic-orb-saffron {
+  background: radial-gradient(circle, rgba(244, 124, 32, 0.25) 0%, rgba(255, 173, 19, 0.12) 50%, transparent 75%);
+}
+
+.organic-orb-blue {
+  background: radial-gradient(circle, rgba(19, 43, 104, 0.45) 0%, rgba(8, 24, 71, 0.2) 55%, transparent 75%);
+}
+
+.organic-orb-gold {
+  background: radial-gradient(circle, rgba(255, 173, 19, 0.3) 0%, rgba(244, 124, 32, 0.1) 60%, transparent 80%);
+}

@@ -6,39 +6,39 @@ const specialTrips = [
     title: 'Char Dham Yatra',
     subtitle: 'Yamunotri · Gangotri · Kedarnath · Badrinath',
     image: '/images/hero04da.jpg',
-    url: '/chardham',
+    url: '/trips/chardham-yatra',
     badge: '✨ Char Dham',
   },
   {
     id: 'nepal',
-    title: 'Nepal Muktinath',
+    title: 'Nepal Yatra',
     subtitle: 'Kathmandu · Pokhara · Muktinath',
     image: '/images/hero152b.jpg',
-    url: '/nepal',
-    badge: '🏔️ Nepal Muktinath',
+    url: '/trips/nepal-yatra',
+    badge: '🏔️ Nepal Yatra',
   },
   {
     id: 'gujarat',
-    title: 'Gujarat Sacred',
+    title: 'Delhi Gujarat Yatra',
     subtitle: 'Dwarka · Somnath · Girnar',
     image: '/images/hero6cb2.jpg',
-    url: '/gujarat',
-    badge: '🕉️ Gujarat Circuit',
+    url: '/trips/delhi-gujarat-somnath-dwarka-yatra',
+    badge: '🕉️ Delhi Gujarat Somnath Dwarka',
   },
   {
-    id: 'kashi-ayodhya-prayagraj',
-    title: 'Kashi & Ayodhya',
+    id: 'Delhi-Ayodhya-Varanasi',
+    title: 'Ayodhya Varanasi ',
     subtitle: 'Varanasi · Ayodhya · Prayagraj',
     image: '/images/hero3e6e.jpg',
-    url: '/trips/kashi-ayodhya-prayagraj-yatra',
+    url: '/trips/delhi-ayodhya-varanasi-yatra',
     badge: '🚩 Ram Mandir Sangam',
   },
   {
-    id: 'kashmir-special',
+    id: 'Srinagar-Gulmarg-Pahalgam',
     title: 'Kashmir Special',
     subtitle: 'Srinagar · Gulmarg · Pahalgam',
     image: '/images/hero6b10.jpg',
-    url: '/trips/kashmir-special',
+    url: '/trips/srinagar-gulmarg-pahalgam-kashmir-special',
     badge: '🌸 Kashmir Special',
   },
 ]
@@ -62,6 +62,7 @@ export default function SpecialTripsSection() {
         </div>
 
         {/* Compact 5-Card Grid */}
+        // in mobile view show only 4 trips, in desktop view show 5 trips
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-4">
           {specialTrips.map((trip) => (
             <Link

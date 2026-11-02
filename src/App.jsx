@@ -6,6 +6,7 @@ import Footer from './components/layout/Footer'
 import WhatsAppButton from './components/layout/WhatsAppButton'
 import MobileBar from './components/layout/MobileBar'
 import ThreeDBackground from './components/ThreeDBackground'
+import CustomCursor from './components/ui/CustomCursor'
 
 import HomePage from './pages/HomePage'
 import TripsPage from './pages/TripsPage'
@@ -44,6 +45,7 @@ export default function App() {
           element={
             <div className="min-h-screen flex flex-col text-[#081847] relative">
               <ScrollToTop />
+              <CustomCursor />
 
               {/* Interactive 3D Background canvas */}
               <ThreeDBackground />

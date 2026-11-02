@@ -110,7 +110,11 @@ export default function Footer() {
               </div>
             </div>
           </div>
-
+{/* { to: '/chardham', label: 'Char Dham' },
+                { to: '/nepal',    label: 'Nepal'     },
+                { to: '/gujarat',  label: 'Gujarat'   },
+                { to: '/gallery',  label: 'Gallery'   },
+                { to: '/blog',     label: 'Blog'      }, */}
           {/* Quick links */}
           <div className="lg:col-span-2">
             <FooterHeading>Quick Links</FooterHeading>
@@ -118,12 +122,9 @@ export default function Footer() {
               {[
                 { to: '/',         label: 'Home'      },
                 { to: '/trips',    label: 'All Trips' },
-                { to: '/chardham', label: 'Char Dham' },
-                { to: '/nepal',    label: 'Nepal'     },
-                { to: '/gujarat',  label: 'Gujarat'   },
                 { to: '/gallery',  label: 'Gallery'   },
-                { to: '/blog',     label: 'Blog'      },
                 { to: '/videos',   label: 'Videos'    },
+                { to: "/tools",     label: 'Tools'     },
               ].map(({ to, label }) => (
                 <li key={to}>
                   <Link
@@ -143,13 +144,12 @@ export default function Footer() {
             <FooterHeading>Popular Tours</FooterHeading>
             <ul className="space-y-2.5 text-sm">
               {[
-                { to: '/trips/char-dham-yatra',                   label: 'Char Dham Yatra'          },
-                { to: '/trips/nepal-spiritual-circuit',           label: 'Nepal Spiritual Circuit'   },
-                { to: '/trips/gujarat-group-tour',                label: 'Exclusive Gujarat'         },
-                { to: '/trips/kashi-ayodhya-prayagraj-yatra',    label: 'Kashi Ayodhya Prayagraj'  },
-                { to: '/trips/kashmir-special',                   label: 'Kashmir Special'           },
-                { to: '/trips/kedarnath-badrinath-do-dham-yatra', label: 'Do Dham Yatra'            },
-                { to: '/trips/amarnath-yatra',                    label: 'Amarnath Yatra'            },
+                { to: '/trips/chardham-yatra',                   label: 'Char Dham Yatra'          },
+                { to: '/trips/nepal-tour',           label: 'Nepal Yatra'   },
+                { to: '/trips/delhi-bhubaneswar-konark-puri-jagannath-tour',                label: 'Puri Jagannath Yatra'         },
+                { to: '/trips/delhi-ayodhya-varanasi-gaya-tour',    label: 'Kashi Ayodhya Prayagraj'  },
+                { to: '/trips/srinagar-sonamarg-gulmarg-pahalgam-tour',                   label: 'Kashmir Special'           },
+                { to: '/trips/kamakhya-shillong-meghalaya-tour', label: 'Kamakhya Shillong Meghalaya'            },
               ].map(({ to, label }) => (
                 <li key={to}>
                   <Link
