@@ -5,10 +5,10 @@ import { useEffect, useState } from 'react'
    YouTube Video IDs from @KanishkGupta channel
 ───────────────────────────────────────────────*/
 const YOUTUBE_VIDEOS = [
-  { id: 'kiZ7wjWN_Gs', title: 'Char Dham Yatra 2024 — Full Tour by Sonia Travels' },
-  { id: 'JTecFa94sTM', title: 'Kedarnath Darshan — Sacred Moments' },
-  { id: 'kiZ7wjWN_Gs', title: 'Badrinath Temple — Yatra Highlights' },
-  { id: 'kiZ7wjWN_Gs', title: 'Gangotri & Yamunotri — Dham Experience' },
+  { id: 'oRFYfZokF4s', title: 'Char Dham Yatra' },
+  { id: 'YtlijM9s8bs', title: 'Varanasi' },
+  { id: 'bXP0hoTw8hA', title: 'Do Dham Yatra' },
+  { id: 'oRFYfZokF4s', title: 'Gangotri & Yamunotri — Dham Experience' },
   { id: 'kiZ7wjWN_Gs', title: 'Nepal Muktinath Yatra — Group Tour' },
   { id: 'kiZ7wjWN_Gs', title: 'Kashmir Special Package — Sonia Travels' },
 ]
@@ -18,13 +18,14 @@ const YOUTUBE_VIDEOS = [
 ───────────────────────────────────────────────*/
 const INSTAGRAM_REELS = [
   'https://www.instagram.com/sonia_travels_/reel/DeBj9GLINew/',
-  'https://www.instagram.com/sonia_travels_/reel/DcX_xohTYlw/',
-  'https://www.instagram.com/sonia_travels_/reel/DcoKMRfzpc8/',
-  'https://www.instagram.com/reel/DZrCBT8Tbf7/',
+  'https://www.instagram.com/reel/Dd8Uwb5B8gz/',
+  'https://www.instagram.com/reel/De5413vTfkB/',
+  'https://www.instagram.com/reel/DfRR2xtz8xi/',
+  'https://www.instagram.com/p/DdI1tlXE-n7/'
 ]
 
 const YT_CHANNEL = 'https://www.youtube.com/@KanishkGupta/videos'
-const IG_PROFILE = 'https://www.instagram.com/sonia_travels_/reels/'
+const IG_PROFILE = 'https://www.instagram.com/sonia_travels_/'
 
 // Extract Instagram shortcode for embedding
 function getInstagramEmbedInfo(url) {

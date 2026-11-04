@@ -1,304 +1,400 @@
-import React, { useState } from 'react';
-import { Calculator, IndianRupee, PieChart, Download, Plus, Minus } from 'lucide-react';
+import React, { useState, useMemo } from 'react'
+import { getAllEnrichedTrips, formatINR, getWhatsAppInquiryUrl } from '../../utils/dynamicToolsHelper'
+import { Calculator, IndianRupee, PieChart, Plus, Minus, Download, Users, ShieldCheck, MessageCircle, ArrowRight } from 'lucide-react'
 
-const BudgetPlanner = () => {
-  const [selectedTrip, setSelectedTrip] = useState('chardham');
-  const [groupSize, setGroupSize] = useState(2);
-  const [comfort, setComfort] = useState('standard');
-  const [duration, setDuration] = useState(12);
-  const [customExpenses, setCustomExpenses] = useState([]);
+export default function BudgetPlanner({ onBack }) {
+  const allTrips = useMemo(() => getAllEnrichedTrips(), [])
+  const [selectedTripId, setSelectedTripId] = useState(allTrips[0]?.id || '')
+  const [groupSize, setGroupSize] = useState(4)
+  const [comfort, setComfort] = useState('standard')
+  const [customExpenses, setCustomExpenses] = useState([])
 
-  const baseCosts = {
-    chardham: {
-      title: "Char Dham Yatra Budget",
-      transport: { economy: 15000, standard: 25000, premium: 40000 },
-      accommodation: { economy: 8000, standard: 15000, premium: 30000 },
-      meals: { economy: 6000, standard: 10000, premium: 18000 },
-      registration: { economy: 500, standard: 500, premium: 500 },
-      guide: { economy: 0, standard: 3000, premium: 5000 },
-      insurance: { economy: 1000, standard: 1500, premium: 2500 },
-      miscellaneous: { economy: 3000, standard: 5000, premium: 8000 }
-    },
-    gujarat: {
-      title: "Gujarat Pilgrimage Budget",
-      transport: { economy: 12000, standard: 20000, premium: 35000 },
-      accommodation: { economy: 6000, standard: 12000, premium: 25000 },
-      meals: { economy: 5000, standard: 8000, premium: 15000 },
-      registration: { economy: 200, standard: 200, premium: 200 },
-      guide: { economy: 0, standard: 2500, premium: 4000 },
-      insurance: { economy: 800, standard: 1200, premium: 2000 },
-      miscellaneous: { economy: 2500, standard: 4000, premium: 7000 }
-    },
-    nepal: {
-      title: "Nepal Yatra Budget",
-      transport: { economy: 20000, standard: 35000, premium: 60000 },
-      accommodation: { economy: 10000, standard: 18000, premium: 35000 },
-      meals: { economy: 7000, standard: 12000, premium: 20000 },
-      registration: { economy: 2000, standard: 2000, premium: 2000 },
-      guide: { economy: 0, standard: 4000, premium: 7000 },
-      insurance: { economy: 1500, standard: 2500, premium: 4000 },
-      miscellaneous: { economy: 4000, standard: 6000, premium: 10000 }
+  const currentTrip = useMemo(() => {
+    return allTrips.find(t => t.id === selectedTripId) || allTrips[0]
+  }, [allTrips, selectedTripId])
+
+  const tierMultiplier = comfort === 'economy' ? 0.82 : comfort === 'premium' ? 1.45 : 1.0
+
+  // Category breakdown calculation
+  const categoryCosts = useMemo(() => {
+    if (!currentTrip) return {}
+    const base = currentTrip.cleanPrice * tierMultiplier
+    return {
+      transport: Math.round(base * 0.35),
+      accommodation: Math.round(base * 0.30),
+      meals: Math.round(base * 0.18),
+      darshanGuide: Math.round(base * 0.07),
+      permitsInsurance: Math.round(base * 0.05),
+      miscTaxes: Math.round(base * 0.05)
     }
-  };
+  }, [currentTrip, tierMultiplier])
 
+  const basePerPerson = useMemo(() => {
+    return Object.values(categoryCosts).reduce((acc, c) => acc + c, 0)
+  }, [categoryCosts])
+
+  const customTotal = useMemo(() => {
+    return customExpenses.reduce((sum, exp) => sum + (Number(exp.amount) || 0), 0)
+  }, [customExpenses])
+
+  const totalBudget = basePerPerson * groupSize + customTotal
+  const finalPerPerson = Math.round(totalBudget / Math.max(1, groupSize))
+
+  // Custom expenses handlers
   const addCustomExpense = () => {
-    setCustomExpenses([...customExpenses, { name: '', amount: 0 }]);
-  };
-
-  const removeCustomExpense = (index) => {
-    setCustomExpenses(customExpenses.filter((_, i) => i !== index));
-  };
+    setCustomExpenses([...customExpenses, { name: '', amount: '' }])
+  }
 
   const updateCustomExpense = (index, field, value) => {
-    const updated = [...customExpenses];
-    updated[index] = { ...updated[index], [field]: value };
-    setCustomExpenses(updated);
-  };
+    const updated = [...customExpenses]
+    updated[index] = { ...updated[index], [field]: value }
+    setCustomExpenses(updated)
+  }
 
-  const calculateTotal = () => {
-    const costs = baseCosts[selectedTrip];
-    let total = 0;
-    
-    Object.keys(costs).forEach(category => {
-      if (category !== 'title') {
-        total += costs[category][comfort] * groupSize;
-      }
-    });
+  const removeCustomExpense = (index) => {
+    setCustomExpenses(customExpenses.filter((_, i) => i !== index))
+  }
 
-    const customTotal = customExpenses.reduce((sum, expense) => sum + (expense.amount || 0), 0);
-    return total + customTotal;
-  };
+  const waUrl = useMemo(() => {
+    if (!currentTrip) return ''
+    const msg = `Budget Estimate Breakdown:\n• Trip: ${currentTrip.title}\n• Group Size: ${groupSize} Persons\n• Comfort Level: ${comfort.toUpperCase()}\n• Per Person: ${formatINR(finalPerPerson)}\n• Estimated Total: ${formatINR(totalBudget)}`
+    return getWhatsAppInquiryUrl(currentTrip.title, msg)
+  }, [currentTrip, groupSize, comfort, finalPerPerson, totalBudget])
 
-  const getCategoryTotal = (category) => {
-    const costs = baseCosts[selectedTrip];
-    return costs[category][comfort] * groupSize;
-  };
+  const handlePrint = () => {
+    window.print()
+  }
 
-  const getPerPersonCost = () => {
-    return Math.round(calculateTotal() / groupSize);
-  };
-
-  const currentTrip = baseCosts[selectedTrip];
+  if (!currentTrip) return null
 
   return (
-    <div className="max-w-6xl mx-auto p-6 bg-white rounded-xl shadow-lg">
-      <div className="mb-8 text-center">
-        <Calculator className="w-16 h-16 text-green-500 mx-auto mb-4" />
-        <h2 className="text-3xl font-bold text-gray-800 mb-2">Budget Planner</h2>
-        <p className="text-gray-600">Plan your pilgrimage budget with detailed cost breakdown</p>
+    <div className="max-w-6xl mx-auto">
+      {/* Header */}
+      <div className="text-center mb-8">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ecfdf5] border border-emerald-300 text-emerald-800 text-xs font-bold uppercase tracking-wider mb-3">
+          <Calculator className="w-4 h-4 text-emerald-600" />
+          Interactive Cost & Budget Estimator
+        </div>
+        <h2 className="text-2xl sm:text-3xl font-bold text-[#081847]" style={{ fontFamily: 'Cinzel, serif' }}>
+          Pilgrimage Budget Planner
+        </h2>
+        <p className="text-[#60687a] text-sm max-w-xl mx-auto mt-2">
+          Select any of our {allTrips.length} active pilgrimage circuits to calculate realistic itemized budgets for transport, hotel rooms, meals, and permits.
+        </p>
       </div>
 
-      <div className="grid md:grid-cols-3 gap-6 mb-8">
-        {/* Trip Selection */}
-        <div className="space-y-4">
-          <label className="block text-lg font-semibold text-gray-700">
-            Select Trip:
-          </label>
-          <select
-            value={selectedTrip}
-            onChange={(e) => setSelectedTrip(e.target.value)}
-            className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
-          >
-            {Object.entries(baseCosts).map(([key, trip]) => (
-              <option key={key} value={key}>
-                {trip.title}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        {/* Group Size */}
-        <div className="space-y-4">
-          <label className="block text-lg font-semibold text-gray-700">
-            Group Size:
-          </label>
-          <div className="flex items-center space-x-3">
-            <button
-              onClick={() => setGroupSize(Math.max(1, groupSize - 1))}
-              className="p-2 bg-gray-100 rounded-lg hover:bg-gray-200"
+      {/* Main Controls Card */}
+      <div className="bg-white/95 border border-[#e8dcc8] rounded-3xl p-6 sm:p-8 shadow-xl mb-8 backdrop-blur-md">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {/* Trip Selector */}
+          <div>
+            <label className="block text-xs font-bold uppercase text-[#081847] mb-2 tracking-wide">
+              Select Yatra Circuit
+            </label>
+            <select
+              value={selectedTripId}
+              onChange={(e) => setSelectedTripId(e.target.value)}
+              className="w-full bg-[#fffbf3] border border-[#e8dcc8] rounded-xl px-4 py-3 text-sm font-semibold text-[#081847] focus:outline-none focus:border-[#f47c20] transition-colors"
             >
-              <Minus className="w-4 h-4" />
-            </button>
-            <span className="text-2xl font-bold text-gray-800 min-w-[60px] text-center">
-              {groupSize}
-            </span>
-            <button
-              onClick={() => setGroupSize(groupSize + 1)}
-              className="p-2 bg-gray-100 rounded-lg hover:bg-gray-200"
-            >
-              <Plus className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
-
-        {/* Comfort Level */}
-        <div className="space-y-4">
-          <label className="block text-lg font-semibold text-gray-700">
-            Comfort Level:
-          </label>
-          <select
-            value={comfort}
-            onChange={(e) => setComfort(e.target.value)}
-            className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
-          >
-            <option value="economy">Economy</option>
-            <option value="standard">Standard</option>
-            <option value="premium">Premium</option>
-          </select>
-        </div>
-      </div>
-
-      <div className="grid lg:grid-cols-2 gap-8">
-        {/* Cost Breakdown */}
-        <div className="space-y-6">
-          <h3 className="text-2xl font-bold text-gray-800 mb-4">{currentTrip.title}</h3>
-          
-          <div className="space-y-4">
-            {Object.entries(currentTrip).map(([category, costs]) => {
-              if (category === 'title') return null;
-              
-              const categoryTotal = getCategoryTotal(category);
-              const categoryName = category.charAt(0).toUpperCase() + category.slice(1).replace(/([A-Z])/g, ' $1');
-              
-              return (
-                <div key={category} className="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
-                  <div>
-                    <span className="font-semibold text-gray-800">{categoryName}</span>
-                    <p className="text-sm text-gray-600">
-                      ₹{costs[comfort].toLocaleString()} × {groupSize} person{groupSize > 1 ? 's' : ''}
-                    </p>
-                  </div>
-                  <div className="text-right">
-                    <span className="text-lg font-bold text-green-600">
-                      ₹{categoryTotal.toLocaleString()}
-                    </span>
-                  </div>
-                </div>
-              );
-            })}
+              {allTrips.map((t) => (
+                <option key={t.id} value={t.id}>
+                  {t.title} ({t.duration} - {formatINR(t.cleanPrice)})
+                </option>
+              ))}
+            </select>
           </div>
 
-          {/* Custom Expenses */}
-          <div className="space-y-4">
-            <div className="flex justify-between items-center">
-              <h4 className="text-lg font-semibold text-gray-800">Custom Expenses</h4>
+          {/* Group Size */}
+          <div>
+            <label className="block text-xs font-bold uppercase text-[#081847] mb-2 tracking-wide">
+              Travelers / Group Size
+            </label>
+            <div className="flex items-center gap-3 bg-[#fffbf3] border border-[#e8dcc8] rounded-xl p-1.5">
               <button
-                onClick={addCustomExpense}
-                className="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 flex items-center text-sm"
+                type="button"
+                onClick={() => setGroupSize(Math.max(1, groupSize - 1))}
+                className="w-10 h-10 rounded-lg bg-white border border-[#e8dcc8] text-[#081847] hover:bg-[#fff0db] flex items-center justify-center font-bold transition-colors"
               >
-                <Plus className="w-4 h-4 mr-1" />
-                Add
+                <Minus className="w-4 h-4" />
+              </button>
+              <div className="flex-1 text-center font-bold text-lg text-[#081847]">
+                {groupSize} <span className="text-xs font-normal text-[#60687a]">Pilgrims</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setGroupSize(Math.min(50, groupSize + 1))}
+                className="w-10 h-10 rounded-lg bg-white border border-[#e8dcc8] text-[#081847] hover:bg-[#fff0db] flex items-center justify-center font-bold transition-colors"
+              >
+                <Plus className="w-4 h-4" />
               </button>
             </div>
-            
-            {customExpenses.map((expense, index) => (
-              <div key={index} className="flex gap-2 items-center">
-                <input
-                  type="text"
-                  placeholder="Expense name"
-                  value={expense.name}
-                  onChange={(e) => updateCustomExpense(index, 'name', e.target.value)}
-                  className="flex-1 p-2 border border-gray-300 rounded-lg"
-                />
-                <div className="relative">
-                  <IndianRupee className="w-4 h-4 absolute left-2 top-1/2 transform -translate-y-1/2 text-gray-400" />
-                  <input
-                    type="number"
-                    placeholder="Amount"
-                    value={expense.amount || ''}
-                    onChange={(e) => updateCustomExpense(index, 'amount', parseInt(e.target.value) || 0)}
-                    className="w-28 pl-8 p-2 border border-gray-300 rounded-lg"
-                  />
-                </div>
-                <button
-                  onClick={() => removeCustomExpense(index)}
-                  className="p-2 text-red-500 hover:bg-red-50 rounded-lg"
-                >
-                  <Minus className="w-4 h-4" />
-                </button>
+          </div>
+
+          {/* Comfort Tier */}
+          <div>
+            <label className="block text-xs font-bold uppercase text-[#081847] mb-2 tracking-wide">
+              Comfort Tier
+            </label>
+            <div className="grid grid-cols-3 gap-1.5 bg-[#fffbf3] border border-[#e8dcc8] p-1.5 rounded-xl">
+              <button
+                type="button"
+                onClick={() => setComfort('economy')}
+                className={`py-2 text-xs font-bold rounded-lg transition-all ${
+                  comfort === 'economy'
+                    ? 'bg-[#081847] text-white shadow-sm'
+                    : 'text-[#60687a] hover:text-[#081847]'
+                }`}
+              >
+                Economy
+              </button>
+              <button
+                type="button"
+                onClick={() => setComfort('standard')}
+                className={`py-2 text-xs font-bold rounded-lg transition-all ${
+                  comfort === 'standard'
+                    ? 'bg-[#f47c20] text-white shadow-sm'
+                    : 'text-[#60687a] hover:text-[#081847]'
+                }`}
+              >
+                Standard
+              </button>
+              <button
+                type="button"
+                onClick={() => setComfort('premium')}
+                className={`py-2 text-xs font-bold rounded-lg transition-all ${
+                  comfort === 'premium'
+                    ? 'bg-[#c4522a] text-white shadow-sm'
+                    : 'text-[#60687a] hover:text-[#081847]'
+                }`}
+              >
+                Executive
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Grid: Breakdown vs Summary */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-8">
+        {/* Left Column: Itemized Breakdown */}
+        <div className="lg:col-span-7 space-y-6">
+          <div className="bg-white border border-[#e8dcc8] rounded-3xl p-6 shadow-sm">
+            <div className="flex items-center justify-between mb-4 pb-3 border-b border-[#e8dcc8]">
+              <div>
+                <h3 className="text-lg font-bold text-[#081847]" style={{ fontFamily: 'Cinzel, serif' }}>
+                  {currentTrip.title}
+                </h3>
+                <p className="text-xs text-[#60687a]">{currentTrip.duration} • Quoted from Delhi Karol Bagh Hub</p>
               </div>
-            ))}
+              <span className="text-xs font-bold px-3 py-1 rounded-full bg-[#fff4e5] text-[#c4522a] border border-[#f47c20]/30">
+                {comfort.toUpperCase()} TIER
+              </span>
+            </div>
+
+            <div className="space-y-3.5">
+              <div className="flex items-center justify-between p-3.5 rounded-xl bg-[#fffbf3] border border-[#f0e4d2]">
+                <div>
+                  <h4 className="text-xs font-bold text-[#081847]">AC Group Transportation</h4>
+                  <p className="text-[11px] text-[#60687a]">Tempo Traveller / Mini Coach with experienced mountain driver</p>
+                </div>
+                <div className="text-right">
+                  <div className="font-bold text-sm text-[#081847]">{formatINR(categoryCosts.transport * groupSize)}</div>
+                  <div className="text-[10px] text-[#8c94a5]">{formatINR(categoryCosts.transport)} / person</div>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between p-3.5 rounded-xl bg-[#fffbf3] border border-[#f0e4d2]">
+                <div>
+                  <h4 className="text-xs font-bold text-[#081847]">Verified 3-Star Hotel Accommodation</h4>
+                  <p className="text-[11px] text-[#60687a]">Double / Triple sharing clean rooms with attached hot water baths</p>
+                </div>
+                <div className="text-right">
+                  <div className="font-bold text-sm text-[#081847]">{formatINR(categoryCosts.accommodation * groupSize)}</div>
+                  <div className="text-[10px] text-[#8c94a5]">{formatINR(categoryCosts.accommodation)} / person</div>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between p-3.5 rounded-xl bg-[#fffbf3] border border-[#f0e4d2]">
+                <div>
+                  <h4 className="text-xs font-bold text-[#081847]">Satvik & Pure Vegetarian Meals</h4>
+                  <p className="text-[11px] text-[#60687a]">Morning breakfast & hot traditional dinner as per package plan</p>
+                </div>
+                <div className="text-right">
+                  <div className="font-bold text-sm text-[#081847]">{formatINR(categoryCosts.meals * groupSize)}</div>
+                  <div className="text-[10px] text-[#8c94a5]">{formatINR(categoryCosts.meals)} / person</div>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between p-3.5 rounded-xl bg-[#fffbf3] border border-[#f0e4d2]">
+                <div>
+                  <h4 className="text-xs font-bold text-[#081847]">Temple Darshan & Aarti Coordination</h4>
+                  <p className="text-[11px] text-[#60687a]">Local pujari guidance, VIP lines support where arranged</p>
+                </div>
+                <div className="text-right">
+                  <div className="font-bold text-sm text-[#081847]">{formatINR(categoryCosts.darshanGuide * groupSize)}</div>
+                  <div className="text-[10px] text-[#8c94a5]">{formatINR(categoryCosts.darshanGuide)} / person</div>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between p-3.5 rounded-xl bg-[#fffbf3] border border-[#f0e4d2]">
+                <div>
+                  <h4 className="text-xs font-bold text-[#081847]">Permits, Yatra Registration & Support</h4>
+                  <p className="text-[11px] text-[#60687a]">Biometric pass assistance, 24x7 control room dispatch</p>
+                </div>
+                <div className="text-right">
+                  <div className="font-bold text-sm text-[#081847]">{formatINR(categoryCosts.permitsInsurance * groupSize)}</div>
+                  <div className="text-[10px] text-[#8c94a5]">{formatINR(categoryCosts.permitsInsurance)} / person</div>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between p-3.5 rounded-xl bg-[#fffbf3] border border-[#f0e4d2]">
+                <div>
+                  <h4 className="text-xs font-bold text-[#081847]">Tolls, State Permits & Driver Batta</h4>
+                  <p className="text-[11px] text-[#60687a]">Interstate taxes, green cess, night allowances included</p>
+                </div>
+                <div className="text-right">
+                  <div className="font-bold text-sm text-[#081847]">{formatINR(categoryCosts.miscTaxes * groupSize)}</div>
+                  <div className="text-[10px] text-[#8c94a5]">{formatINR(categoryCosts.miscTaxes)} / person</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Custom Expenses Adder */}
+          <div className="bg-white border border-[#e8dcc8] rounded-3xl p-6 shadow-sm">
+            <div className="flex items-center justify-between mb-4">
+              <div>
+                <h4 className="text-sm font-bold text-[#081847]">Add Custom or Optional Expenses</h4>
+                <p className="text-xs text-[#60687a]">E.g. Kedarnath Helicopter ticket, Special Sankalp Puja, Flights</p>
+              </div>
+              <button
+                type="button"
+                onClick={addCustomExpense}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#081847] text-white text-xs font-bold hover:bg-[#c4522a] transition-colors"
+              >
+                <Plus className="w-3.5 h-3.5" /> Add Item
+              </button>
+            </div>
+
+            {customExpenses.length === 0 ? (
+              <p className="text-xs text-[#8c94a5] italic py-2">
+                No custom expenses added yet. Click &quot;Add Item&quot; if you want to include optional helicopter rides, VIP puja, or personal rail/flight tickets.
+              </p>
+            ) : (
+              <div className="space-y-3">
+                {customExpenses.map((exp, idx) => (
+                  <div key={idx} className="flex items-center gap-3">
+                    <input
+                      type="text"
+                      placeholder="Expense description (e.g. Helicopter booking)"
+                      value={exp.name}
+                      onChange={(e) => updateCustomExpense(idx, 'name', e.target.value)}
+                      className="flex-1 bg-[#fffbf3] border border-[#e8dcc8] rounded-xl px-3.5 py-2 text-xs font-medium text-[#081847] focus:outline-none focus:border-[#f47c20]"
+                    />
+                    <div className="relative w-36">
+                      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-[#60687a]">₹</span>
+                      <input
+                        type="number"
+                        placeholder="Amount"
+                        value={exp.amount}
+                        onChange={(e) => updateCustomExpense(idx, 'amount', e.target.value)}
+                        className="w-full pl-7 pr-3 py-2 bg-[#fffbf3] border border-[#e8dcc8] rounded-xl text-xs font-bold text-[#081847] focus:outline-none focus:border-[#f47c20]"
+                      />
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => removeCustomExpense(idx)}
+                      className="p-2 text-red-500 hover:bg-red-50 rounded-lg transition-colors"
+                    >
+                      <Minus className="w-4 h-4" />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
 
-        {/* Summary */}
-        <div className="space-y-6">
-          <div className="bg-gradient-to-br from-green-50 to-blue-50 p-6 rounded-xl border border-green-200">
-            <h4 className="text-xl font-bold text-gray-800 mb-4 flex items-center">
-              <PieChart className="w-6 h-6 mr-2 text-green-500" />
-              Budget Summary
-            </h4>
-            
-            <div className="space-y-3">
-              <div className="flex justify-between text-lg">
-                <span className="text-gray-700">Total Budget:</span>
-                <span className="font-bold text-2xl text-green-600">
-                  ₹{calculateTotal().toLocaleString()}
-                </span>
+        {/* Right Column: Grand Total & Booking Action */}
+        <div className="lg:col-span-5 space-y-6">
+          <div className="bg-gradient-to-br from-[#081847] to-[#142866] text-white rounded-3xl p-6 sm:p-8 shadow-xl">
+            <div className="inline-flex items-center gap-2 text-[#ffad13] text-xs font-bold uppercase tracking-wider mb-4">
+              <PieChart className="w-4 h-4" /> Total Estimated Investment
+            </div>
+
+            <div className="mb-6">
+              <div className="text-xs text-white/70">Total for {groupSize} Pilgrims ({comfort.toUpperCase()})</div>
+              <div className="text-3xl sm:text-4xl font-bold text-white mt-1">
+                {formatINR(totalBudget)}
               </div>
-              
-              <div className="flex justify-between">
-                <span className="text-gray-700">Per Person:</span>
-                <span className="font-semibold text-xl text-blue-600">
-                  ₹{getPerPersonCost().toLocaleString()}
-                </span>
+              <div className="inline-block mt-2 px-3 py-1 rounded-full bg-white/10 text-xs text-[#ffad13] font-semibold border border-white/10">
+                ≈ {formatINR(finalPerPerson)} per person
               </div>
-              
-              <div className="flex justify-between text-sm text-gray-600">
-                <span>Group Size:</span>
-                <span>{groupSize} person{groupSize > 1 ? 's' : ''}</span>
+            </div>
+
+            {/* Payment Milestone Schedule */}
+            <div className="space-y-3 pt-4 border-t border-white/15 text-xs">
+              <div className="font-bold uppercase tracking-wider text-white/90 mb-2">
+                Standard Booking Milestones:
               </div>
-              
-              <div className="flex justify-between text-sm text-gray-600">
-                <span>Comfort Level:</span>
-                <span className="capitalize">{comfort}</span>
+              <div className="flex justify-between items-center text-white/80">
+                <span>1. Booking Advance Token (30%):</span>
+                <span className="font-bold text-white">{formatINR(Math.round(totalBudget * 0.3))}</span>
+              </div>
+              <div className="flex justify-between items-center text-white/80">
+                <span>2. Before Vehicle Departure (50%):</span>
+                <span className="font-bold text-white">{formatINR(Math.round(totalBudget * 0.5))}</span>
+              </div>
+              <div className="flex justify-between items-center text-white/80">
+                <span>3. On Hotel Check-in / Mid Yatra (20%):</span>
+                <span className="font-bold text-white">{formatINR(Math.round(totalBudget * 0.2))}</span>
+              </div>
+            </div>
+
+            {/* CTAs */}
+            <div className="space-y-3 mt-8">
+              <a
+                href={waUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition-all shadow-lg shadow-emerald-950/20"
+              >
+                <MessageCircle className="w-4 h-4" /> Send Estimate on WhatsApp
+              </a>
+
+              <div className="grid grid-cols-2 gap-3">
+                <button
+                  type="button"
+                  onClick={handlePrint}
+                  className="inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold border border-white/20 transition-colors"
+                >
+                  <Download className="w-3.5 h-3.5" /> Print Estimate
+                </button>
+                <a
+                  href={currentTrip.detailUrl || `/trips/${currentTrip.slug}`}
+                  className="inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold border border-white/20 transition-colors"
+                >
+                  View Details <ArrowRight className="w-3.5 h-3.5" />
+                </a>
               </div>
             </div>
           </div>
 
-          {/* Budget Tips */}
-          <div className="bg-yellow-50 p-4 rounded-lg border border-yellow-200">
-            <h5 className="font-semibold text-yellow-800 mb-2">Budget Tips:</h5>
-            <ul className="text-yellow-700 text-sm space-y-1">
-              <li>• Book early for better accommodation rates</li>
-              <li>• Keep 10-15% extra for emergencies</li>
-              <li>• Group bookings often get discounts</li>
-              <li>• Off-season travel can reduce costs by 20-30%</li>
-              <li>• Compare multiple transport options</li>
-            </ul>
-          </div>
-
-          {/* Payment Timeline */}
-          <div className="bg-blue-50 p-4 rounded-lg border border-blue-200">
-            <h5 className="font-semibold text-blue-800 mb-2">Payment Timeline:</h5>
-            <div className="space-y-2 text-sm">
-              <div className="flex justify-between">
-                <span className="text-blue-700">Advance (30%):</span>
-                <span className="font-semibold">₹{Math.round(calculateTotal() * 0.3).toLocaleString()}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-blue-700">Pre-departure (50%):</span>
-                <span className="font-semibold">₹{Math.round(calculateTotal() * 0.5).toLocaleString()}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-blue-700">Final (20%):</span>
-                <span className="font-semibold">₹{Math.round(calculateTotal() * 0.2).toLocaleString()}</span>
-              </div>
+          {/* Transparency Ribbon */}
+          <div className="bg-[#fffbf3] border border-[#e8dcc8] rounded-2xl p-5 text-xs text-[#60687a] space-y-2">
+            <div className="flex items-center gap-2 text-[#081847] font-bold">
+              <ShieldCheck className="w-4 h-4 text-[#f47c20]" />
+              Sonia Travels Transparency Guarantee
             </div>
+            <p>
+              • No hidden fees. Prices include commercial vehicle permits, driver accommodation, and fuel.
+            </p>
+            <p>
+              • Rates subject to peak festival dates (Diwali, Chardham opening, Janmashtami). Call <strong>+91 88820 27219</strong> for customized private quotes.
+            </p>
           </div>
-
-          {/* Action Button */}
-          <button
-            onClick={() => alert('Budget report will be downloaded!')}
-            className="w-full bg-green-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-600 transition-colors flex items-center justify-center"
-          >
-            <Download className="w-5 h-5 mr-2" />
-            Download Budget Report
-          </button>
         </div>
       </div>
     </div>
-  );
-};
-
-export default BudgetPlanner;
+  )
+}

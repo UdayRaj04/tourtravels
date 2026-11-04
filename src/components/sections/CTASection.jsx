@@ -1,5 +1,5 @@
 const WA_URL =
-  'https://wa.me/918884459994?text=Namaste%20Shubhayatra%20Holidays%2C%20please%20share%20upcoming%20yatra%20packages%20from%20Bengaluru.'
+  'https://wa.me/918884459994?text=Namaste%20Shubhayatra%20Holidays%2C%20please%20share%20upcoming%20trip%20packages.'
 
 export default function CTASection() {
   return (

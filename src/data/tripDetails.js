@@ -3,26 +3,47 @@ export const tripDetails = {
   
   "ayodhya-varanasi-prayagraj-bodhgaya-tour": {
     "videoUrl": "https://youtu.be/kiZ7wjWN_Gs?si=G4EZVz2CIjfB2sZx",
+    "heroImage": "/images/trips/varanasi_kashi_vishwanath.jpg",
     "gallery": [
-      {
-        "src": "https://images.unsplash.com/photo-1561361513-2d000a50f0dc",
-        "alt": "Sacred temple architecture in India",
-        "caption": "Discover the spiritual heritage of Ayodhya"
+          {
+            "src": "/images/trips/ayodhya_ram_mandir.jpg",
+            "alt": "Ram Janmabhoomi Temple Ayodhya",
+            "caption": "Grand Ram Janmabhoomi Mandir — the divine birthplace of Lord Ram, Ayodhya"
       },
-      {
-        "src": "https://images.unsplash.com/photo-1564769625905-50e93615e769",
-        "alt": "Indian religious architecture",
-        "caption": "Explore the sacred temples of Varanasi"
+          {
+            "src": "/images/hero3e6e.jpg",
+            "alt": "Hanuman Garhi Temple Ayodhya",
+            "caption": "Hanuman Garhi — the fort-temple guarding Ayodhya"
       },
-      {
-        "src": "https://images.unsplash.com/photo-1606293926075-69a00dbfde81",
-        "alt": "Buddhist heritage architecture",
-        "caption": "Experience the Buddhist heritage of Bodhgaya"
+          {
+            "src": "/images/herofed1.jpg",
+            "alt": "Sarayu River Ghats Ayodhya",
+            "caption": "Sacred Sarayu River Ghats and evening deepotsav aarti, Ayodhya"
       },
-      {
-        "src": "https://images.unsplash.com/photo-1548013146-72479768bada",
-        "alt": "Historic Indian monument",
-        "caption": "Discover India's timeless cultural and spiritual landmarks"
+          {
+            "src": "/images/hero3eb7.jpg",
+            "alt": "Triveni Sangam Prayagraj",
+            "caption": "Holy Triveni Sangam — confluence of Ganga, Yamuna & Saraswati, Prayagraj"
+      },
+          {
+            "src": "/images/trips/varanasi_kashi_vishwanath.jpg",
+            "alt": "Kashi Vishwanath Corridor Varanasi",
+            "caption": "Kashi Vishwanath Jyotirlinga Corridor — evening golden glory, Varanasi"
+      },
+          {
+            "src": "/images/hero06c8.jpg",
+            "alt": "Ganga Aarti Dashashwamedh Ghat Varanasi",
+            "caption": "Spectacular evening Ganga Aarti at Dashashwamedh Ghat, Varanasi"
+      },
+          {
+            "src": "https://images.unsplash.com/photo-1571401835393-8c5f35328320?w=1200&q=85",
+            "alt": "Mahabodhi Temple Bodhgaya",
+            "caption": "UNESCO Mahabodhi Temple & sacred Bodhi Tree, Bodhgaya"
+      },
+          {
+            "src": "https://images.unsplash.com/photo-1612878010854-1250ddc65df0?w=1200&q=85",
+            "alt": "Vishnupad Temple Gaya",
+            "caption": "Vishnupad Temple on Falgu River — Pind Daan rituals, Gaya"
       }
     ],
     "overview": "This 5-night, 6-day pilgrimage tour by Sonia Travels covers Ayodhya, Prayagraj, Varanasi, Bodhgaya and Gaya. Explore revered temples, sacred river ghats, religious landmarks and Buddhist heritage sites. The package is quoted at ₹26,800 per person for 4 members, with 3-star hotel accommodation, meals as arranged and group transport. The itinerary starts in Ayodhya and concludes after sightseeing in the Bodhgaya and Gaya area. Confirm the final hotel-night allocation, meal plan and departure transfer details before booking.",
@@ -195,26 +216,47 @@ export const tripDetails = {
   
   "nepal-tour": {
     "videoUrl": "https://youtu.be/kiZ7wjWN_Gs?si=G4EZVz2CIjfB2sZx",
+    "heroImage": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=1600&q=85",
     "gallery": [
-      {
-        "src": "https://images.unsplash.com/photo-1544735716-392fe2489ffa",
-        "alt": "Himalayan mountain scenery",
-        "caption": "Discover the breathtaking Himalayan landscapes of Nepal"
+          {
+            "src": "/images/trips/nepal_pashupatinath.jpg",
+            "alt": "Pashupatinath Temple Kathmandu Nepal",
+            "caption": "Pashupatinath Temple on the Bagmati River — the supreme Shiva shrine, Kathmandu"
       },
-      {
-        "src": "https://images.unsplash.com/photo-1605649487212-47bdab064df7",
-        "alt": "Nepal mountain valley",
-        "caption": "Experience Nepal's natural beauty and mountain scenery"
+          {
+            "src": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1200&q=85",
+            "alt": "Boudhanath Stupa Kathmandu",
+            "caption": "Boudhanath Stupa — the giant mandala with all-seeing Buddha eyes, Kathmandu"
       },
-      {
-        "src": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23",
-        "alt": "Mountain landscape",
-        "caption": "Scenic mountain views along your Nepal journey"
+          {
+            "src": "https://images.unsplash.com/photo-1518729571851-5555bb9e0f2a?w=1200&q=85",
+            "alt": "Kathmandu Durbar Square",
+            "caption": "UNESCO Kathmandu Durbar Square with ancient palaces and temples"
       },
-      {
-        "src": "https://images.unsplash.com/photo-1501785888041-af3ef285b470",
-        "alt": "Lake surrounded by mountains",
-        "caption": "Relax beside the beautiful lakes and hills of Pokhara"
+          {
+            "src": "https://images.unsplash.com/photo-1570978967902-a0da5dfdc728?w=1200&q=85",
+            "alt": "Swayambhunath Monkey Temple Nepal",
+            "caption": "Swayambhunath Stupa — the Monkey Temple on the hilltop, Kathmandu"
+      },
+          {
+            "src": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=1600&q=85",
+            "alt": "Phewa Lake Pokhara Nepal",
+            "caption": "Phewa Lake with Annapurna reflections and the Tal Barahi Temple, Pokhara"
+      },
+          {
+            "src": "https://images.unsplash.com/photo-1486911278844-a81c5267e227?w=1200&q=85",
+            "alt": "Annapurna Himalayan Range Nepal",
+            "caption": "Majestic Annapurna and Machapuchare peaks — the fishtail mountain, Pokhara"
+      },
+          {
+            "src": "/images/herof443.jpg",
+            "alt": "Lumbini Buddha Birthplace Nepal",
+            "caption": "Lumbini — the sacred birthplace of Lord Gautam Buddha"
+      },
+          {
+            "src": "/images/hero3519.jpg",
+            "alt": "Muktinath Temple Mustang Nepal",
+            "caption": "Muktinath Temple in the arid Mustang plateau — sacred to Hindus & Buddhists"
       }
     ],
     "overview": "Experience a memorable 5-night, 6-day Nepal tour with Sonia Travels, covering Kathmandu and Pokhara. Explore Boudhanath Stupa, Pashupatinath Temple, Swayambhunath Stupa, Kathmandu Durbar Square, Jal Narayan Temple, Pumdikot Mahadev, Devi's Fall, Gupteshwor Cave and Seti River. Enjoy views around Phewa Lake and travel through scenic Himalayan landscapes. The package is designed for 5 members, with 3-star hotel accommodation, breakfast, dinner and private Scorpio transportation. The tour begins and ends in Kathmandu. Flights, GST, boat rides, cable car tickets and other excluded services are payable separately.",
@@ -380,27 +422,48 @@ export const tripDetails = {
   },
   
   "chardham-yatra": {
-    "videoUrl": "https://youtu.be/kiZ7wjWN_Gs?si=G4EZVz2CIjfB2sZx",
+    "videoUrl": "https://www.youtube.com/watch?v=oRFYfZokF4s",
+    "heroImage": "/images/trips/chardham_kedarnath.jpg",
     "gallery": [
-      {
-        "src": "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23",
-        "alt": "Himalayan mountain scenery",
-        "caption": "A spiritual journey through the Himalayas"
+          {
+            "src": "/images/trips/chardham_kedarnath.jpg",
+            "alt": "Kedarnath Temple Himalayas",
+            "caption": "Kedarnath Jyotirlinga Temple surrounded by snow-capped Himalayan peaks"
       },
-      {
-        "src": "https://images.unsplash.com/photo-1605649487212-47bdab064df7",
-        "alt": "Mountain pilgrimage landscape",
-        "caption": "Discover the sacred Himalayan region"
+          {
+            "src": "/images/hero1167.jpg",
+            "alt": "Badrinath Temple Valley",
+            "caption": "Badrinath Dham — the Vishnu shrine in the Alaknanda valley, Uttarakhand"
       },
-      {
-        "src": "https://images.unsplash.com/photo-1544735716-392fe2489ffa",
-        "alt": "Mountain valley and scenic peaks",
-        "caption": "Beautiful mountain landscapes along the Yatra"
+          {
+            "src": "/images/hero7963.jpg",
+            "alt": "Yamunotri Shrine Himalayan Valley",
+            "caption": "Yamunotri Dham — the sacred source of the Yamuna River, Uttarkashi"
       },
-      {
-        "src": "https://images.unsplash.com/photo-1595815771614-ade9d652a65d",
-        "alt": "Mountain landscape",
-        "caption": "A memorable journey through Uttarakhand"
+          {
+            "src": "/images/hero7a4c.jpg",
+            "alt": "Gangotri Temple Bhagirathi River",
+            "caption": "Gangotri Temple beside the rushing Bhagirathi River — source of the Ganga"
+      },
+          {
+            "src": "/images/herofed1.jpg",
+            "alt": "Har Ki Pauri Ghat Haridwar",
+            "caption": "Har Ki Pauri — the most sacred ghat in Haridwar, gateway to the Himalayas"
+      },
+          {
+            "src": "/images/hero4889.jpg",
+            "alt": "Rishikesh Yoga Capital Ganga",
+            "caption": "Rishikesh — the World Capital of Yoga on the emerald-green Ganga"
+      },
+          {
+            "src": "/images/hero0cb1.jpg",
+            "alt": "Himalayan Sunrise Peaks",
+            "caption": "Breathtaking Himalayan sunrise panorama on the Chardham route"
+      },
+          {
+            "src": "/images/hero59fe.jpg",
+            "alt": "Guptkashi Temple Rudraprayag",
+            "caption": "Guptkashi — the Vishwanath temple and Ardhanarinateshwar shrine en route to Kedarnath"
       }
     ],
     "overview": "Embark on an 11-night, 12-day Chardham Yatra from Delhi with Sonia Travels Solutions & Hospitality. This spiritual pilgrimage covers Yamunotri, Gangotri, Kedarnath and Badrinath, along with Haridwar, Uttarkashi, Guptkashi, Pipalkothi and Rishikesh. The package is designed for a group of 12 members and includes standard hotel accommodation, breakfast, dinner and a 16-seater Tempo Traveller. The tour begins and ends in Delhi. Trekking, pony or doli services, helicopter tickets and other excluded services are payable separately.",
@@ -574,26 +637,47 @@ export const tripDetails = {
 
   "delhi-vaishno-devi-amarnath-srinagar-amritsar-tour": {
     "videoUrl": "https://youtu.be/kiZ7wjWN_Gs?si=G4EZVz2CIjfB2sZx",
+    "heroImage": "/images/trips/amritsar_golden_temple.jpg",
     "gallery": [
-      {
-        "src": "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?w=800&q=80",
-        "alt": "Scenic Himalayan mountain landscape",
-        "caption": "Discover the majestic beauty of the Himalayan mountains"
+          {
+            "src": "/images/hero7f0e.jpg",
+            "alt": "Maa Vaishno Devi Katra Shrine",
+            "caption": "Maa Vaishno Devi — the most visited Shaktipeeth in the Trikuta Mountains, Katra"
       },
-      {
-        "src": "https://images.unsplash.com/photo-1566837497312-7be7830ae9b1?w=800&q=80",
-        "alt": "Mountain valley and lake scenery",
-        "caption": "Experience the breathtaking landscapes of Kashmir"
+          {
+            "src": "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=1200&q=85",
+            "alt": "Amarnath Cave Shrine Kashmir",
+            "caption": "Sacred Amarnath Cave Shrine with the natural ice Shivalingam, Kashmir Himalayas"
       },
-      {
-        "src": "https://images.unsplash.com/photo-1548013146-72479768bada?w=800&q=80",
-        "alt": "Historic Indian temple architecture",
-        "caption": "Explore India's spiritual traditions and sacred heritage"
+          {
+            "src": "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?w=1600&q=85",
+            "alt": "Dal Lake Srinagar Kashmir Houseboat",
+            "caption": "Dal Lake with traditional ornate wooden houseboats — the Venice of the East, Srinagar"
       },
-      {
-        "src": "https://images.unsplash.com/photo-1473116763249-2faaef81ccda?w=800&q=80",
-        "alt": "Beautiful natural landscape",
-        "caption": "Enjoy memorable journeys through India's scenic destinations"
+          {
+            "src": "https://images.unsplash.com/photo-1590080875851-3d81ce6a8d15?w=1200&q=85",
+            "alt": "Mughal Garden Srinagar Kashmir",
+            "caption": "Shalimar Bagh — the magnificent Mughal garden with mountain backdrop, Srinagar"
+      },
+          {
+            "src": "https://images.unsplash.com/photo-1565073182887-6bcefbe225b1?w=1200&q=85",
+            "alt": "Gulmarg Snow Meadow Kashmir",
+            "caption": "Gulmarg — the golden meadow blanketed in snow with ski slopes and gondola"
+      },
+          {
+            "src": "https://images.unsplash.com/photo-1626021253931-20d2c0cdb1b6?w=1200&q=85",
+            "alt": "Pahalgam Lidder Valley Kashmir",
+            "caption": "Pahalgam — serene Lidder Valley with rushing mountain stream and pine forests"
+      },
+          {
+            "src": "/images/trips/amritsar_golden_temple.jpg",
+            "alt": "Harmandir Sahib Golden Temple Amritsar",
+            "caption": "Harmandir Sahib (Golden Temple) — golden reflection in the Amrit Sarovar pool, Amritsar"
+      },
+          {
+            "src": "/images/hero891c.jpg",
+            "alt": "Golden Temple Amritsar Daytime",
+            "caption": "Golden Temple — the Sikh holiest shrine glowing in daylight, Amritsar"
       }
     ],
     "overview": "Join Sonia Travels Solutions & Hospitality on a 10-day spiritual and scenic journey covering Delhi, Katra, Vaishno Devi, Amarnath Cave, Srinagar, Gulmarg and Amritsar. Seek blessings at two important Himalayan pilgrimage destinations, discover Kashmir's gardens and mountain scenery, and explore the spiritual and historical landmarks of Amritsar. The package includes hotel accommodation, a Baltal tent stay, meals except at Baltal, and group transportation.",
@@ -791,26 +875,47 @@ export const tripDetails = {
   
   "bhubaneswar-konark-puri-jagannath-tour": {
     "videoUrl": "https://youtu.be/kiZ7wjWN_Gs?si=G4EZVz2CIjfB2sZx",
+    "heroImage": "https://images.unsplash.com/photo-1600100397608-f010f4433658?w=1600&q=85",
     "gallery": [
-      {
-        "src": "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?w=800&q=80",
-        "alt": "Traditional Indian temple architecture",
-        "caption": "Discover the magnificent temple heritage of Odisha"
+          {
+            "src": "/images/hero9df0.jpg",
+            "alt": "Puri Jagannath Temple Odisha",
+            "caption": "Jagannath Temple Puri — the 12th-century sacred shrine of Lord Jagannath, Odisha"
       },
-      {
-        "src": "https://images.unsplash.com/photo-1606293926075-69a00dbfde81?w=800&q=80",
-        "alt": "Historic Indian temple architecture",
-        "caption": "Explore the ancient architecture and spiritual traditions of India"
+          {
+            "src": "https://images.unsplash.com/photo-1600100397608-f010f4433658?w=1600&q=85",
+            "alt": "Konark Sun Temple Odisha UNESCO",
+            "caption": "Konark Sun Temple — UNESCO World Heritage stone chariot masterpiece, Odisha"
       },
-      {
-        "src": "https://images.unsplash.com/photo-1473116763249-2faaef81ccda?w=800&q=80",
-        "alt": "Beautiful beach and coastal landscape",
-        "caption": "Enjoy the scenic coastline and peaceful beaches of Odisha"
+          {
+            "src": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&q=85",
+            "alt": "Puri Beach Odisha Golden Sand",
+            "caption": "Puri Beach — the golden sandy shore along the Bay of Bengal, Odisha"
       },
-      {
-        "src": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800&q=80",
-        "alt": "Natural landscape with lush greenery",
-        "caption": "Experience the natural beauty and landscapes of eastern India"
+          {
+            "src": "https://images.unsplash.com/photo-1559494007-9f5847c49d94?w=1200&q=85",
+            "alt": "Chilika Lake Odisha Migratory Birds",
+            "caption": "Chilika Lake — Asia's largest brackish water lagoon with Irrawaddy dolphins & flamingos"
+      },
+          {
+            "src": "https://images.unsplash.com/photo-1612878010854-1250ddc65df0?w=1200&q=85",
+            "alt": "Bhubaneswar Temple City Odisha",
+            "caption": "Bhubaneswar — the ancient temple city with 700 historic Hindu shrines, Odisha"
+      },
+          {
+            "src": "https://images.unsplash.com/photo-1600100397608-f010f4433658?w=1600&q=85",
+            "alt": "Konark Sun Temple Wheel Carving",
+            "caption": "Iconic 24-spoke stone chariot wheels of the Konark Sun Temple — symbol of Odisha"
+      },
+          {
+            "src": "/images/hero9df0.jpg",
+            "alt": "Puri Jagannath Mahaprasad",
+            "caption": "The sacred Mahaprasad offered at Jagannath Temple — blessed food for all yatris"
+      },
+          {
+            "src": "https://images.unsplash.com/photo-1559494007-9f5847c49d94?w=1200&q=85",
+            "alt": "Satapada Chilika Dolphin Spotting",
+            "caption": "Satapada — boat excursion on Chilika Lake spotting Irrawaddy dolphins"
       }
     ],
     "overview": "Experience the spiritual charm, architectural wonders and coastal beauty of Odisha with Sonia Travels Solutions & Hospitality. This 4-day, 3-night journey covers Bhubaneswar, Konark and Puri, including the famous Jagannath Temple, Konark Sun Temple, Chilika Lake and historic temples of Bhubaneswar. Enjoy 3-star accommodation, breakfast, dinner and private Ertiga transportation for a comfortable family or group holiday.",
@@ -947,21 +1052,47 @@ export const tripDetails = {
   
   "mahakaleshwar-omkareshwar-tour": {
     "videoUrl": "https://youtu.be/kiZ7wjWN_Gs?si=G4EZVz2CIjfB2sZx",
+    "heroImage": "/images/hero90d6.jpg",
     "gallery": [
-      {
-        "src": "https://images.unsplash.com/photo-1606293926075-69a00dbfde81?w=800&q=80",
-        "alt": "Traditional Indian temple architecture",
-        "caption": "Experience the spiritual heritage of India's sacred temples"
+          {
+            "src": "/images/hero8fe5.jpg",
+            "alt": "Mahakaleshwar Jyotirlinga Ujjain",
+            "caption": "Mahakaleshwar Jyotirlinga — the lord of time, Ujjain's supreme Shiva shrine"
       },
-      {
-        "src": "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?w=800&q=80",
-        "alt": "Temple architecture and religious heritage",
-        "caption": "Discover the ancient traditions and sacred shrines of Madhya Pradesh"
+          {
+            "src": "/images/hero90d6.jpg",
+            "alt": "Omkareshwar Jyotirlinga Island Temple",
+            "caption": "Omkareshwar Temple on the Om-shaped island in the Narmada River, Madhya Pradesh"
       },
-      {
-        "src": "https://images.unsplash.com/photo-1548013146-72479768bada?w=800&q=80",
-        "alt": "Historic Indian monument",
-        "caption": "Explore India's remarkable architectural and cultural heritage"
+          {
+            "src": "https://images.unsplash.com/photo-1612878010854-1250ddc65df0?w=1200&q=85",
+            "alt": "Ujjain City Shipraa River",
+            "caption": "Ujjain — ancient city on the Shipra River, host of the Kumbh Mela every 12 years"
+      },
+          {
+            "src": "https://images.unsplash.com/photo-1565073182887-6bcefbe225b1?w=1200&q=85",
+            "alt": "Narmada River Ghats Maheshwar",
+            "caption": "Sacred Narmada River Ghats at Maheshwar — temple reflections in the holy water"
+      },
+          {
+            "src": "https://images.unsplash.com/photo-1587474260584-136574528ed5?w=1200&q=85",
+            "alt": "Maheshwar Fort Ahilyabai Holkar",
+            "caption": "Maheshwar Fort and Ahilyeshwar Temple — the heritage city of Queen Ahilyabai Holkar"
+      },
+          {
+            "src": "/images/hero8fe5.jpg",
+            "alt": "Mahakaleshwar Bhasma Aarti Ujjain",
+            "caption": "The sacred Bhasma Aarti ceremony at Mahakaleshwar — performed with sacred ash at dawn"
+      },
+          {
+            "src": "/images/hero90d6.jpg",
+            "alt": "Omkareshwar Narmada Parikrama",
+            "caption": "Narmada Parikrama at Omkareshwar — the sacred circumambulation of the island shrine"
+      },
+          {
+            "src": "https://images.unsplash.com/photo-1565073182887-6bcefbe225b1?w=1200&q=85",
+            "alt": "Indore City Landmarks",
+            "caption": "Indore — the commercial capital of Madhya Pradesh, Rajwada Palace & Lal Baagh"
       }
     ],
     "overview": "Experience a memorable spiritual getaway through the holy destinations of Madhya Pradesh with Sonia Travels Solutions & Hospitality. This 4-day, 3-night package includes Indore sightseeing, visits to Omkareshwar and Maheshwar, and darshan at Mahakaleshwar Jyotirlinga in Ujjain. Enjoy 3-star accommodation, double-sharing rooms, breakfast, dinner and private sedan transportation.",
@@ -1088,22 +1219,48 @@ export const tripDetails = {
   },
   
   "do-dham-yatra": {
-    "videoUrl": "https://youtu.be/kiZ7wjWN_Gs?si=G4EZVz2CIjfB2sZx",
+    "videoUrl": "https://youtube.com/watch?v=bXP0hoTw8hA",
+    "heroImage": "/images/hero1167.jpg",
     "gallery": [
-      {
-        "src": "https://images.unsplash.com/photo-1605649487212-47bdab064df7?w=800&q=80",
-        "alt": "Himalayan mountain landscape",
-        "caption": "Discover the spiritual beauty of the Himalayas"
+          {
+            "src": "/images/hero04da.jpg",
+            "alt": "Kedarnath Temple Stone Himalayas",
+            "caption": "Kedarnath Temple — the ancient 8th-century stone shrine at 3,583 metres altitude"
       },
-      {
-        "src": "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=800&q=80",
-        "alt": "Mountain scenery in Uttarakhand",
-        "caption": "Journey through the breathtaking valleys of Uttarakhand"
+          {
+            "src": "/images/trips/chardham_kedarnath.jpg",
+            "alt": "Kedarnath Peak Snow Mountains",
+            "caption": "Kedarnath surrounded by the majestic snow-covered Himalayan peaks"
       },
-      {
-        "src": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=800&q=80",
-        "alt": "Himalayan peaks and mountain scenery",
-        "caption": "Experience the serenity of the Himalayan mountains"
+          {
+            "src": "/images/hero1167.jpg",
+            "alt": "Badrinath Temple Alaknanda Valley",
+            "caption": "Badrinath Dham — the sacred Vishnu shrine at 3,133 metres in the Alaknanda valley"
+      },
+          {
+            "src": "/images/hero59fe.jpg",
+            "alt": "Guptkashi Rudrprayag Himalayan Village",
+            "caption": "Guptkashi — the Vishwanath temple and riverside town, gateway to Kedarnath"
+      },
+          {
+            "src": "/images/hero0cb1.jpg",
+            "alt": "Himalayan Valley Do Dham Route",
+            "caption": "Spectacular Himalayan valley scenery along the Do Dham Yatra road route"
+      },
+          {
+            "src": "/images/hero4889.jpg",
+            "alt": "Rishikesh Ganga Do Dham Start",
+            "caption": "Rishikesh — the starting point of the Do Dham Yatra spiritual journey"
+      },
+          {
+            "src": "/images/herofed1.jpg",
+            "alt": "Haridwar Ganga Aarti Har Ki Pauri",
+            "caption": "Har Ki Pauri Haridwar — the auspicious beginning of every Himalayan pilgrimage"
+      },
+          {
+            "src": "/images/hero1167.jpg",
+            "alt": "Mana Village Last Indian Village",
+            "caption": "Mana Village near Badrinath — the last Indian village before the Tibet border"
       }
     ],
     "overview": "Join Sonia Travels Solutions & Hospitality for a 6-day Do Dham pilgrimage covering the sacred shrines of Kedarnath and Badrinath. Starting from the Dehradun/Haridwar region, this journey combines spiritual experiences, scenic mountain drives and overnight stays in standard hotels and a Kedarnath camp. The package is designed for pilgrims seeking a comfortable and memorable Himalayan yatra.",
@@ -1237,28 +1394,49 @@ export const tripDetails = {
   "srinagar-sonamarg-gulmarg-pahalgam-tour": {
     "videoUrl": "https://youtu.be/kiZ7wjWN_Gs?si=G4EZVz2CIjfB2sZx",
     
-"gallery": [
-  {
-    "src": "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?w=800&q=80",
-    "alt": "Scenic mountain landscape in Kashmir",
-    "caption": "Discover the breathtaking natural beauty of Kashmir"
-  },
-  {
-    "src": "https://images.unsplash.com/photo-1566837497312-7be7830ae9b1?w=800&q=80",
-    "alt": "Beautiful lake and mountain scenery",
-    "caption": "Enjoy the peaceful lakes and majestic mountains of Srinagar"
-  },
-  {
-    "src": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800&q=80",
-    "alt": "Lush green valley surrounded by mountains",
-    "caption": "Explore the enchanting valleys of Sonamarg and Pahalgam"
-  },
-  {
-    "src": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&q=80",
-    "alt": "Snow-capped mountain peaks",
-    "caption": "Experience the spectacular mountain scenery of Gulmarg"
-  }
-],
+"heroImage": "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?w=1600&q=85",
+    "gallery": [
+          {
+            "src": "/images/hero6b10.jpg",
+            "alt": "Dal Lake Srinagar Kashmir Valley",
+            "caption": "Dal Lake Srinagar — the jewel of Kashmir with floating gardens and houseboats"
+      },
+          {
+            "src": "https://images.unsplash.com/photo-1570655652364-2e0a67455ac6?w=1200&q=85",
+            "alt": "Shikara Boat Dal Lake Srinagar",
+            "caption": "Shikara ride on Dal Lake — the most iconic Kashmir experience at dawn"
+      },
+          {
+            "src": "https://images.unsplash.com/photo-1570655652364-2e0a67455ac6?w=1200&q=85",
+            "alt": "Sonamarg Golden Meadow Glacier Valley",
+            "caption": "Sonamarg — the golden meadow with the Thajiwas glacier at the valley's head"
+      },
+          {
+            "src": "https://images.unsplash.com/photo-1565073182887-6bcefbe225b1?w=1200&q=85",
+            "alt": "Gulmarg Snow Ski Resort Kashmir",
+            "caption": "Gulmarg — the famous snow-covered meadow with Asia's highest gondola cable car"
+      },
+          {
+            "src": "https://images.unsplash.com/photo-1626021253931-20d2c0cdb1b6?w=1200&q=85",
+            "alt": "Pahalgam Lidder River Valley",
+            "caption": "Pahalgam — the shepherd's village in the Lidder Valley, gateway to Amarnath"
+      },
+          {
+            "src": "https://images.unsplash.com/photo-1590080875851-3d81ce6a8d15?w=1200&q=85",
+            "alt": "Shalimar Bagh Mughal Garden Srinagar",
+            "caption": "Shalimar Bagh — the UNESCO Mughal garden with Chinar trees and mountain views"
+      },
+          {
+            "src": "/images/hero6b10.jpg",
+            "alt": "Kashmir Houseboat Dal Lake Luxury",
+            "caption": "Traditional ornate wooden houseboat stay — the unforgettable Kashmir experience"
+      },
+          {
+            "src": "https://images.unsplash.com/photo-1565073182887-6bcefbe225b1?w=1200&q=85",
+            "alt": "Gulmarg Adventure Snow Activities",
+            "caption": "Gulmarg adventure — skiing, snow tubing and gondola rides in the Pir Panjal range"
+      }
+    ],
 
     "overview": "Explore the enchanting valleys of Kashmir with a six-day holiday covering Srinagar, Sonamarg, Gulmarg and Pahalgam. Experience a traditional houseboat stay, the famous gardens of Srinagar, a shikara ride on Dal Lake, and the natural beauty of Kashmir's mountains and valleys.",
     "highlights": [
@@ -1380,21 +1558,47 @@ export const tripDetails = {
   
   "delhi-agra-jaipur-tour": {
     "videoUrl": "https://youtu.be/kiZ7wjWN_Gs?si=G4EZVz2CIjfB2sZx",
+    "heroImage": "https://images.unsplash.com/photo-1477587458883-47145ed94245?w=1600&q=85",
     "gallery": [
-      {
-        "src": "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800&q=80",
-        "alt": "Taj Mahal in Agra",
-        "caption": "Experience the timeless beauty of the Taj Mahal"
+          {
+            "src": "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=1600&q=85",
+            "alt": "Taj Mahal Agra Sunrise Reflection",
+            "caption": "Taj Mahal — the eternal monument of love, glowing at sunrise in Agra"
       },
-      {
-        "src": "https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?w=800&q=80",
-        "alt": "Hawa Mahal in Jaipur",
-        "caption": "Explore Jaipur's royal architecture and heritage"
+          {
+            "src": "https://images.unsplash.com/photo-1587474260584-136574528ed5?w=1200&q=85",
+            "alt": "Agra Fort Red Sandstone UNESCO",
+            "caption": "Agra Fort — the magnificent red sandstone Mughal fort, UNESCO World Heritage Site"
       },
-      {
-        "src": "https://images.unsplash.com/photo-1567157577867-05ccb1388e66?w=800&q=80",
-        "alt": "Historic architecture in India",
-        "caption": "Discover India's vibrant history and culture"
+          {
+            "src": "https://images.unsplash.com/photo-1477587458883-47145ed94245?w=1200&q=85",
+            "alt": "Amber Fort Jaipur Rajasthan",
+            "caption": "Amber Fort — the hilltop Rajput palace overlooking Maota Lake, Jaipur"
+      },
+          {
+            "src": "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=1200&q=85",
+            "alt": "Hawa Mahal Palace of Winds Jaipur",
+            "caption": "Hawa Mahal — the iconic pink sandstone Palace of Winds with 953 windows, Jaipur"
+      },
+          {
+            "src": "/images/herobe9e.jpg",
+            "alt": "Jaipur City Palace Royal Heritage",
+            "caption": "City Palace Jaipur — the royal heritage complex of the Maharajas of Jaipur"
+      },
+          {
+            "src": "/images/trips/vrindavan_prem_mandir.jpg",
+            "alt": "Prem Mandir Vrindavan Mathura",
+            "caption": "Prem Mandir Vrindavan — the magnificent white marble temple of divine love"
+      },
+          {
+            "src": "https://images.unsplash.com/photo-1612878010854-1250ddc65df0?w=1200&q=85",
+            "alt": "Krishna Janmabhoomi Mathura",
+            "caption": "Krishna Janmabhoomi Mathura — the sacred birthplace of Lord Shri Krishna"
+      },
+          {
+            "src": "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=1600&q=85",
+            "alt": "Fatehpur Sikri Mughal Capital Agra",
+            "caption": "Fatehpur Sikri — the abandoned Mughal capital with Buland Darwaza gateway, near Agra"
       }
     ],
     "overview": "Explore India's famous Golden Triangle and sacred destinations on this four-night, five-day group tour with Sonia Travels Solutions & Hospitality. The journey begins in Delhi, covering its historic monuments, then continues through Mathura and Vrindavan's temples to Agra's Taj Mahal and Agra Fort. Travel onward via Fatehpur Sikri to Jaipur, the Pink City, for its palaces, forts and cultural attractions. The package costs ₹15,000 per person and includes 3-star hotel accommodation, breakfast, lunch and dinner, and a 20-seater tempo traveller. The group arrangement is 15 paying members plus 2 FOC, with eight double-sharing rooms and one extra mattress. The tour starts in Delhi and ends in Jaipur. Monument entry tickets, GST, flights and train tickets are excluded.",
@@ -1546,21 +1750,47 @@ export const tripDetails = {
   
   "ahmedabad-statue-of-unity-somnath-porbandar-dwarka": {
     "videoUrl": "https://youtu.be/kiZ7wjWN_Gs?si=G4EZVz2CIjfB2sZx",
+    "heroImage": "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?w=1600&q=85",
     "gallery": [
-      {
-        "src": "https://images.unsplash.com/photo-1567157577867-05ccb1388e66?w=800&q=80",
-        "alt": "Ahmedabad heritage architecture",
-        "caption": "Discover Ahmedabad's rich cultural heritage"
+          {
+            "src": "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?w=1200&q=85",
+            "alt": "Statue of Unity Kevadia Gujarat",
+            "caption": "Statue of Unity — the world's tallest statue at 182m, Kevadia, Gujarat"
       },
-      {
-        "src": "https://images.unsplash.com/photo-1548013146-72479768bada?w=800&q=80",
-        "alt": "Indian heritage monument",
-        "caption": "Explore India's iconic monuments"
+          {
+            "src": "/images/hero66e7.jpg",
+            "alt": "Somnath Jyotirlinga Temple Gujarat",
+            "caption": "Somnath Temple — the first Jyotirlinga on the Arabian Sea shore, Prabhas Patan"
       },
-      {
-        "src": "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?w=800&q=80",
-        "alt": "Indian temple architecture",
-        "caption": "Experience Gujarat's sacred temple traditions"
+          {
+            "src": "/images/hero6cb2.jpg",
+            "alt": "Dwarkadhish Temple Dwarka Gujarat",
+            "caption": "Dwarkadhish Temple — the ancient 5-storey shrine on the Gomati River, Dwarka"
+      },
+          {
+            "src": "/images/heroee96.jpg",
+            "alt": "Sasan Gir Asiatic Lions Gujarat",
+            "caption": "Sasan Gir National Park — home to the last Asiatic lions on Earth"
+      },
+          {
+            "src": "https://images.unsplash.com/photo-1590080875851-3d81ce6a8d15?w=1200&q=85",
+            "alt": "Porbandar Gandhi Birthplace Gujarat",
+            "caption": "Porbandar — Kirti Mandir, the birthplace of Mahatma Gandhi on the Gujarat coast"
+      },
+          {
+            "src": "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=1200&q=85",
+            "alt": "Rani Ki Vav Stepwell Patan Gujarat",
+            "caption": "Rani Ki Vav Stepwell Patan — the UNESCO inverted temple submerged in water"
+      },
+          {
+            "src": "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?w=1200&q=85",
+            "alt": "Narmada Dam Sardar Sarovar Gujarat",
+            "caption": "Sardar Sarovar Dam — the second-largest dam by volume, Kevadia Gujarat"
+      },
+          {
+            "src": "/images/hero66e7.jpg",
+            "alt": "Somnath Temple Arabian Sea Sunset",
+            "caption": "Somnath Temple with the endless Arabian Sea — a divine sunset experience"
       }
     ],
     "overview": "Experience the cultural, spiritual and natural attractions of Gujarat on this six-day, five-night group tour with Sonia Travels Solutions & Hospitality. The journey covers Ahmedabad's heritage landmarks, the Statue of Unity and Sardar Sarovar Dam viewpoints, Somnath Jyotirlinga, Bhalka Tirth, Sasan Gir, Porbandar and the sacred temples and coastal attractions of Dwarka. The package costs ₹16,500 per person and includes 3-star hotel accommodation, breakfast, lunch and dinner, South Indian food and a 27/29-seater mini bus. The group arrangement is 20 paying passengers plus 2 FOC, with 11 double-sharing rooms. The tour starts and ends in Ahmedabad. Entry tickets, Gir Forest jeep safari, light show tickets and other specifically excluded services are payable separately.",
@@ -1707,21 +1937,47 @@ export const tripDetails = {
   
   "delhi-mathura-vrindavan-agra-ayodhya-prayagraj-varanasi": {
     "videoUrl": "https://youtu.be/kiZ7wjWN_Gs?si=G4EZVz2CIjfB2sZx",
+    "heroImage": "/images/trips/ayodhya_ram_mandir.jpg",
     "gallery": [
-      {
-        "src": "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800&q=80",
-        "alt": "Taj Mahal in Agra",
-        "caption": "Discover the magnificent Taj Mahal"
+          {
+            "src": "/images/trips/vrindavan_prem_mandir.jpg",
+            "alt": "Prem Mandir Vrindavan White Marble",
+            "caption": "Prem Mandir Vrindavan — the gleaming white marble temple of Radha-Krishna"
       },
-      {
-        "src": "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?w=800&q=80",
-        "alt": "Indian temple architecture",
-        "caption": "Explore India's sacred temples and spiritual heritage"
+          {
+            "src": "https://images.unsplash.com/photo-1612878010854-1250ddc65df0?w=1200&q=85",
+            "alt": "Krishna Janmabhoomi Mathura",
+            "caption": "Krishna Janmabhoomi Mathura — the most sacred site for Lord Krishna devotees"
       },
-      {
-        "src": "https://images.unsplash.com/photo-1548013146-72479768bada?w=800&q=80",
-        "alt": "Historic Indian monument",
-        "caption": "Experience the architectural heritage of North India"
+          {
+            "src": "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=1600&q=85",
+            "alt": "Taj Mahal Agra UNESCO Wonder",
+            "caption": "Taj Mahal Agra — one of the Seven Wonders of the World and UNESCO heritage site"
+      },
+          {
+            "src": "/images/trips/ayodhya_ram_mandir.jpg",
+            "alt": "Ram Janmabhoomi Ayodhya",
+            "caption": "Shri Ram Janmabhoomi Mandir Ayodhya — the grandest new temple in India"
+      },
+          {
+            "src": "/images/hero3eb7.jpg",
+            "alt": "Triveni Sangam Prayagraj Confluence",
+            "caption": "Triveni Sangam Prayagraj — the most sacred confluence of three holy rivers"
+      },
+          {
+            "src": "/images/trips/varanasi_kashi_vishwanath.jpg",
+            "alt": "Kashi Vishwanath Corridor Varanasi",
+            "caption": "Kashi Vishwanath Jyotirlinga — the Dham of Lord Shiva, Varanasi"
+      },
+          {
+            "src": "/images/hero06c8.jpg",
+            "alt": "Ganga Aarti Varanasi Night",
+            "caption": "Evening Ganga Aarti at Dashashwamedh Ghat — the ultimate spiritual spectacle, Varanasi"
+      },
+          {
+            "src": "/images/hero3029.jpg",
+            "alt": "Varanasi Sunrise Boat Ride Ganga",
+            "caption": "Sunrise boat ride on the Ganga — watching Varanasi wake up from the river"
       }
     ],
     "overview": "Explore the spiritual and cultural highlights of North India on this six-night, seven-day private group tour for eight passengers. Starting in Delhi and ending in Varanasi, the journey includes Delhi sightseeing, the Taj Mahal and Agra Fort, the sacred towns of Mathura and Vrindavan, Ayodhya's revered temples, Prayagraj's Triveni Sangam and the holy ghats and temples of Varanasi. The package costs ₹31,000 per person and includes 4-star hotel accommodation, breakfast, dinner and a 16-seater Urbania. Four double-sharing rooms are planned. Local battery-rickshaw sightseeing, monument tickets, darshan tickets and flights or train tickets are excluded. Sightseeing is subject to temple timings, traffic, local access and available time.",
@@ -1864,21 +2120,47 @@ export const tripDetails = {
   },
   
   "kamakhya-shillong-meghalaya-tour": {
+    "heroImage": "https://images.unsplash.com/photo-1627894006066-b4576bd57916?w=1600&q=85",
     "gallery": [
-      {
-        "src": "https://images.unsplash.com/photo-1596895111956-bf1cf0599ce5?w=800&q=80",
-        "alt": "Meghalaya scenic landscape",
-        "caption": "Discover the natural beauty of Meghalaya"
+          {
+            "src": "/images/heroc301.jpg",
+            "alt": "Kamakhya Temple Nilachal Hill Guwahati",
+            "caption": "Kamakhya Temple — the most powerful Shaktipeeth on Nilachal Hill, Guwahati"
       },
-      {
-        "src": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=800&q=80",
-        "alt": "Mountain landscapes",
-        "caption": "Scenic hills and landscapes of Northeast India"
+          {
+            "src": "https://images.unsplash.com/photo-1627894006066-b4576bd57916?w=1600&q=85",
+            "alt": "Living Root Bridge Cherrapunjee Meghalaya",
+            "caption": "Double Decker Living Root Bridge — the bio-engineering marvel of Meghalaya"
       },
-      {
-        "src": "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?w=800&q=80",
-        "alt": "Nature and cultural attractions",
-        "caption": "Experience the culture and natural wonders of Meghalaya"
+          {
+            "src": "https://images.unsplash.com/photo-1626021253931-20d2c0cdb1b6?w=1200&q=85",
+            "alt": "Dawki Umngot River Crystal Clear",
+            "caption": "Umngot River Dawki — the crystal-clear emerald river where boats appear to float on air"
+      },
+          {
+            "src": "https://images.unsplash.com/photo-1596895111956-bf1cf0599ce5?w=1200&q=85",
+            "alt": "Shillong Scotland of the East Hill Town",
+            "caption": "Shillong — the charming hill town capital of Meghalaya, Scotland of the East"
+      },
+          {
+            "src": "https://images.unsplash.com/photo-1559494007-9f5847c49d94?w=1200&q=85",
+            "alt": "Cherrapunjee Nohkalikai Waterfall",
+            "caption": "Nohkalikai Falls Cherrapunjee — India's tallest plunge waterfall at 340 metres"
+      },
+          {
+            "src": "https://images.unsplash.com/photo-1570978967902-a0da5dfdc728?w=1200&q=85",
+            "alt": "Umiam Lake Barapani Shillong",
+            "caption": "Umiam Lake (Barapani) — the picturesque reservoir surrounded by pine hills near Shillong"
+      },
+          {
+            "src": "https://images.unsplash.com/photo-1486911278844-a81c5267e227?w=1200&q=85",
+            "alt": "Mawlynnong Cleanest Village Asia",
+            "caption": "Mawlynnong — Asia's cleanest village, a flower-lined paradise in Meghalaya"
+      },
+          {
+            "src": "/images/heroc81f.jpg",
+            "alt": "Brahmaputra River Guwahati Assam",
+            "caption": "Umananda Temple on Peacock Island in the Brahmaputra River, Guwahati"
       }
     ],
     "overview": "Join Sonia Travels Solutions & Hospitality on a five-day, four-night guided tour of Guwahati and Meghalaya. Visit the sacred Kamakhya Temple and Umananda Temple, enjoy the scenic journey to Shillong via Umiam Lake, explore Mawlynnong village and Dawki's famous Umngot River, and discover the waterfalls, caves and viewpoints of Cherrapunjee. The package costs ₹45,000 per person, including round-trip airfare from Bangalore. It features 3-star hotels, double-sharing accommodation, pure vegetarian South Indian meals, group transportation and a multilingual tour manager. Guwahati is the pickup and drop-off location.",
@@ -1992,23 +2274,49 @@ export const tripDetails = {
   
   "delhi-ayodhya-varanasi-gaya-tour": {
   "videoUrl": "https://youtu.be/kiZ7wjWN_Gs?si=G4EZVz2CIjfB2sZx",
-  "gallery": [
-    {
-      "src": "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=800&q=80",
-      "alt": "Taj Mahal Agra",
-      "caption": "Taj Mahal - Agra"
-    },
-    {
-      "src": "https://images.unsplash.com/photo-1599661046289-e31897846e41?w=800&q=80",
-      "alt": "Varanasi Ghats",
-      "caption": "Sacred Ghats of Varanasi"
-    },
-    {
-      "src": "https://images.unsplash.com/photo-1605649487212-47bdab064df7?w=800&q=80",
-      "alt": "Ayodhya Temple",
-      "caption": "Ayodhya - Shri Ram Janmabhoomi"
-    }
-  ],
+  "heroImage": "/images/trips/varanasi_kashi_vishwanath.jpg",
+    "gallery": [
+          {
+            "src": "/images/trips/ayodhya_ram_mandir.jpg",
+            "alt": "Ram Janmabhoomi Ayodhya Grand Temple",
+            "caption": "Ram Janmabhoomi Mandir Ayodhya — the crown jewel of India's sacred destinations"
+      },
+          {
+            "src": "/images/trips/vrindavan_prem_mandir.jpg",
+            "alt": "Prem Mandir Vrindavan Mathura",
+            "caption": "Prem Mandir Vrindavan — the illuminated white marble temple of divine love"
+      },
+          {
+            "src": "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=1600&q=85",
+            "alt": "Taj Mahal Agra Seventh Wonder",
+            "caption": "Taj Mahal Agra — the eternal symbol of love and UNESCO World Wonder"
+      },
+          {
+            "src": "/images/hero3eb7.jpg",
+            "alt": "Triveni Sangam Prayagraj Kumbh",
+            "caption": "Triveni Sangam Prayagraj — the great Kumbh confluence of three sacred rivers"
+      },
+          {
+            "src": "/images/trips/varanasi_kashi_vishwanath.jpg",
+            "alt": "Kashi Vishwanath Varanasi",
+            "caption": "Kashi Vishwanath Corridor Varanasi — the radiant jewel of India's temple heritage"
+      },
+          {
+            "src": "/images/hero06c8.jpg",
+            "alt": "Dashashwamedh Ghat Ganga Aarti Varanasi",
+            "caption": "Grand Ganga Aarti at Dashashwamedh Ghat — Varanasi's most spectacular ritual"
+      },
+          {
+            "src": "https://images.unsplash.com/photo-1571401835393-8c5f35328320?w=1200&q=85",
+            "alt": "Mahabodhi Temple Bodhi Tree Bodhgaya",
+            "caption": "Mahabodhi Temple Bodhgaya — the spot of the Buddha's enlightenment under the Bodhi Tree"
+      },
+          {
+            "src": "https://images.unsplash.com/photo-1612878010854-1250ddc65df0?w=1200&q=85",
+            "alt": "Vishnupad Temple Gaya Pind Daan",
+            "caption": "Vishnupad Temple Gaya — the sacred site for Pind Daan ancestral rituals on Falgu River"
+      }
+    ],
   "overview": "Experience a 7N/8Days fixed group departure covering Delhi, Mathura, Vrindavan, Agra, Naimisharanya, Ayodhya, Prayagraj, Varanasi, Gaya and Bodh Gaya with round-trip airfare included.",
   "highlights": [
     "Delhi Sightseeing",
@@ -2118,22 +2426,48 @@ export const tripDetails = {
 },
   "assam-meghalaya-tour": {
     "videoUrl": "https://youtu.be/kiZ7wjWN_Gs?si=G4EZVz2CIjfB2sZx",
+    "heroImage": "/images/hero1167.jpg",
     "gallery": [
-      {
-        "src": "https://images.unsplash.com/photo-1596895111956-bf1cf0599ce5?w=800&q=80",
-        "alt": "Assam and Meghalaya",
-        "caption": "Assam and Meghalaya - Guided Group Tour"
-      },
-      {
-        "src": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=800&q=80",
-        "alt": "Assam and Meghalaya Sightseeing",
-        "caption": "Scenic landscapes and sacred shrines"
-      },
-      {
-        "src": "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?w=800&q=80",
-        "alt": "Assam and Meghalaya Group Experience",
-        "caption": "Sonia Travels fixed departure group"
-      }
+          {
+                "src": "/images/hero04da.jpg",
+                "alt": "Sacred Himalayan Temple",
+                "caption": "Divine temple sanctuary nestled amidst majestic mountain peaks"
+          },
+          {
+                "src": "/images/hero3e6e.jpg",
+                "alt": "Holy Temple Sanctum",
+                "caption": "Spiritual darshan and intricate historic architectural marvels"
+          },
+          {
+                "src": "/images/hero1cfc.jpg",
+                "alt": "Sacred River Corridor",
+                "caption": "Ancient pilgrimage corridors and traditional devotional pathways"
+          },
+          {
+                "src": "/images/hero06c8.jpg",
+                "alt": "Holy River Ganga Aarti",
+                "caption": "Spectacular evening river aarti ceremonies and holy lamp offerings"
+          },
+          {
+                "src": "/images/hero891c.jpg",
+                "alt": "Golden Temple Heritage",
+                "caption": "Divine spiritual centers glowing with peaceful morning serenity"
+          },
+          {
+                "src": "/images/hero6b10.jpg",
+                "alt": "Scenic Nature Landscapes",
+                "caption": "Breathtaking landscapes and serene scenic Himalayan vistas"
+          },
+          {
+                "src": "/images/herofed1.jpg",
+                "alt": "Holy Ghats & Rituals",
+                "caption": "Sacred riverbank ghats filled with devotion and heritage ceremonies"
+          },
+          {
+                "src": "/images/hero4889.jpg",
+                "alt": "Pilgrimage Route Journey",
+                "caption": "Scenic comfortable group travel through India's sacred circuits"
+          }
     ],
     "overview": "Combine Kamakhya and Umananda in Guwahati with Shillong, Cherrapunji, Dawki and Mawlynnong in Meghalaya. This is a fixed-departure itinerary. Read the route as a practical travel sequence rather than a promise of exact clock times: temple queues, weather, road conditions, and local operating rules can change the order or duration of visits.",
     "highlights": [
@@ -2200,22 +2534,48 @@ export const tripDetails = {
   },
   "default": {
     "videoUrl": "https://youtu.be/kiZ7wjWN_Gs?si=G4EZVz2CIjfB2sZx",
+    "heroImage": "/images/hero1167.jpg",
     "gallery": [
-      {
-        "src": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80",
-        "alt": "Char Dham Yatra",
-        "caption": "Char Dham Yatra - Guided Group Tour"
-      },
-      {
-        "src": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=800&q=80",
-        "alt": "Char Dham Yatra Sightseeing",
-        "caption": "Scenic landscapes and sacred shrines"
-      },
-      {
-        "src": "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?w=800&q=80",
-        "alt": "Char Dham Yatra Group Experience",
-        "caption": "Sonia Travels fixed departure group"
-      }
+          {
+                "src": "/images/hero04da.jpg",
+                "alt": "Sacred Himalayan Temple",
+                "caption": "Divine temple sanctuary nestled amidst majestic mountain peaks"
+          },
+          {
+                "src": "/images/hero3e6e.jpg",
+                "alt": "Holy Temple Sanctum",
+                "caption": "Spiritual darshan and intricate historic architectural marvels"
+          },
+          {
+                "src": "/images/hero1cfc.jpg",
+                "alt": "Sacred River Corridor",
+                "caption": "Ancient pilgrimage corridors and traditional devotional pathways"
+          },
+          {
+                "src": "/images/hero06c8.jpg",
+                "alt": "Holy River Ganga Aarti",
+                "caption": "Spectacular evening river aarti ceremonies and holy lamp offerings"
+          },
+          {
+                "src": "/images/hero891c.jpg",
+                "alt": "Golden Temple Heritage",
+                "caption": "Divine spiritual centers glowing with peaceful morning serenity"
+          },
+          {
+                "src": "/images/hero6b10.jpg",
+                "alt": "Scenic Nature Landscapes",
+                "caption": "Breathtaking landscapes and serene scenic Himalayan vistas"
+          },
+          {
+                "src": "/images/herofed1.jpg",
+                "alt": "Holy Ghats & Rituals",
+                "caption": "Sacred riverbank ghats filled with devotion and heritage ceremonies"
+          },
+          {
+                "src": "/images/hero4889.jpg",
+                "alt": "Pilgrimage Route Journey",
+                "caption": "Scenic comfortable group travel through India's sacred circuits"
+          }
     ],
     "overview": "A multi-stop pilgrimage covering Yamunotri, Gangotri, Kedarnath, and Badrinath with fixed departures and paced mountain travel. This is a fixed-departure itinerary. Read the route as a practical travel sequence rather than a promise of exact clock times: temple queues, weather, road conditions, and local operating rules can change the order or duration of visits.",
     "highlights": [
@@ -2287,22 +2647,48 @@ export const tripDetails = {
   },
   "exclusive-royal-rajasthan": {
     "videoUrl": "https://youtu.be/kiZ7wjWN_Gs?si=G4EZVz2CIjfB2sZx",
+    "heroImage": "/images/herobe9e.jpg",
     "gallery": [
-      {
-        "src": "https://images.unsplash.com/photo-1477587458883-47145ed94245?w=800&q=80",
-        "alt": "Exclusive Royal Rajasthan",
-        "caption": "Exclusive Royal Rajasthan - Guided Group Tour"
-      },
-      {
-        "src": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=800&q=80",
-        "alt": "Exclusive Royal Rajasthan Sightseeing",
-        "caption": "Scenic landscapes and sacred shrines"
-      },
-      {
-        "src": "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?w=800&q=80",
-        "alt": "Exclusive Royal Rajasthan Group Experience",
-        "caption": "Sonia Travels fixed departure group"
-      }
+          {
+                "src": "/images/herobe9e.jpg",
+                "alt": "Hawa Mahal Jaipur",
+                "caption": "Hawa Mahal Palace of the Winds in Jaipur"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1599818967399-5231c5184be5?w=1000&q=80",
+                "alt": "Amber Fort Courtyard",
+                "caption": "Grand Amber Fort hilltop palace courtyards"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=1000&q=80",
+                "alt": "Jal Mahal Palace",
+                "caption": "Jal Mahal water palace in Jaipur"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1585135497273-1a86b09fe70e?w=1000&q=80",
+                "alt": "Historic Rajasthani Fort",
+                "caption": "Imposing desert fortresses and royal heritage palaces"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=1000&q=80",
+                "alt": "Mughal Marble Architecture",
+                "caption": "Intricate marble carvings and royal pavilions"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1548013146-72479768bada?w=1000&q=80",
+                "alt": "Historic City Gate",
+                "caption": "Historic city gates and colorful royal bazaars"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=1000&q=80",
+                "alt": "Temple Courtyard",
+                "caption": "Ancient temple architecture and devotional halls"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?w=1000&q=80",
+                "alt": "Royal Heritage Street",
+                "caption": "Vibrant cultural streetscape and artisan bazaars"
+          }
     ],
     "overview": "Travel through Jaipur, Bikaner, Jaisalmer, Sam dunes, Jodhpur, Kumbhalgarh, Mount Abu, Udaipur, Nathdwara, Chittorgarh and Pushkar. This is a fixed-departure itinerary. Read the route as a practical travel sequence rather than a promise of exact clock times: temple queues, weather, road conditions, and local operating rules can change the order or duration of visits.",
     "highlights": [
@@ -2376,22 +2762,48 @@ export const tripDetails = {
   },
   "gujarat-group-tour": {
     "videoUrl": "https://youtu.be/kiZ7wjWN_Gs?si=G4EZVz2CIjfB2sZx",
+    "heroImage": "/images/hero66e7.jpg",
     "gallery": [
-      {
-        "src": "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?w=800&q=80",
-        "alt": "Exclusive Gujarat with Two Jyotirlingas",
-        "caption": "Exclusive Gujarat with Two Jyotirlingas - Guided Group Tour"
-      },
-      {
-        "src": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=800&q=80",
-        "alt": "Exclusive Gujarat with Two Jyotirlingas Sightseeing",
-        "caption": "Scenic landscapes and sacred shrines"
-      },
-      {
-        "src": "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?w=800&q=80",
-        "alt": "Exclusive Gujarat with Two Jyotirlingas Group Experience",
-        "caption": "Sonia Travels fixed departure group"
-      }
+          {
+                "src": "/images/hero6cb2.jpg",
+                "alt": "Dwarkadhish Temple",
+                "caption": "Dwarkadhish Jagat Mandir sanctum & towering flag"
+          },
+          {
+                "src": "/images/hero66e7.jpg",
+                "alt": "Somnath Temple Arabian Sea",
+                "caption": "Shri Somnath Jyotirlinga on Arabian Sea coast"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1567157577867-05ccb1388e66?w=1000&q=80",
+                "alt": "Statue of Unity",
+                "caption": "182-meter Statue of Unity on the Narmada River"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1000&q=80",
+                "alt": "Bet Dwarka Boat Ferry",
+                "caption": "Bet Dwarka island ferry across the Gulf of Kutch"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1606293926075-69a00dbfde81?w=1000&q=80",
+                "alt": "Nageshwar Jyotirlinga",
+                "caption": "Nageshwar Jyotirlinga with grand Shiva statue"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?w=1000&q=80",
+                "alt": "Gomti Ghat Dwarka",
+                "caption": "Gomti Ghat sacred steps leading to sea sangam"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?w=1000&q=80",
+                "alt": "Kirti Mandir Porbandar",
+                "caption": "Kirti Mandir memorial birthplace of Mahatma Gandhi"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=1000&q=80",
+                "alt": "Sabarmati Ashram",
+                "caption": "Historic Sabarmati Ashram in Ahmedabad"
+          }
     ],
     "overview": "Travel from Ahmedabad to Dwarka and Somnath, with Bet Dwarka, Nageshwar, Porbandar and either Gir/Nishkalank before the Statue of Unity sector. This is a fixed-departure itinerary. Read the route as a practical travel sequence rather than a promise of exact clock times: temple queues, weather, road conditions, and local operating rules can change the order or duration of visits.",
     "highlights": [
@@ -2458,22 +2870,48 @@ export const tripDetails = {
   },
   "gujarat-with-madhya-pradesh-tour": {
     "videoUrl": "https://youtu.be/kiZ7wjWN_Gs?si=G4EZVz2CIjfB2sZx",
+    "heroImage": "/images/hero66e7.jpg",
     "gallery": [
-      {
-        "src": "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?w=800&q=80",
-        "alt": "Gujarat with Madhya Pradesh - Four Jyotirlingas",
-        "caption": "Gujarat with Madhya Pradesh - Four Jyotirlingas - Guided Group Tour"
-      },
-      {
-        "src": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=800&q=80",
-        "alt": "Gujarat with Madhya Pradesh - Four Jyotirlingas Sightseeing",
-        "caption": "Scenic landscapes and sacred shrines"
-      },
-      {
-        "src": "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?w=800&q=80",
-        "alt": "Gujarat with Madhya Pradesh - Four Jyotirlingas Group Experience",
-        "caption": "Sonia Travels fixed departure group"
-      }
+          {
+                "src": "/images/hero6cb2.jpg",
+                "alt": "Dwarkadhish Temple",
+                "caption": "Dwarkadhish Jagat Mandir sanctum & towering flag"
+          },
+          {
+                "src": "/images/hero66e7.jpg",
+                "alt": "Somnath Temple Arabian Sea",
+                "caption": "Shri Somnath Jyotirlinga on Arabian Sea coast"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1567157577867-05ccb1388e66?w=1000&q=80",
+                "alt": "Statue of Unity",
+                "caption": "182-meter Statue of Unity on the Narmada River"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1000&q=80",
+                "alt": "Bet Dwarka Boat Ferry",
+                "caption": "Bet Dwarka island ferry across the Gulf of Kutch"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1606293926075-69a00dbfde81?w=1000&q=80",
+                "alt": "Nageshwar Jyotirlinga",
+                "caption": "Nageshwar Jyotirlinga with grand Shiva statue"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?w=1000&q=80",
+                "alt": "Gomti Ghat Dwarka",
+                "caption": "Gomti Ghat sacred steps leading to sea sangam"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?w=1000&q=80",
+                "alt": "Kirti Mandir Porbandar",
+                "caption": "Kirti Mandir memorial birthplace of Mahatma Gandhi"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=1000&q=80",
+                "alt": "Sabarmati Ashram",
+                "caption": "Historic Sabarmati Ashram in Ahmedabad"
+          }
     ],
     "overview": "Cover Dwarka, Nageshwar, Somnath and the Statue of Unity, then continue to Maheshwar, Omkareshwar, Indore and Ujjain for four Jyotirlingas in one route. This is a fixed-departure itinerary. Read the route as a practical travel sequence rather than a promise of exact clock times: temple queues, weather, road conditions, and local operating rules can change the order or duration of visits.",
     "highlights": [
@@ -2540,22 +2978,48 @@ export const tripDetails = {
   },
   "kashi-ayodhya-prayagraj-yatra": {
     "videoUrl": "https://youtu.be/kiZ7wjWN_Gs?si=G4EZVz2CIjfB2sZx",
+    "heroImage": "/images/hero1cfc.jpg",
     "gallery": [
-      {
-        "src": "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?w=800&q=80",
-        "alt": "Kashi Ayodhya Prayagraj Yatra",
-        "caption": "Kashi Ayodhya Prayagraj Yatra - Guided Group Tour"
-      },
-      {
-        "src": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=800&q=80",
-        "alt": "Kashi Ayodhya Prayagraj Yatra Sightseeing",
-        "caption": "Scenic landscapes and sacred shrines"
-      },
-      {
-        "src": "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?w=800&q=80",
-        "alt": "Kashi Ayodhya Prayagraj Yatra Group Experience",
-        "caption": "Sonia Travels fixed departure group"
-      }
+          {
+                "src": "/images/hero3e6e.jpg",
+                "alt": "Shri Ram Janmabhoomi Mandir Ayodhya",
+                "caption": "Divine Shri Ram Janmabhoomi Mandir, Ayodhya"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?w=1000&q=80",
+                "alt": "Hanuman Garhi Temple Ayodhya",
+                "caption": "Hanuman Garhi Temple fortress atop the hill, Ayodhya"
+          },
+          {
+                "src": "/images/herofed1.jpg",
+                "alt": "Sarayu River Ghats Ayodhya",
+                "caption": "Sacred Sarayu River Ghats & evening Deepotsav Aarti"
+          },
+          {
+                "src": "/images/hero1cfc.jpg",
+                "alt": "Kashi Vishwanath Corridor Varanasi",
+                "caption": "Kashi Vishwanath Jyotirlinga Dham Corridor, Varanasi"
+          },
+          {
+                "src": "/images/hero06c8.jpg",
+                "alt": "Dashashwamedh Ghat Ganga Aarti",
+                "caption": "Grand evening Ganga Aarti at Dashashwamedh Ghat, Varanasi"
+          },
+          {
+                "src": "/images/hero3eb7.jpg",
+                "alt": "Triveni Sangam Prayagraj",
+                "caption": "Holy Triveni Sangam river confluence in Prayagraj"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1599818967399-5231c5184be5?w=1000&q=80",
+                "alt": "Mahabodhi Temple Bodhgaya",
+                "caption": "UNESCO Mahabodhi Temple and holy Bodhi Tree, Bodhgaya"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1548013146-72479768bada?w=1000&q=80",
+                "alt": "Vishnupad Temple Gaya",
+                "caption": "Revered Vishnupad Temple on the banks of Phalgu River, Gaya"
+          }
     ],
     "overview": "Visit Kashi Vishwanath and the Ganga ghats, Prayagraj's Triveni Sangam, and Ayodhya's Ram Mandir in one compact route. This is a fixed-departure itinerary. Read the route as a practical travel sequence rather than a promise of exact clock times: temple queues, weather, road conditions, and local operating rules can change the order or duration of visits.",
     "highlights": [
@@ -2628,22 +3092,48 @@ export const tripDetails = {
   },
   "kashi-yatra-with-baidyanath": {
     "videoUrl": "https://youtu.be/kiZ7wjWN_Gs?si=G4EZVz2CIjfB2sZx",
+    "heroImage": "/images/hero1cfc.jpg",
     "gallery": [
-      {
-        "src": "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?w=800&q=80",
-        "alt": "Kashi Yatra with Baidyanath Jyotirlinga",
-        "caption": "Kashi Yatra with Baidyanath Jyotirlinga - Guided Group Tour"
-      },
-      {
-        "src": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=800&q=80",
-        "alt": "Kashi Yatra with Baidyanath Jyotirlinga Sightseeing",
-        "caption": "Scenic landscapes and sacred shrines"
-      },
-      {
-        "src": "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?w=800&q=80",
-        "alt": "Kashi Yatra with Baidyanath Jyotirlinga Group Experience",
-        "caption": "Sonia Travels fixed departure group"
-      }
+          {
+                "src": "/images/hero3e6e.jpg",
+                "alt": "Shri Ram Janmabhoomi Mandir Ayodhya",
+                "caption": "Divine Shri Ram Janmabhoomi Mandir, Ayodhya"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?w=1000&q=80",
+                "alt": "Hanuman Garhi Temple Ayodhya",
+                "caption": "Hanuman Garhi Temple fortress atop the hill, Ayodhya"
+          },
+          {
+                "src": "/images/herofed1.jpg",
+                "alt": "Sarayu River Ghats Ayodhya",
+                "caption": "Sacred Sarayu River Ghats & evening Deepotsav Aarti"
+          },
+          {
+                "src": "/images/hero1cfc.jpg",
+                "alt": "Kashi Vishwanath Corridor Varanasi",
+                "caption": "Kashi Vishwanath Jyotirlinga Dham Corridor, Varanasi"
+          },
+          {
+                "src": "/images/hero06c8.jpg",
+                "alt": "Dashashwamedh Ghat Ganga Aarti",
+                "caption": "Grand evening Ganga Aarti at Dashashwamedh Ghat, Varanasi"
+          },
+          {
+                "src": "/images/hero3eb7.jpg",
+                "alt": "Triveni Sangam Prayagraj",
+                "caption": "Holy Triveni Sangam river confluence in Prayagraj"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1599818967399-5231c5184be5?w=1000&q=80",
+                "alt": "Mahabodhi Temple Bodhgaya",
+                "caption": "UNESCO Mahabodhi Temple and holy Bodhi Tree, Bodhgaya"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1548013146-72479768bada?w=1000&q=80",
+                "alt": "Vishnupad Temple Gaya",
+                "caption": "Revered Vishnupad Temple on the banks of Phalgu River, Gaya"
+          }
     ],
     "overview": "A compact pilgrimage connecting Kashi and Ayodhya with Prayagraj, Gaya, Bodhgaya and Baidyanath Jyotirlinga. This is a fixed-departure itinerary. Read the route as a practical travel sequence rather than a promise of exact clock times: temple queues, weather, road conditions, and local operating rules can change the order or duration of visits.",
     "highlights": [
@@ -2710,22 +3200,48 @@ export const tripDetails = {
   },
   "kashmir-special": {
     "videoUrl": "https://youtu.be/kiZ7wjWN_Gs?si=G4EZVz2CIjfB2sZx",
+    "heroImage": "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?w=1600&q=85",
     "gallery": [
-      {
-        "src": "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?w=800&q=80",
-        "alt": "Kashmir Special",
-        "caption": "Kashmir Special - Guided Group Tour"
-      },
-      {
-        "src": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=800&q=80",
-        "alt": "Kashmir Special Sightseeing",
-        "caption": "Scenic landscapes and sacred shrines"
-      },
-      {
-        "src": "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?w=800&q=80",
-        "alt": "Kashmir Special Group Experience",
-        "caption": "Sonia Travels fixed departure group"
-      }
+          {
+                "src": "/images/hero6b10.jpg",
+                "alt": "Dal Lake Shikara",
+                "caption": "Shikara sailing on peaceful waters of Dal Lake, Srinagar"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?w=1000&q=80",
+                "alt": "Houseboat Srinagar",
+                "caption": "Cedar wooden carved houseboats on Dal Lake"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1548013146-72479768bada?w=1000&q=80",
+                "alt": "Gulmarg Meadows",
+                "caption": "Gulmarg Gondola & Apharwat snow meadows"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1598091383021-15ddea10925d?w=1000&q=80",
+                "alt": "Pahalgam Pine Valley",
+                "caption": "Betaab Valley pine forests and Lidder River"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1000&q=80",
+                "alt": "Aru Valley",
+                "caption": "Aru Valley alpine meadows and shepherds"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1000&q=80",
+                "alt": "Sonamarg Glacier",
+                "caption": "Sonamarg Meadow of Gold and Thajiwas Glacier"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=1000&q=80",
+                "alt": "Mughal Terraced Garden",
+                "caption": "Nishat & Shalimar Mughal gardens in Srinagar"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1605649487212-47bdab064df7?w=1000&q=80",
+                "alt": "Kashmir Saffron Valleys",
+                "caption": "Pampore saffron fields and apple orchards"
+          }
     ],
     "overview": "A focused Kashmir itinerary covering Srinagar, Sonamarg, Pahalgam, Gulmarg and Teetwal Sharada Temple. This is a fixed-departure itinerary. Read the route as a practical travel sequence rather than a promise of exact clock times: temple queues, weather, road conditions, and local operating rules can change the order or duration of visits.",
     "highlights": [
@@ -2792,22 +3308,48 @@ export const tripDetails = {
   },
   "kashmir-with-vaishno-devi": {
     "videoUrl": "https://youtu.be/kiZ7wjWN_Gs?si=G4EZVz2CIjfB2sZx",
+    "heroImage": "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?w=1600&q=85",
     "gallery": [
-      {
-        "src": "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?w=800&q=80",
-        "alt": "Kashmir with Vaishno Devi Darshan",
-        "caption": "Kashmir with Vaishno Devi Darshan - Guided Group Tour"
-      },
-      {
-        "src": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=800&q=80",
-        "alt": "Kashmir with Vaishno Devi Darshan Sightseeing",
-        "caption": "Scenic landscapes and sacred shrines"
-      },
-      {
-        "src": "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?w=800&q=80",
-        "alt": "Kashmir with Vaishno Devi Darshan Group Experience",
-        "caption": "Sonia Travels fixed departure group"
-      }
+          {
+                "src": "/images/hero6b10.jpg",
+                "alt": "Dal Lake Shikara",
+                "caption": "Shikara sailing on peaceful waters of Dal Lake, Srinagar"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?w=1000&q=80",
+                "alt": "Houseboat Srinagar",
+                "caption": "Cedar wooden carved houseboats on Dal Lake"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1548013146-72479768bada?w=1000&q=80",
+                "alt": "Gulmarg Meadows",
+                "caption": "Gulmarg Gondola & Apharwat snow meadows"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1598091383021-15ddea10925d?w=1000&q=80",
+                "alt": "Pahalgam Pine Valley",
+                "caption": "Betaab Valley pine forests and Lidder River"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1000&q=80",
+                "alt": "Aru Valley",
+                "caption": "Aru Valley alpine meadows and shepherds"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1000&q=80",
+                "alt": "Sonamarg Glacier",
+                "caption": "Sonamarg Meadow of Gold and Thajiwas Glacier"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=1000&q=80",
+                "alt": "Mughal Terraced Garden",
+                "caption": "Nishat & Shalimar Mughal gardens in Srinagar"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1605649487212-47bdab064df7?w=1000&q=80",
+                "alt": "Kashmir Saffron Valleys",
+                "caption": "Pampore saffron fields and apple orchards"
+          }
     ],
     "overview": "Combine Vaishno Devi and Amritsar with Srinagar, Sonamarg, Pahalgam, Gulmarg and the Teetwal Sharada corridor. This is a fixed-departure itinerary. Read the route as a practical travel sequence rather than a promise of exact clock times: temple queues, weather, road conditions, and local operating rules can change the order or duration of visits.",
     "highlights": [
@@ -2874,22 +3416,48 @@ export const tripDetails = {
   },
   "kedarnath-badrinath-do-dham-yatra": {
     "videoUrl": "https://youtu.be/kiZ7wjWN_Gs?si=G4EZVz2CIjfB2sZx",
+    "heroImage": "/images/hero1167.jpg",
     "gallery": [
-      {
-        "src": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80",
-        "alt": "Kedarnath Badrinath Do Dham Yatra by Air",
-        "caption": "Kedarnath Badrinath Do Dham Yatra by Air - Guided Group Tour"
-      },
-      {
-        "src": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=800&q=80",
-        "alt": "Kedarnath Badrinath Do Dham Yatra by Air Sightseeing",
-        "caption": "Scenic landscapes and sacred shrines"
-      },
-      {
-        "src": "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?w=800&q=80",
-        "alt": "Kedarnath Badrinath Do Dham Yatra by Air Group Experience",
-        "caption": "Sonia Travels fixed departure group"
-      }
+          {
+                "src": "/images/hero04da.jpg",
+                "alt": "Sacred Himalayan Temple",
+                "caption": "Divine temple sanctuary nestled amidst majestic mountain peaks"
+          },
+          {
+                "src": "/images/hero3e6e.jpg",
+                "alt": "Holy Temple Sanctum",
+                "caption": "Spiritual darshan and intricate historic architectural marvels"
+          },
+          {
+                "src": "/images/hero1cfc.jpg",
+                "alt": "Sacred River Corridor",
+                "caption": "Ancient pilgrimage corridors and traditional devotional pathways"
+          },
+          {
+                "src": "/images/hero06c8.jpg",
+                "alt": "Holy River Ganga Aarti",
+                "caption": "Spectacular evening river aarti ceremonies and holy lamp offerings"
+          },
+          {
+                "src": "/images/hero891c.jpg",
+                "alt": "Golden Temple Heritage",
+                "caption": "Divine spiritual centers glowing with peaceful morning serenity"
+          },
+          {
+                "src": "/images/hero6b10.jpg",
+                "alt": "Scenic Nature Landscapes",
+                "caption": "Breathtaking landscapes and serene scenic Himalayan vistas"
+          },
+          {
+                "src": "/images/herofed1.jpg",
+                "alt": "Holy Ghats & Rituals",
+                "caption": "Sacred riverbank ghats filled with devotion and heritage ceremonies"
+          },
+          {
+                "src": "/images/hero4889.jpg",
+                "alt": "Pilgrimage Route Journey",
+                "caption": "Scenic comfortable group travel through India's sacred circuits"
+          }
     ],
     "overview": "A shorter Himalayan pilgrimage covering Haridwar, Kedarnath and Badrinath with flights to the gateway city and managed surface transport. This is a fixed-departure itinerary. Read the route as a practical travel sequence rather than a promise of exact clock times: temple queues, weather, road conditions, and local operating rules can change the order or duration of visits.",
     "highlights": [
@@ -2956,22 +3524,48 @@ export const tripDetails = {
   },
   "maa-vaishno-devi-darshan": {
     "videoUrl": "https://youtu.be/kiZ7wjWN_Gs?si=G4EZVz2CIjfB2sZx",
+    "heroImage": "/images/hero7f0e.jpg",
     "gallery": [
-      {
-        "src": "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?w=800&q=80",
-        "alt": "Maa Vaishno Devi Darshan",
-        "caption": "Maa Vaishno Devi Darshan - Guided Group Tour"
-      },
-      {
-        "src": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=800&q=80",
-        "alt": "Maa Vaishno Devi Darshan Sightseeing",
-        "caption": "Scenic landscapes and sacred shrines"
-      },
-      {
-        "src": "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?w=800&q=80",
-        "alt": "Maa Vaishno Devi Darshan Group Experience",
-        "caption": "Sonia Travels fixed departure group"
-      }
+          {
+                "src": "/images/hero7f0e.jpg",
+                "alt": "Maa Vaishno Devi Holy Bhawan",
+                "caption": "Maa Vaishno Devi Holy Bhawan in Trikuta Hills"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1605649487212-47bdab064df7?w=1000&q=80",
+                "alt": "Bhairon Baba Valley",
+                "caption": "Bhairon Baba Temple cable car route & panoramic views"
+          },
+          {
+                "src": "/images/hero891c.jpg",
+                "alt": "Golden Temple Amritsar",
+                "caption": "Golden Temple Harmandir Sahib evening illumination"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1518002054494-3a6f94352e9d?w=1000&q=80",
+                "alt": "Wagah Border Ceremony",
+                "caption": "Wagah Border Beating Retreat ceremony"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1597040663342-45b6af3d91a5?w=1000&q=80",
+                "alt": "Jallianwala Bagh",
+                "caption": "Jallianwala Bagh Memorial in Amritsar"
+          },
+          {
+                "src": "/images/hero0266.jpg",
+                "alt": "Himalayan Foothills Katra",
+                "caption": "Spiritual pilgrimage trail winding through Katra foothills"
+          },
+          {
+                "src": "/images/herofed1.jpg",
+                "alt": "Sacred Bathing Ghats",
+                "caption": "Holy Ban Ganga bathing ghats on the pilgrimage route"
+          },
+          {
+                "src": "/images/hero4889.jpg",
+                "alt": "Scenic Hill Trek",
+                "caption": "Devotees walking the illuminated track towards Bhawan"
+          }
     ],
     "overview": "Visit the Golden Temple, Jallianwala Bagh and the Attari-Wagah border before continuing through Jammu to Katra for Vaishno Devi darshan. This is a fixed-departure itinerary. Read the route as a practical travel sequence rather than a promise of exact clock times: temple queues, weather, road conditions, and local operating rules can change the order or duration of visits.",
     "highlights": [
@@ -3038,22 +3632,48 @@ export const tripDetails = {
   },
   "mahakaal-ujjain-omkareshwar-yatra": {
     "videoUrl": "https://youtu.be/kiZ7wjWN_Gs?si=G4EZVz2CIjfB2sZx",
+    "heroImage": "/images/hero1167.jpg",
     "gallery": [
-      {
-        "src": "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?w=800&q=80",
-        "alt": "Mahakaal Ujjain Yatra with Omkareshwar",
-        "caption": "Mahakaal Ujjain Yatra with Omkareshwar - Guided Group Tour"
-      },
-      {
-        "src": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=800&q=80",
-        "alt": "Mahakaal Ujjain Yatra with Omkareshwar Sightseeing",
-        "caption": "Scenic landscapes and sacred shrines"
-      },
-      {
-        "src": "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?w=800&q=80",
-        "alt": "Mahakaal Ujjain Yatra with Omkareshwar Group Experience",
-        "caption": "Sonia Travels fixed departure group"
-      }
+          {
+                "src": "/images/hero04da.jpg",
+                "alt": "Sacred Himalayan Temple",
+                "caption": "Divine temple sanctuary nestled amidst majestic mountain peaks"
+          },
+          {
+                "src": "/images/hero3e6e.jpg",
+                "alt": "Holy Temple Sanctum",
+                "caption": "Spiritual darshan and intricate historic architectural marvels"
+          },
+          {
+                "src": "/images/hero1cfc.jpg",
+                "alt": "Sacred River Corridor",
+                "caption": "Ancient pilgrimage corridors and traditional devotional pathways"
+          },
+          {
+                "src": "/images/hero06c8.jpg",
+                "alt": "Holy River Ganga Aarti",
+                "caption": "Spectacular evening river aarti ceremonies and holy lamp offerings"
+          },
+          {
+                "src": "/images/hero891c.jpg",
+                "alt": "Golden Temple Heritage",
+                "caption": "Divine spiritual centers glowing with peaceful morning serenity"
+          },
+          {
+                "src": "/images/hero6b10.jpg",
+                "alt": "Scenic Nature Landscapes",
+                "caption": "Breathtaking landscapes and serene scenic Himalayan vistas"
+          },
+          {
+                "src": "/images/herofed1.jpg",
+                "alt": "Holy Ghats & Rituals",
+                "caption": "Sacred riverbank ghats filled with devotion and heritage ceremonies"
+          },
+          {
+                "src": "/images/hero4889.jpg",
+                "alt": "Pilgrimage Route Journey",
+                "caption": "Scenic comfortable group travel through India's sacred circuits"
+          }
     ],
     "overview": "Visit Omkareshwar and Mahakaleshwar, with Ramghat, Harsiddhi, Sandipani, Mangalnath, Kal Bhairav and selected Indore landmarks. This is a fixed-departure itinerary. Read the route as a practical travel sequence rather than a promise of exact clock times: temple queues, weather, road conditions, and local operating rules can change the order or duration of visits.",
     "highlights": [
@@ -3113,22 +3733,48 @@ export const tripDetails = {
   },
   "nepal-muktinath-baidyanath-yatra": {
     "videoUrl": "https://youtu.be/kiZ7wjWN_Gs?si=G4EZVz2CIjfB2sZx",
+    "heroImage": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=1600&q=85",
     "gallery": [
-      {
-        "src": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=800&q=80",
-        "alt": "Nepal Muktinath Yatra with Baidyanath Jyotirlinga",
-        "caption": "Nepal Muktinath Yatra with Baidyanath Jyotirlinga - Guided Group Tour"
-      },
-      {
-        "src": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=800&q=80",
-        "alt": "Nepal Muktinath Yatra with Baidyanath Jyotirlinga Sightseeing",
-        "caption": "Scenic landscapes and sacred shrines"
-      },
-      {
-        "src": "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?w=800&q=80",
-        "alt": "Nepal Muktinath Yatra with Baidyanath Jyotirlinga Group Experience",
-        "caption": "Sonia Travels fixed departure group"
-      }
+          {
+                "src": "/images/hero152b.jpg",
+                "alt": "Pashupatinath Temple",
+                "caption": "Pashupatinath Temple on the holy Bagmati River"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1000&q=80",
+                "alt": "Boudhanath Stupa",
+                "caption": "Boudhanath Stupa Himalayan Buddhist sanctuary"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1582650625119-3a31f841807d?w=1000&q=80",
+                "alt": "Swayambhunath Monkey Temple",
+                "caption": "Swayambhunath Monkey Temple panoramic viewpoint"
+          },
+          {
+                "src": "/images/hero5a62.jpg",
+                "alt": "Kathmandu Durbar Square",
+                "caption": "Kathmandu Durbar Square ancient pagoda architecture"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=1000&q=80",
+                "alt": "Phewa Lake Pokhara",
+                "caption": "Phewa Lake boat ride and Tal Barahi Temple"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1000&q=80",
+                "alt": "Annapurna Snow Range",
+                "caption": "Spectacular Annapurna & Machapuchare peaks"
+          },
+          {
+                "src": "/images/hero3519.jpg",
+                "alt": "Muktinath Mustang",
+                "caption": "Muktinath 108 sacred water spouts in Mustang"
+          },
+          {
+                "src": "/images/herof443.jpg",
+                "alt": "Lumbini Garden",
+                "caption": "Lumbini holy birthplace of Gautama Buddha"
+          }
     ],
     "overview": "Begin at Baidyanath Jyotirlinga, then travel through Janakpur, Kathmandu, Manokamna, Pokhara, Muktinath and Lumbini. This is a fixed-departure itinerary. Read the route as a practical travel sequence rather than a promise of exact clock times: temple queues, weather, road conditions, and local operating rules can change the order or duration of visits.",
     "highlights": [
@@ -3195,22 +3841,48 @@ export const tripDetails = {
   },
   "nepal-muktinath-premium-charter": {
     "videoUrl": "https://youtu.be/kiZ7wjWN_Gs?si=G4EZVz2CIjfB2sZx",
+    "heroImage": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=1600&q=85",
     "gallery": [
-      {
-        "src": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=800&q=80",
-        "alt": "Nepal Muktinath Yatra - Premium Charter",
-        "caption": "Nepal Muktinath Yatra - Premium Charter - Guided Group Tour"
-      },
-      {
-        "src": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=800&q=80",
-        "alt": "Nepal Muktinath Yatra - Premium Charter Sightseeing",
-        "caption": "Scenic landscapes and sacred shrines"
-      },
-      {
-        "src": "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?w=800&q=80",
-        "alt": "Nepal Muktinath Yatra - Premium Charter Group Experience",
-        "caption": "Sonia Travels fixed departure group"
-      }
+          {
+                "src": "/images/hero152b.jpg",
+                "alt": "Pashupatinath Temple",
+                "caption": "Pashupatinath Temple on the holy Bagmati River"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1000&q=80",
+                "alt": "Boudhanath Stupa",
+                "caption": "Boudhanath Stupa Himalayan Buddhist sanctuary"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1582650625119-3a31f841807d?w=1000&q=80",
+                "alt": "Swayambhunath Monkey Temple",
+                "caption": "Swayambhunath Monkey Temple panoramic viewpoint"
+          },
+          {
+                "src": "/images/hero5a62.jpg",
+                "alt": "Kathmandu Durbar Square",
+                "caption": "Kathmandu Durbar Square ancient pagoda architecture"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=1000&q=80",
+                "alt": "Phewa Lake Pokhara",
+                "caption": "Phewa Lake boat ride and Tal Barahi Temple"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1000&q=80",
+                "alt": "Annapurna Snow Range",
+                "caption": "Spectacular Annapurna & Machapuchare peaks"
+          },
+          {
+                "src": "/images/hero3519.jpg",
+                "alt": "Muktinath Mustang",
+                "caption": "Muktinath 108 sacred water spouts in Mustang"
+          },
+          {
+                "src": "/images/herof443.jpg",
+                "alt": "Lumbini Garden",
+                "caption": "Lumbini holy birthplace of Gautama Buddha"
+          }
     ],
     "overview": "A comfort-led Nepal route covering Lumbini, Pokhara, Jomsom, Muktinath, Manokamna, Kathmandu and Janakpur, with four internal charter-flight sectors. This is a fixed-departure itinerary. Read the route as a practical travel sequence rather than a promise of exact clock times: temple queues, weather, road conditions, and local operating rules can change the order or duration of visits.",
     "highlights": [
@@ -3277,22 +3949,48 @@ export const tripDetails = {
   },
   "nepal-spiritual-circuit": {
     "videoUrl": "https://youtu.be/kiZ7wjWN_Gs?si=G4EZVz2CIjfB2sZx",
+    "heroImage": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=1600&q=85",
     "gallery": [
-      {
-        "src": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=800&q=80",
-        "alt": "Nepal Spiritual Circuit",
-        "caption": "Nepal Spiritual Circuit - Guided Group Tour"
-      },
-      {
-        "src": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=800&q=80",
-        "alt": "Nepal Spiritual Circuit Sightseeing",
-        "caption": "Scenic landscapes and sacred shrines"
-      },
-      {
-        "src": "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?w=800&q=80",
-        "alt": "Nepal Spiritual Circuit Group Experience",
-        "caption": "Sonia Travels fixed departure group"
-      }
+          {
+                "src": "/images/hero152b.jpg",
+                "alt": "Pashupatinath Temple",
+                "caption": "Pashupatinath Temple on the holy Bagmati River"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1000&q=80",
+                "alt": "Boudhanath Stupa",
+                "caption": "Boudhanath Stupa Himalayan Buddhist sanctuary"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1582650625119-3a31f841807d?w=1000&q=80",
+                "alt": "Swayambhunath Monkey Temple",
+                "caption": "Swayambhunath Monkey Temple panoramic viewpoint"
+          },
+          {
+                "src": "/images/hero5a62.jpg",
+                "alt": "Kathmandu Durbar Square",
+                "caption": "Kathmandu Durbar Square ancient pagoda architecture"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=1000&q=80",
+                "alt": "Phewa Lake Pokhara",
+                "caption": "Phewa Lake boat ride and Tal Barahi Temple"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1000&q=80",
+                "alt": "Annapurna Snow Range",
+                "caption": "Spectacular Annapurna & Machapuchare peaks"
+          },
+          {
+                "src": "/images/hero3519.jpg",
+                "alt": "Muktinath Mustang",
+                "caption": "Muktinath 108 sacred water spouts in Mustang"
+          },
+          {
+                "src": "/images/herof443.jpg",
+                "alt": "Lumbini Garden",
+                "caption": "Lumbini holy birthplace of Gautama Buddha"
+          }
     ],
     "overview": "A spiritually grounded Nepal itinerary blending temple visits, mountain atmosphere, and smooth departure planning. This is a fixed-departure itinerary. Read the route as a practical travel sequence rather than a promise of exact clock times: temple queues, weather, road conditions, and local operating rules can change the order or duration of visits.",
     "highlights": [
@@ -3365,22 +4063,48 @@ export const tripDetails = {
   },
   "panchdwarka-darshan": {
     "videoUrl": "https://youtu.be/kiZ7wjWN_Gs?si=G4EZVz2CIjfB2sZx",
+    "heroImage": "/images/hero66e7.jpg",
     "gallery": [
-      {
-        "src": "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?w=800&q=80",
-        "alt": "Panchdwarka Darshan",
-        "caption": "Panchdwarka Darshan - Guided Group Tour"
-      },
-      {
-        "src": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=800&q=80",
-        "alt": "Panchdwarka Darshan Sightseeing",
-        "caption": "Scenic landscapes and sacred shrines"
-      },
-      {
-        "src": "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?w=800&q=80",
-        "alt": "Panchdwarka Darshan Group Experience",
-        "caption": "Sonia Travels fixed departure group"
-      }
+          {
+                "src": "/images/hero6cb2.jpg",
+                "alt": "Dwarkadhish Temple",
+                "caption": "Dwarkadhish Jagat Mandir sanctum & towering flag"
+          },
+          {
+                "src": "/images/hero66e7.jpg",
+                "alt": "Somnath Temple Arabian Sea",
+                "caption": "Shri Somnath Jyotirlinga on Arabian Sea coast"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1567157577867-05ccb1388e66?w=1000&q=80",
+                "alt": "Statue of Unity",
+                "caption": "182-meter Statue of Unity on the Narmada River"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1000&q=80",
+                "alt": "Bet Dwarka Boat Ferry",
+                "caption": "Bet Dwarka island ferry across the Gulf of Kutch"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1606293926075-69a00dbfde81?w=1000&q=80",
+                "alt": "Nageshwar Jyotirlinga",
+                "caption": "Nageshwar Jyotirlinga with grand Shiva statue"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?w=1000&q=80",
+                "alt": "Gomti Ghat Dwarka",
+                "caption": "Gomti Ghat sacred steps leading to sea sangam"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?w=1000&q=80",
+                "alt": "Kirti Mandir Porbandar",
+                "caption": "Kirti Mandir memorial birthplace of Mahatma Gandhi"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=1000&q=80",
+                "alt": "Sabarmati Ashram",
+                "caption": "Historic Sabarmati Ashram in Ahmedabad"
+          }
     ],
     "overview": "Travel through Jaipur, Pushkar, Nathdwara, Udaipur, Mount Abu, Ambaji, Siddhpur, Dwarka, Somnath, Diu, Bhavnagar, Vadodara and Ahmedabad. This is a fixed-departure itinerary. Read the route as a practical travel sequence rather than a promise of exact clock times: temple queues, weather, road conditions, and local operating rules can change the order or duration of visits.",
     "highlights": [
@@ -3454,22 +4178,48 @@ export const tripDetails = {
   },
   "puri-jagannath-biraja-yatra": {
     "videoUrl": "https://youtu.be/kiZ7wjWN_Gs?si=G4EZVz2CIjfB2sZx",
+    "heroImage": "/images/hero1167.jpg",
     "gallery": [
-      {
-        "src": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80",
-        "alt": "Puri Jagannath Yatra with Biraja Shaktipeeth and 64 Yogini",
-        "caption": "Puri Jagannath Yatra with Biraja Shaktipeeth and 64 Yogini - Guided Group Tour"
-      },
-      {
-        "src": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=800&q=80",
-        "alt": "Puri Jagannath Yatra with Biraja Shaktipeeth and 64 Yogini Sightseeing",
-        "caption": "Scenic landscapes and sacred shrines"
-      },
-      {
-        "src": "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?w=800&q=80",
-        "alt": "Puri Jagannath Yatra with Biraja Shaktipeeth and 64 Yogini Group Experience",
-        "caption": "Sonia Travels fixed departure group"
-      }
+          {
+                "src": "/images/hero04da.jpg",
+                "alt": "Sacred Himalayan Temple",
+                "caption": "Divine temple sanctuary nestled amidst majestic mountain peaks"
+          },
+          {
+                "src": "/images/hero3e6e.jpg",
+                "alt": "Holy Temple Sanctum",
+                "caption": "Spiritual darshan and intricate historic architectural marvels"
+          },
+          {
+                "src": "/images/hero1cfc.jpg",
+                "alt": "Sacred River Corridor",
+                "caption": "Ancient pilgrimage corridors and traditional devotional pathways"
+          },
+          {
+                "src": "/images/hero06c8.jpg",
+                "alt": "Holy River Ganga Aarti",
+                "caption": "Spectacular evening river aarti ceremonies and holy lamp offerings"
+          },
+          {
+                "src": "/images/hero891c.jpg",
+                "alt": "Golden Temple Heritage",
+                "caption": "Divine spiritual centers glowing with peaceful morning serenity"
+          },
+          {
+                "src": "/images/hero6b10.jpg",
+                "alt": "Scenic Nature Landscapes",
+                "caption": "Breathtaking landscapes and serene scenic Himalayan vistas"
+          },
+          {
+                "src": "/images/herofed1.jpg",
+                "alt": "Holy Ghats & Rituals",
+                "caption": "Sacred riverbank ghats filled with devotion and heritage ceremonies"
+          },
+          {
+                "src": "/images/hero4889.jpg",
+                "alt": "Pilgrimage Route Journey",
+                "caption": "Scenic comfortable group travel through India's sacred circuits"
+          }
     ],
     "overview": "Visit Jagannath Temple, Biraja Shaktipeeth, Konark, Ramachandi, Chandrabhaga, 64 Yogini, Lingaraja and Bhubaneswar's heritage sites. This is a fixed-departure itinerary. Read the route as a practical travel sequence rather than a promise of exact clock times: temple queues, weather, road conditions, and local operating rules can change the order or duration of visits.",
     "highlights": [
@@ -3536,22 +4286,48 @@ export const tripDetails = {
   },
   "shimla-manali-tour": {
     "videoUrl": "https://youtu.be/kiZ7wjWN_Gs?si=G4EZVz2CIjfB2sZx",
+    "heroImage": "/images/hero1167.jpg",
     "gallery": [
-      {
-        "src": "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=800&q=80",
-        "alt": "Shimla Manali",
-        "caption": "Shimla Manali - Guided Group Tour"
-      },
-      {
-        "src": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=800&q=80",
-        "alt": "Shimla Manali Sightseeing",
-        "caption": "Scenic landscapes and sacred shrines"
-      },
-      {
-        "src": "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?w=800&q=80",
-        "alt": "Shimla Manali Group Experience",
-        "caption": "Sonia Travels fixed departure group"
-      }
+          {
+                "src": "/images/hero04da.jpg",
+                "alt": "Sacred Himalayan Temple",
+                "caption": "Divine temple sanctuary nestled amidst majestic mountain peaks"
+          },
+          {
+                "src": "/images/hero3e6e.jpg",
+                "alt": "Holy Temple Sanctum",
+                "caption": "Spiritual darshan and intricate historic architectural marvels"
+          },
+          {
+                "src": "/images/hero1cfc.jpg",
+                "alt": "Sacred River Corridor",
+                "caption": "Ancient pilgrimage corridors and traditional devotional pathways"
+          },
+          {
+                "src": "/images/hero06c8.jpg",
+                "alt": "Holy River Ganga Aarti",
+                "caption": "Spectacular evening river aarti ceremonies and holy lamp offerings"
+          },
+          {
+                "src": "/images/hero891c.jpg",
+                "alt": "Golden Temple Heritage",
+                "caption": "Divine spiritual centers glowing with peaceful morning serenity"
+          },
+          {
+                "src": "/images/hero6b10.jpg",
+                "alt": "Scenic Nature Landscapes",
+                "caption": "Breathtaking landscapes and serene scenic Himalayan vistas"
+          },
+          {
+                "src": "/images/herofed1.jpg",
+                "alt": "Holy Ghats & Rituals",
+                "caption": "Sacred riverbank ghats filled with devotion and heritage ceremonies"
+          },
+          {
+                "src": "/images/hero4889.jpg",
+                "alt": "Pilgrimage Route Journey",
+                "caption": "Scenic comfortable group travel through India's sacred circuits"
+          }
     ],
     "overview": "A flight-inclusive Himachal itinerary with two nights in Shimla and three nights in Manali, covering the principal local sightseeing routes. This is a fixed-departure itinerary. Read the route as a practical travel sequence rather than a promise of exact clock times: temple queues, weather, road conditions, and local operating rules can change the order or duration of visits.",
     "highlights": [
@@ -3625,22 +4401,48 @@ export const tripDetails = {
   },
   "somnath-dwarka-spiritual-tour": {
     "videoUrl": "https://youtu.be/kiZ7wjWN_Gs?si=G4EZVz2CIjfB2sZx",
+    "heroImage": "/images/hero66e7.jpg",
     "gallery": [
-      {
-        "src": "https://images.unsplash.com/photo-1609766857041-ed402ea8069a?w=800&q=80",
-        "alt": "Somnath and Dwarka Spiritual Tour",
-        "caption": "Somnath and Dwarka Spiritual Tour - Guided Group Tour"
-      },
-      {
-        "src": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=800&q=80",
-        "alt": "Somnath and Dwarka Spiritual Tour Sightseeing",
-        "caption": "Scenic landscapes and sacred shrines"
-      },
-      {
-        "src": "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?w=800&q=80",
-        "alt": "Somnath and Dwarka Spiritual Tour Group Experience",
-        "caption": "Sonia Travels fixed departure group"
-      }
+          {
+                "src": "/images/hero6cb2.jpg",
+                "alt": "Dwarkadhish Temple",
+                "caption": "Dwarkadhish Jagat Mandir sanctum & towering flag"
+          },
+          {
+                "src": "/images/hero66e7.jpg",
+                "alt": "Somnath Temple Arabian Sea",
+                "caption": "Shri Somnath Jyotirlinga on Arabian Sea coast"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1567157577867-05ccb1388e66?w=1000&q=80",
+                "alt": "Statue of Unity",
+                "caption": "182-meter Statue of Unity on the Narmada River"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1000&q=80",
+                "alt": "Bet Dwarka Boat Ferry",
+                "caption": "Bet Dwarka island ferry across the Gulf of Kutch"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1606293926075-69a00dbfde81?w=1000&q=80",
+                "alt": "Nageshwar Jyotirlinga",
+                "caption": "Nageshwar Jyotirlinga with grand Shiva statue"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?w=1000&q=80",
+                "alt": "Gomti Ghat Dwarka",
+                "caption": "Gomti Ghat sacred steps leading to sea sangam"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?w=1000&q=80",
+                "alt": "Kirti Mandir Porbandar",
+                "caption": "Kirti Mandir memorial birthplace of Mahatma Gandhi"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=1000&q=80",
+                "alt": "Sabarmati Ashram",
+                "caption": "Historic Sabarmati Ashram in Ahmedabad"
+          }
     ],
     "overview": "Travel from Ahmedabad to Dwarka and Somnath, including Bet Dwarka, Nageshwar, Gopi Talav, Rukmini Temple and Porbandar. This is a fixed-departure itinerary. Read the route as a practical travel sequence rather than a promise of exact clock times: temple queues, weather, road conditions, and local operating rules can change the order or duration of visits.",
     "highlights": [
@@ -3707,22 +4509,48 @@ export const tripDetails = {
   },
   "three-sisters-northeast-tour": {
     "videoUrl": "https://youtu.be/kiZ7wjWN_Gs?si=G4EZVz2CIjfB2sZx",
+    "heroImage": "/images/hero1167.jpg",
     "gallery": [
-      {
-        "src": "https://images.unsplash.com/photo-1596895111956-bf1cf0599ce5?w=800&q=80",
-        "alt": "Three Sisters - Meghalaya, Assam and Arunachal Pradesh",
-        "caption": "Three Sisters - Meghalaya, Assam and Arunachal Pradesh - Guided Group Tour"
-      },
-      {
-        "src": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=800&q=80",
-        "alt": "Three Sisters - Meghalaya, Assam and Arunachal Pradesh Sightseeing",
-        "caption": "Scenic landscapes and sacred shrines"
-      },
-      {
-        "src": "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?w=800&q=80",
-        "alt": "Three Sisters - Meghalaya, Assam and Arunachal Pradesh Group Experience",
-        "caption": "Sonia Travels fixed departure group"
-      }
+          {
+                "src": "/images/hero04da.jpg",
+                "alt": "Sacred Himalayan Temple",
+                "caption": "Divine temple sanctuary nestled amidst majestic mountain peaks"
+          },
+          {
+                "src": "/images/hero3e6e.jpg",
+                "alt": "Holy Temple Sanctum",
+                "caption": "Spiritual darshan and intricate historic architectural marvels"
+          },
+          {
+                "src": "/images/hero1cfc.jpg",
+                "alt": "Sacred River Corridor",
+                "caption": "Ancient pilgrimage corridors and traditional devotional pathways"
+          },
+          {
+                "src": "/images/hero06c8.jpg",
+                "alt": "Holy River Ganga Aarti",
+                "caption": "Spectacular evening river aarti ceremonies and holy lamp offerings"
+          },
+          {
+                "src": "/images/hero891c.jpg",
+                "alt": "Golden Temple Heritage",
+                "caption": "Divine spiritual centers glowing with peaceful morning serenity"
+          },
+          {
+                "src": "/images/hero6b10.jpg",
+                "alt": "Scenic Nature Landscapes",
+                "caption": "Breathtaking landscapes and serene scenic Himalayan vistas"
+          },
+          {
+                "src": "/images/herofed1.jpg",
+                "alt": "Holy Ghats & Rituals",
+                "caption": "Sacred riverbank ghats filled with devotion and heritage ceremonies"
+          },
+          {
+                "src": "/images/hero4889.jpg",
+                "alt": "Pilgrimage Route Journey",
+                "caption": "Scenic comfortable group travel through India's sacred circuits"
+          }
     ],
     "overview": "Cover Guwahati, Kamakhya, Shillong, Cherrapunji, Dawki, Mawlynnong, Tenga, Tawang and Kaziranga in one extended Northeast route. This is a fixed-departure itinerary. Read the route as a practical travel sequence rather than a promise of exact clock times: temple queues, weather, road conditions, and local operating rules can change the order or duration of visits.",
     "highlights": [
@@ -3796,22 +4624,48 @@ export const tripDetails = {
   },
   "vaishno-devi-shaktipeeth-special": {
     "videoUrl": "https://youtu.be/kiZ7wjWN_Gs?si=G4EZVz2CIjfB2sZx",
+    "heroImage": "/images/hero7f0e.jpg",
     "gallery": [
-      {
-        "src": "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?w=800&q=80",
-        "alt": "Vaishno Devi Shaktipeeth Special Tour",
-        "caption": "Vaishno Devi Shaktipeeth Special Tour - Guided Group Tour"
-      },
-      {
-        "src": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=800&q=80",
-        "alt": "Vaishno Devi Shaktipeeth Special Tour Sightseeing",
-        "caption": "Scenic landscapes and sacred shrines"
-      },
-      {
-        "src": "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?w=800&q=80",
-        "alt": "Vaishno Devi Shaktipeeth Special Tour Group Experience",
-        "caption": "Sonia Travels fixed departure group"
-      }
+          {
+                "src": "/images/hero7f0e.jpg",
+                "alt": "Maa Vaishno Devi Holy Bhawan",
+                "caption": "Maa Vaishno Devi Holy Bhawan in Trikuta Hills"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1605649487212-47bdab064df7?w=1000&q=80",
+                "alt": "Bhairon Baba Valley",
+                "caption": "Bhairon Baba Temple cable car route & panoramic views"
+          },
+          {
+                "src": "/images/hero891c.jpg",
+                "alt": "Golden Temple Amritsar",
+                "caption": "Golden Temple Harmandir Sahib evening illumination"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1518002054494-3a6f94352e9d?w=1000&q=80",
+                "alt": "Wagah Border Ceremony",
+                "caption": "Wagah Border Beating Retreat ceremony"
+          },
+          {
+                "src": "https://images.unsplash.com/photo-1597040663342-45b6af3d91a5?w=1000&q=80",
+                "alt": "Jallianwala Bagh",
+                "caption": "Jallianwala Bagh Memorial in Amritsar"
+          },
+          {
+                "src": "/images/hero0266.jpg",
+                "alt": "Himalayan Foothills Katra",
+                "caption": "Spiritual pilgrimage trail winding through Katra foothills"
+          },
+          {
+                "src": "/images/herofed1.jpg",
+                "alt": "Sacred Bathing Ghats",
+                "caption": "Holy Ban Ganga bathing ghats on the pilgrimage route"
+          },
+          {
+                "src": "/images/hero4889.jpg",
+                "alt": "Scenic Hill Trek",
+                "caption": "Devotees walking the illuminated track towards Bhawan"
+          }
     ],
     "overview": "A north-India pilgrimage covering Amritsar, Vaishno Devi, Jwalamukhi, Kangra, Chintpurni, Chamunda, Kullu, Manali and Manikaran. This is a fixed-departure itinerary. Read the route as a practical travel sequence rather than a promise of exact clock times: temple queues, weather, road conditions, and local operating rules can change the order or duration of visits.",
     "highlights": [

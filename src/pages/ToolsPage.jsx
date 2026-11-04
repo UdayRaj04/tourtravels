@@ -1,5 +1,6 @@
 import SEO from '../components/SEO'
 import { useState, useMemo } from 'react'
+import { trips } from '../data/trips'
 import FindMyYatra from '../components/tools/FindMyYatra'
 import DistanceRoutePlanner from '../components/tools/DistanceRoutePlanner'
 import BestTimeToVisit from '../components/tools/BestTimeToVisit'
@@ -77,6 +78,17 @@ export default function ToolsPage() {
           <p className="text-white/80 mt-4 max-w-2xl mx-auto text-base leading-relaxed">
             Calculators, packing checklists, weather advisories, and budget estimators designed for families planning fixed departure yatras from Delhi.
           </p>
+          <div className="flex flex-wrap items-center justify-center gap-3 mt-6">
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md text-[#ffad13] text-xs font-bold border border-white/15">
+              ⚡ 10 Dynamic Calculators
+            </span>
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md text-white text-xs font-semibold border border-white/15">
+              🛕 {trips.length} Active Yatra Packages Connected
+            </span>
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md text-emerald-300 text-xs font-semibold border border-white/15">
+              ✓ Auto-Sync with trips.js
+            </span>
+          </div>
         </div>
         {/* Bottom wave */}
         <div className="absolute bottom-0 left-0 right-0 h-8 overflow-hidden">

@@ -169,7 +169,7 @@ function CounterItem({ stat, index }) {
 
 export default function StatsSection() {
   return (
-    <section className="relative z-20 py-20 lg:py-28 overflow-hidden bg-gradient-to-b from-[#060f2a]/75 via-[#081847]/90 to-[#050f2c]/75 backdrop-blur-2xl text-white border-b border-white/10">
+    <section className="relative z-20 py-20 lg:py-15 overflow-hidden bg-gradient-to-b from-[#060f2a]/75 via-[#081847]/90 to-[#050f2c]/75 backdrop-blur-2xl text-white border-b border-white/10">
       {/* ── Vibrant Organic Ambient Gradient Blobs ── */}
       <div className="absolute top-1/2 left-10 -translate-y-1/2 w-[450px] h-[450px] rounded-full organic-orb-saffron blur-[120px] pointer-events-none animate-aura-breath" />
       <div className="absolute top-1/3 right-10 w-[420px] h-[420px] rounded-full organic-orb-gold blur-[120px] pointer-events-none animate-aura-breath" style={{ animationDelay: '4s' }} />
@@ -186,7 +186,7 @@ export default function StatsSection() {
           >
             <span className="w-2 h-2 rounded-full bg-[#ffad13] animate-pulse" />
             <span className="text-[11px] font-bold uppercase tracking-[0.3em] text-[#ffad13]">
-              Trusted Since 2006 • Karol Bagh, New Delhi
+              Trusted in INDIA
             </span>
           </motion.div>
 

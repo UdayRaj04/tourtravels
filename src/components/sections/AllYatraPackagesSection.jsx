@@ -1,20 +1,13 @@
 import { useState, useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { trips } from '../../data/trips'
+import { trips, PREDEFINED_CATEGORIES } from '../../data/trips'
 import TripCard from '../ui/TripCard'
 
 const WA_BASE =
   'https://wa.me/918882027219?text=Namaste%20Sonia%20Travels%2C%20I%20am%20interested%20in%20'
 
-const categories = [
-  'All Circuits',
-  'Himalayas & Char Dham',
-  'Jyotirlinga & Shiva',
-  'Nepal International',
-  'Ayodhya & Kashi',
-  'Gujarat & West',
-]
+const categories = ['All Circuits', ...PREDEFINED_CATEGORIES]
 
 export default function AllYatraPackagesSection() {
   const [selectedCategory, setSelectedCategory] = useState('All Circuits')
@@ -25,38 +18,8 @@ export default function AllYatraPackagesSection() {
   const filteredTrips = useMemo(() => {
     return trips.filter((trip) => {
       // Category match
-      let matchCat = true
-      if (selectedCategory === 'Himalayas & Char Dham') {
-        matchCat =
-          trip.title.toLowerCase().includes('dham') ||
-          trip.title.toLowerCase().includes('kedarnath') ||
-          trip.title.toLowerCase().includes('amarnath') ||
-          trip.title.toLowerCase().includes('kashmir') ||
-          trip.title.toLowerCase().includes('himachal')
-      } else if (selectedCategory === 'Jyotirlinga & Shiva') {
-        matchCat =
-          trip.title.toLowerCase().includes('jyotirlinga') ||
-          trip.title.toLowerCase().includes('shiva') ||
-          trip.title.toLowerCase().includes('somnath') ||
-          trip.title.toLowerCase().includes('mahakal') ||
-          trip.title.toLowerCase().includes('kashi')
-      } else if (selectedCategory === 'Nepal International') {
-        matchCat =
-          trip.title.toLowerCase().includes('nepal') ||
-          trip.title.toLowerCase().includes('muktinath') ||
-          trip.title.toLowerCase().includes('kathmandu')
-      } else if (selectedCategory === 'Ayodhya & Kashi') {
-        matchCat =
-          trip.title.toLowerCase().includes('ayodhya') ||
-          trip.title.toLowerCase().includes('varanasi') ||
-          trip.title.toLowerCase().includes('prayagraj') ||
-          trip.title.toLowerCase().includes('gaya')
-      } else if (selectedCategory === 'Gujarat & West') {
-        matchCat =
-          trip.title.toLowerCase().includes('gujarat') ||
-          trip.title.toLowerCase().includes('dwarka') ||
-          trip.title.toLowerCase().includes('rajasthan')
-      }
+      const matchCat =
+        selectedCategory === 'All Circuits' || trip.category === selectedCategory
 
       // Search match
       const query = searchQuery.trim().toLowerCase()
@@ -72,7 +35,7 @@ export default function AllYatraPackagesSection() {
   }, [selectedCategory, searchQuery])
 
   return (
-    <section className="relative z-10 py-20 lg:py-28 bg-[#fffbf3]/90 backdrop-blur-xl border-t border-b border-[#e8dcc8]">
+    <section className="relative z-10 py-20 lg:py-15 bg-[#fffbf3]/85 backdrop-blur-xl border-t border-b border-[#e8dcc8]">
       {/* ── Ambient Background Organic Glow ── */}
       <div className="absolute top-20 right-[5%] w-96 h-96 rounded-full organic-orb-gold blur-[120px] pointer-events-none" />
       <div className="absolute bottom-20 left-[5%] w-96 h-96 rounded-full organic-orb-saffron blur-[130px] pointer-events-none" />
@@ -90,7 +53,7 @@ export default function AllYatraPackagesSection() {
               className="text-3xl sm:text-4xl lg:text-5xl font-black uppercase text-[#081847] leading-tight"
               style={{ fontFamily: 'Cinzel, serif', letterSpacing: '0.02em' }}
             >
-              Every Sacred Circuit <span className="text-[#c4522a]">We Offer.</span>
+              Every Trips <span className="text-[#c4522a]">We Offer.</span>
             </h2>
 
           </div>
@@ -137,7 +100,7 @@ export default function AllYatraPackagesSection() {
                   initial={{ opacity: 0, y: 15 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.35, delay: idx * 0.04 }}
-                  className="group relative flex flex-col sm:flex-row sm:items-center justify-between gap-5 p-5 sm:p-6 rounded-2xl border border-[#e8dcc8] bg-white hover:border-[#ffad13] hover:shadow-[0_12px_30px_rgba(196,82,42,0.12)] transition-all duration-200"
+                  className="group relative flex flex-col sm:flex-row sm:items-center justify-between gap-5 p-5 sm:p-6 rounded-2xl border border-[#e8dcc8] bg-white hover:bg-gradient-to-r hover:from-[#fff7ec] hover:via-[#fbffe8] hover:to-[#d4fff6] active:bg-[#ffedd5] hover:border-[#f47c20] hover:shadow-[0_16px_36px_rgba(244,124,32,0.18)] transition-all duration-300 cursor-pointer"
                 >
                   {/* Left: Thumbnail & Route Details */}
                   <div className="flex items-center gap-4 sm:gap-6 min-w-0 flex-1">
@@ -145,7 +108,7 @@ export default function AllYatraPackagesSection() {
                       <img
                         src={trip.image}
                         alt={trip.title}
-                        className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-500"
+                        className="w-full h-full object-cover group-hover:scale-[1.3] group-active:scale-[1.3] transition-transform duration-700 ease-out"
                         loading="lazy"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
@@ -168,7 +131,7 @@ export default function AllYatraPackagesSection() {
 
                       <Link to={detailPath}>
                         <h3
-                          className="text-base sm:text-lg font-bold text-[#081847] group-hover:text-[#c4522a] transition-colors leading-snug line-clamp-1"
+                          className="mt-1 text-xl font-normal leading-snug text-black drop-shadow-md"
                           style={{ fontFamily: 'Cinzel, serif' }}
                         >
                           {trip.title}
@@ -234,10 +197,10 @@ export default function AllYatraPackagesSection() {
               className="text-lg sm:text-2xl font-bold text-white leading-snug"
               style={{ fontFamily: 'Cinzel, serif' }}
             >
-              Need a personalized pilgrimage or senior citizen assistance?
+              Need a personalized Trip or senior citizen assistance?
             </h3>
             <p className="text-xs sm:text-sm text-white/70 mt-1 max-w-xl">
-              We arrange customized departures for private family groups of 6, 12, 16, or 25+ members with dedicated tempo travellers and door-to-door Delhi service.
+              We arrange customized departures for private groups trips of 6, 12, 16, or 25+ members.
             </p>
           </div>
 

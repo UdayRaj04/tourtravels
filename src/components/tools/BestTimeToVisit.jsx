@@ -1,252 +1,202 @@
-import { useState } from 'react'
+import React, { useState, useMemo } from 'react'
+import { getAllEnrichedTrips, formatINR, getWhatsAppInquiryUrl } from '../../utils/dynamicToolsHelper'
+import { Sun, Cloud, Snowflake, AlertCircle, CheckCircle2, Star, Calendar, ArrowRight, MessageCircle } from 'lucide-react'
 
-const destinations = {
-  'char-dham': {
-    name: 'Char Dham (Uttarakhand)',
-    months: {
-      'January': { weather: 'Very Cold', crowd: 'Closed', comfort: 1, note: 'Temple doors closed due to heavy snowfall' },
-      'February': { weather: 'Very Cold', crowd: 'Closed', comfort: 1, note: 'Temple doors closed due to heavy snowfall' },
-      'March': { weather: 'Cold', crowd: 'Closed', comfort: 2, note: 'Roads may be blocked, temples preparing to open' },
-      'April': { weather: 'Cool', crowd: 'Low', comfort: 3, note: 'Temple doors start opening, some roads still risky' },
-      'May': { weather: 'Pleasant', crowd: 'High', comfort: 5, note: 'Peak season begins, all temples open, perfect weather' },
-      'June': { weather: 'Pleasant', crowd: 'Very High', comfort: 5, note: 'Peak season, book accommodation early' },
-      'July': { weather: 'Rainy', crowd: 'Medium', comfort: 2, note: 'Monsoon season, landslides risk, avoid travel' },
-      'August': { weather: 'Rainy', crowd: 'Low', comfort: 2, note: 'Heavy monsoon, roads dangerous, temples may close' },
-      'September': { weather: 'Pleasant', crowd: 'High', comfort: 4, note: 'Post-monsoon, good weather returns, ideal for travel' },
-      'October': { weather: 'Cool', crowd: 'High', comfort: 4, note: 'Excellent weather, clear mountain views' },
-      'November': { weather: 'Cold', crowd: 'Medium', comfort: 3, note: 'Temple doors start closing, some areas accessible' },
-      'December': { weather: 'Very Cold', crowd: 'Closed', comfort: 1, note: 'Temple doors closed, heavy snowfall expected' }
+const monthNames = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December'
+]
+
+export default function BestTimeToVisit({ onBack }) {
+  const allTrips = useMemo(() => getAllEnrichedTrips(), [])
+  const [selectedTripSlug, setSelectedTripSlug] = useState(allTrips[0]?.slug || '')
+  const [activeMonth, setActiveMonth] = useState(null)
+
+  const currentTrip = useMemo(() => {
+    return allTrips.find(t => t.slug === selectedTripSlug) || allTrips[0]
+  }, [allTrips, selectedTripSlug])
+
+  const monthlyData = currentTrip?.monthlyWeather || {}
+
+  // Identify peak / best recommended months (comfort >= 4 and not Closed)
+  const bestMonths = useMemo(() => {
+    const list = []
+    monthNames.forEach((name, idx) => {
+      const monthNum = idx + 1
+      const data = monthlyData[monthNum]
+      if (data && data.comfort >= 4 && data.crowd !== 'Closed') {
+        list.push(name)
+      }
+    })
+    return list
+  }, [monthlyData])
+
+  const getComfortBadge = (comfort, crowd) => {
+    if (crowd === 'Closed') {
+      return { bg: 'bg-slate-100 text-slate-600 border-slate-300', text: 'Temples Closed' }
     }
-  },
-  'nepal': {
-    name: 'Nepal (Muktinath)',
-    months: {
-      'January': { weather: 'Cold', crowd: 'Low', comfort: 3, note: 'Clear mountain views but cold, good for hardy travelers' },
-      'February': { weather: 'Cool', crowd: 'Low', comfort: 3, note: 'Dry season begins, rhododendrons start blooming' },
-      'March': { weather: 'Pleasant', crowd: 'Medium', comfort: 4, note: 'Spring season, perfect for trekking and sightseeing' },
-      'April': { weather: 'Pleasant', crowd: 'High', comfort: 5, note: 'Peak spring season, excellent weather for all activities' },
-      'May': { weather: 'Warm', crowd: 'High', comfort: 4, note: 'Pre-monsoon, warm days but clear skies' },
-      'June': { weather: 'Warm', crowd: 'Medium', comfort: 3, note: 'Monsoon approaching, some afternoon showers' },
-      'July': { weather: 'Rainy', crowd: 'Low', comfort: 2, note: 'Monsoon season, flights may be delayed' },
-      'August': { weather: 'Rainy', crowd: 'Low', comfort: 2, note: 'Peak monsoon, mountain views obscured' },
-      'September': { weather: 'Pleasant', crowd: 'High', comfort: 5, note: 'Post-monsoon, crystal clear mountain views' },
-      'October': { weather: 'Pleasant', crowd: 'Very High', comfort: 5, note: 'Peak tourist season, book early' },
-      'November': { weather: 'Cool', crowd: 'High', comfort: 4, note: 'Dry season, excellent visibility' },
-      'December': { weather: 'Cold', crowd: 'Medium', comfort: 3, note: 'Dry but cold, good for cultural tours' }
+    if (comfort === 5) {
+      return { bg: 'bg-emerald-100 text-emerald-800 border-emerald-300', text: '⭐ Outstanding' }
     }
-  },
-  'kashi': {
-    name: 'Kashi-Ayodhya-Prayagraj',
-    months: {
-      'January': { weather: 'Cool', crowd: 'Medium', comfort: 4, note: 'Pleasant weather, ideal for temple visits' },
-      'February': { weather: 'Cool', crowd: 'Medium', comfort: 4, note: 'Comfortable temperatures, less humid' },
-      'March': { weather: 'Warm', crowd: 'High', comfort: 4, note: 'Holi season, vibrant celebrations' },
-      'April': { weather: 'Hot', crowd: 'Medium', comfort: 3, note: 'Getting warmer, early morning visits recommended' },
-      'May': { weather: 'Very Hot', crowd: 'Low', comfort: 2, note: 'Peak summer, very hot and humid' },
-      'June': { weather: 'Very Hot', crowd: 'Low', comfort: 2, note: 'Extreme heat, monsoon approaching' },
-      'July': { weather: 'Hot & Humid', crowd: 'Low', comfort: 2, note: 'Monsoon season, humidity very high' },
-      'August': { weather: 'Hot & Humid', crowd: 'Low', comfort: 2, note: 'Monsoon continues, flooding possible' },
-      'September': { weather: 'Warm', crowd: 'Medium', comfort: 3, note: 'Post-monsoon, weather improves gradually' },
-      'October': { weather: 'Pleasant', crowd: 'High', comfort: 5, note: 'Festival season, perfect weather' },
-      'November': { weather: 'Pleasant', crowd: 'Very High', comfort: 5, note: 'Peak season, Diwali celebrations' },
-      'December': { weather: 'Cool', crowd: 'High', comfort: 4, note: 'Winter sets in, comfortable for sightseeing' }
+    if (comfort === 4) {
+      return { bg: 'bg-teal-100 text-teal-800 border-teal-300', text: 'Good Weather' }
     }
-  },
-  'gujarat': {
-    name: 'Gujarat (Dwarka-Somnath)',
-    months: {
-      'January': { weather: 'Pleasant', crowd: 'High', comfort: 5, note: 'Peak tourist season, perfect weather' },
-      'February': { weather: 'Pleasant', crowd: 'High', comfort: 5, note: 'Ideal weather continues, Maha Shivratri' },
-      'March': { weather: 'Warm', crowd: 'Medium', comfort: 4, note: 'Weather getting warmer but still comfortable' },
-      'April': { weather: 'Hot', crowd: 'Low', comfort: 3, note: 'Summer begins, early morning visits better' },
-      'May': { weather: 'Very Hot', crowd: 'Very Low', comfort: 2, note: 'Peak summer, extremely hot' },
-      'June': { weather: 'Very Hot', crowd: 'Very Low', comfort: 2, note: 'Pre-monsoon heat, avoid midday travel' },
-      'July': { weather: 'Hot & Humid', crowd: 'Low', comfort: 2, note: 'Monsoon season, humidity increases' },
-      'August': { weather: 'Hot & Humid', crowd: 'Low', comfort: 2, note: 'Monsoon continues, coastal areas pleasant' },
-      'September': { weather: 'Warm', crowd: 'Low', comfort: 3, note: 'Post-monsoon, weather starts improving' },
-      'October': { weather: 'Pleasant', crowd: 'Medium', comfort: 4, note: 'Weather improves, good for travel' },
-      'November': { weather: 'Pleasant', crowd: 'High', comfort: 5, note: 'Excellent weather, festival season' },
-      'December': { weather: 'Pleasant', crowd: 'Very High', comfort: 5, note: 'Peak season, book accommodations early' }
+    if (comfort === 3) {
+      return { bg: 'bg-amber-100 text-amber-800 border-amber-300', text: 'Moderate' }
     }
-  }
-}
-
-const getComfortColor = (comfort) => {
-  if (comfort >= 4) return 'bg-green-100 text-green-800 border-green-200'
-  if (comfort >= 3) return 'bg-yellow-100 text-yellow-800 border-yellow-200'
-  return 'bg-red-100 text-red-800 border-red-200'
-}
-
-const getCrowdColor = (crowd) => {
-  switch (crowd) {
-    case 'Very Low': case 'Low': return 'text-green-600'
-    case 'Medium': return 'text-yellow-600'
-    case 'High': case 'Very High': return 'text-red-600'
-    case 'Closed': return 'text-gray-600'
-    default: return 'text-gray-600'
-  }
-}
-
-export default function BestTimeToVisit() {
-  const [selectedDestination, setSelectedDestination] = useState('char-dham')
-  const [selectedMonth, setSelectedMonth] = useState(null)
-
-  const destination = destinations[selectedDestination]
-  const monthNames = Object.keys(destination.months)
-
-  const getBestMonths = () => {
-    return Object.entries(destination.months)
-      .filter(([_, data]) => data.comfort >= 4)
-      .map(([month]) => month)
+    return { bg: 'bg-rose-100 text-rose-800 border-rose-300', text: 'Advisory Alert' }
   }
 
-  const getWorstMonths = () => {
-    return Object.entries(destination.months)
-      .filter(([_, data]) => data.comfort <= 2)
-      .map(([month]) => month)
-  }
+  const waUrl = useMemo(() => {
+    if (!currentTrip) return ''
+    return getWhatsAppInquiryUrl(
+      currentTrip.title,
+      `I am checking best departure dates for ${currentTrip.title}. Recommended months are ${bestMonths.slice(0, 3).join(', ')}. Please share current slot availability.`
+    )
+  }, [currentTrip, bestMonths])
+
+  if (!currentTrip) return null
 
   return (
-    <div className="bg-white rounded-2xl border border-[#e8dcc8] shadow-sm p-6 sm:p-10">
-      <div className="mb-8">
-        <span className="text-xs font-bold uppercase tracking-widest text-[#c4522a]">
-          Travel Calendar
-        </span>
-        <h2 className="text-2xl sm:text-3xl font-bold text-[#081847] mt-1" style={{ fontFamily: 'Cinzel, serif' }}>
+    <div className="max-w-6xl mx-auto">
+      {/* Header */}
+      <div className="text-center mb-8">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#fef3c7] border border-amber-300 text-amber-800 text-xs font-bold uppercase tracking-wider mb-3">
+          <Sun className="w-4 h-4 text-amber-600" />
+          Pilgrimage Seasonal Weather & Crowd Guide
+        </div>
+        <h2 className="text-2xl sm:text-3xl font-bold text-[#081847]" style={{ fontFamily: 'Cinzel, serif' }}>
           Best Time To Visit
         </h2>
-        <p className="text-[#60687a] text-sm mt-2">
-          Compare month-by-month comfort, crowd level, preferred windows, and practical weather notes.
+        <p className="text-[#60687a] text-sm max-w-xl mx-auto mt-2">
+          Compare month-by-month temperature, pilgrim crowd levels, portal openings, and comfort ratings for all {allTrips.length} circuits.
         </p>
       </div>
 
-      {/* Destination Selection */}
-      <div className="mb-8">
-        <label className="block text-xs font-bold uppercase text-[#081847] mb-3 tracking-wide">
-          Select Pilgrimage Destination
-        </label>
-        <select
-          value={selectedDestination}
-          onChange={(e) => {
-            setSelectedDestination(e.target.value)
-            setSelectedMonth(null)
-          }}
-          className="w-full max-w-md bg-[#fffbf3] border border-[#e8dcc8] rounded-xl px-4 py-3 text-sm font-medium text-[#081847] focus:outline-none focus:border-[#f47c20]"
-        >
-          {Object.entries(destinations).map(([key, dest]) => (
-            <option key={key} value={key}>{dest.name}</option>
-          ))}
-        </select>
-      </div>
-
-      {/* Quick Overview */}
-      <div className="grid md:grid-cols-2 gap-6 mb-8">
-        <div className="bg-green-50 border border-green-200 rounded-xl p-4">
-          <h3 className="font-bold text-green-800 mb-2">🌟 Best Months to Visit</h3>
-          <div className="flex flex-wrap gap-2">
-            {getBestMonths().map((month) => (
-              <span key={month} className="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-medium">
-                {month}
-              </span>
-            ))}
+      {/* Select Trip & Overview */}
+      <div className="bg-white/95 border border-[#e8dcc8] rounded-3xl p-6 sm:p-8 shadow-xl mb-8 backdrop-blur-md">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div className="lg:col-span-6">
+            <label className="block text-xs font-bold uppercase text-[#081847] mb-2 tracking-wide">
+              Select Yatra Circuit
+            </label>
+            <select
+              value={selectedTripSlug}
+              onChange={(e) => setSelectedTripSlug(e.target.value)}
+              className="w-full bg-[#fffbf3] border border-[#e8dcc8] rounded-xl px-4 py-3 text-sm font-semibold text-[#081847] focus:outline-none focus:border-[#f47c20]"
+            >
+              {allTrips.map((t) => (
+                <option key={t.slug} value={t.slug}>
+                  {t.title} ({t.duration})
+                </option>
+              ))}
+            </select>
           </div>
-        </div>
-        
-        <div className="bg-red-50 border border-red-200 rounded-xl p-4">
-          <h3 className="font-bold text-red-800 mb-2">❌ Avoid These Months</h3>
-          <div className="flex flex-wrap gap-2">
-            {getWorstMonths().map((month) => (
-              <span key={month} className="px-3 py-1 bg-red-100 text-red-700 rounded-full text-xs font-medium">
-                {month}
-              </span>
-            ))}
+
+          <div className="lg:col-span-6 flex flex-col justify-center">
+            <div className="text-xs font-bold uppercase tracking-wider text-[#60687a] mb-2">
+              Optimal Recommended Travel Window:
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {bestMonths.map((m) => (
+                <span
+                  key={m}
+                  className="px-3 py-1 rounded-full text-xs font-bold bg-gradient-to-r from-[#f47c20] to-[#c4522a] text-white shadow-sm"
+                >
+                  ✓ {m}
+                </span>
+              ))}
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Monthly Calendar */}
-      <div className="space-y-6">
-        <h3 className="text-lg font-bold text-[#081847]">Month-by-Month Analysis</h3>
-        
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {monthNames.map((month) => {
-            const data = destination.months[month]
-            return (
-              <button
-                key={month}
-                onClick={() => setSelectedMonth(month === selectedMonth ? null : month)}
-                className={`text-left p-4 rounded-xl border transition-all ${
-                  selectedMonth === month
-                    ? 'border-[#f47c20] bg-[#fff3ec] scale-105'
-                    : 'border-[#e8dcc8] hover:border-[#f47c20]/50 hover:bg-[#fff9f5]'
-                }`}
-              >
-                <div className="flex items-center justify-between mb-2">
-                  <h4 className="font-bold text-[#081847]">{month}</h4>
-                  <span className={`px-2 py-1 rounded border text-xs font-bold ${getComfortColor(data.comfort)}`}>
-                    {data.comfort}/5
-                  </span>
+      {/* 12-Month Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-8">
+        {monthNames.map((monthName, idx) => {
+          const monthNum = idx + 1
+          const data = monthlyData[monthNum] || {
+            temp: '15°C to 28°C',
+            weather: 'Pleasant',
+            comfort: 4,
+            crowd: 'Medium',
+            safety: 'Standard yatra conditions',
+            recommendation: 'Good Window',
+            clothing: 'Comfortable cottons or light woolens'
+          }
+          const badge = getComfortBadge(data.comfort, data.crowd)
+
+          return (
+            <div
+              key={monthName}
+              className={`bg-white border rounded-2xl p-5 shadow-sm transition-all duration-200 hover:shadow-md ${
+                data.comfort >= 5 && data.crowd !== 'Closed'
+                  ? 'border-emerald-200 bg-gradient-to-b from-white to-emerald-50/20 ring-1 ring-emerald-200/50'
+                  : 'border-[#e8dcc8]'
+              }`}
+            >
+              <div className="flex items-start justify-between mb-3">
+                <div>
+                  <h4 className="font-bold text-[#081847] text-base" style={{ fontFamily: 'Cinzel, serif' }}>
+                    {monthName}
+                  </h4>
+                  <span className="text-xs text-[#60687a]">{data.temp}</span>
                 </div>
-                
-                <div className="space-y-1 text-xs">
-                  <div className="flex justify-between">
-                    <span className="text-[#60687a]">Weather:</span>
-                    <span className="text-[#081847] font-medium">{data.weather}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-[#60687a]">Crowds:</span>
-                    <span className={`font-medium ${getCrowdColor(data.crowd)}`}>
-                      {data.crowd}
-                    </span>
-                  </div>
+                <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${badge.bg}`}>
+                  {badge.text}
+                </span>
+              </div>
+
+              <div className="space-y-2 text-xs text-[#60687a] mb-3">
+                <div className="flex items-center justify-between">
+                  <span>Conditions:</span>
+                  <strong className="text-[#081847]">{data.weather}</strong>
                 </div>
+                <div className="flex items-center justify-between">
+                  <span>Pilgrim Rush:</span>
+                  <strong className="text-[#081847]">{data.crowd}</strong>
+                </div>
+              </div>
 
-                {selectedMonth === month && (
-                  <div className="mt-3 pt-3 border-t border-[#e8dcc8]">
-                    <p className="text-xs text-[#60687a] leading-relaxed">
-                      {data.note}
-                    </p>
-                  </div>
-                )}
-              </button>
-            )
-          })}
-        </div>
+              <div className="p-2.5 rounded-xl bg-[#fffbf3] border border-[#e8dcc8] text-xs text-[#081847] mb-2 leading-relaxed">
+                <span className="font-bold text-[#c4522a] block mb-0.5">Advisory:</span>
+                {data.safety}
+              </div>
+
+              <div className="text-[11px] text-[#60687a]">
+                <strong>Attire:</strong> {data.clothing}
+              </div>
+            </div>
+          )
+        })}
       </div>
 
-      {/* Legend */}
-      <div className="mt-8 bg-[#fffbf3] border border-[#e8dcc8] rounded-xl p-4">
-        <h4 className="font-bold text-[#081847] mb-3">Comfort Rating Guide</h4>
-        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
-          <div className="flex items-center gap-2">
-            <span className="w-3 h-3 bg-red-200 rounded border border-red-300"></span>
-            <span className="text-[#60687a]">1-2: Avoid</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="w-3 h-3 bg-yellow-200 rounded border border-yellow-300"></span>
-            <span className="text-[#60687a]">3: Okay</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="w-3 h-3 bg-green-200 rounded border border-green-300"></span>
-            <span className="text-[#60687a]">4-5: Ideal</span>
-          </div>
+      {/* Footer Banner */}
+      <div className="bg-gradient-to-r from-[#081847] to-[#142866] text-white rounded-3xl p-6 sm:p-8 flex flex-wrap items-center justify-between gap-4 shadow-xl">
+        <div>
+          <h4 className="text-xl font-bold" style={{ fontFamily: 'Cinzel, serif' }}>
+            Ready to plan your yatra during peak season?
+          </h4>
+          <p className="text-white/80 text-xs sm:text-sm mt-1 max-w-xl">
+            Book well in advance for peak months like May-June and Oct-Nov to guarantee verified 3-star hotel rooms and smooth darshan passes.
+          </p>
         </div>
-      </div>
-
-      {/* Action Button */}
-      <div className="mt-8 text-center">
-        <a
-          href={`https://wa.me/918884459994?text=I'd like to know more about the best time to visit ${destination.name}. Please share current departure options.`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-white font-semibold transition-transform hover:scale-105"
-          style={{ background: 'linear-gradient(135deg, #f47c20, #c4522a)' }}
-        >
-          Get Personalized Advice
-          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z" />
-          </svg>
-        </a>
+        <div className="flex items-center gap-3">
+          <a
+            href={waUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors"
+          >
+            <MessageCircle className="w-4 h-4" /> Check Available Dates
+          </a>
+          <a
+            href={currentTrip.detailUrl || `/trips/${currentTrip.slug}`}
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold border border-white/20 transition-colors"
+          >
+            View Package Details <ArrowRight className="w-3.5 h-3.5" />
+          </a>
+        </div>
       </div>
     </div>
   )

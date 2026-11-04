@@ -1,231 +1,237 @@
-import React, { useState } from 'react';
-import { CheckCircle2, Circle, FileText, Download, AlertTriangle } from 'lucide-react';
+import React, { useState, useMemo } from 'react'
+import { getAllEnrichedTrips, formatINR, getWhatsAppInquiryUrl } from '../../utils/dynamicToolsHelper'
+import { FileText, CheckCircle2, Circle, AlertTriangle, Download, ShieldCheck, MessageCircle, ArrowRight } from 'lucide-react'
 
-const DocumentChecklist = () => {
-  const [selectedTripType, setSelectedTripType] = useState('chardham');
-  const [checkedDocuments, setCheckedDocuments] = useState({});
+export default function DocumentChecklist({ onBack }) {
+  const allTrips = useMemo(() => getAllEnrichedTrips(), [])
+  const [selectedTripSlug, setSelectedTripSlug] = useState(allTrips[0]?.slug || '')
+  const [checkedDocs, setCheckedDocs] = useState({})
 
-  const documentChecklists = {
-    chardham: {
-      title: "Char Dham Yatra Document Checklist",
-      essential: [
-        { id: 'aadhar', name: 'Aadhar Card (Original + 2 Photocopies)', description: 'Mandatory for registration' },
-        { id: 'voter', name: 'Voter ID / Passport (Original + Photocopy)', description: 'Alternative ID proof' },
-        { id: 'medical', name: 'Medical Certificate', description: 'From registered doctor (for senior citizens above 60)' },
-        { id: 'passport_photos', name: '4 Passport Size Photographs', description: 'Recent colored photos' },
-        { id: 'insurance', name: 'Travel Insurance', description: 'Recommended for high-altitude travel' }
-      ],
-      recommended: [
-        { id: 'driving_license', name: 'Driving License', description: 'If planning to drive' },
-        { id: 'emergency_contacts', name: 'Emergency Contact List', description: 'Family and local contacts' },
-        { id: 'medication_list', name: 'Medication List', description: 'Current prescriptions and emergency medicines' },
-        { id: 'bank_details', name: 'Bank Details', description: 'ATM cards and emergency cash' }
-      ]
-    },
-    gujarat: {
-      title: "Gujarat Pilgrimage Document Checklist",
-      essential: [
-        { id: 'govt_id', name: 'Government ID (Aadhar/Voter/Passport)', description: 'Any valid government ID' },
-        { id: 'booking_confirmation', name: 'Hotel Booking Confirmations', description: 'All accommodation bookings' },
-        { id: 'transport_tickets', name: 'Transport Tickets', description: 'Train/bus/flight tickets' },
-        { id: 'contact_details', name: 'Contact Details', description: 'Local guide and emergency contacts' }
-      ],
-      recommended: [
-        { id: 'travel_insurance', name: 'Travel Insurance', description: 'Comprehensive travel coverage' },
-        { id: 'medical_records', name: 'Medical Records', description: 'If you have chronic conditions' },
-        { id: 'permits', name: 'Special Permits', description: 'For restricted temple areas' },
-        { id: 'cash_cards', name: 'Cash & Cards', description: 'Multiple payment options' }
-      ]
-    },
-    nepal: {
-      title: "Nepal Yatra Document Checklist",
-      essential: [
-        { id: 'passport', name: 'Valid Passport', description: 'At least 6 months validity remaining' },
-        { id: 'visa', name: 'Nepal Visa', description: 'Tourist visa or visa on arrival' },
-        { id: 'passport_photos_nepal', name: '2 Passport Size Photographs', description: 'For visa and permits' },
-        { id: 'travel_insurance_nepal', name: 'Travel Insurance', description: 'Mandatory with Nepal coverage' },
-        { id: 'return_tickets', name: 'Return Flight Tickets', description: 'Confirmed return journey' }
-      ],
-      recommended: [
-        { id: 'permits_nepal', name: 'Temple Entry Permits', description: 'For specific temples in Nepal' },
-        { id: 'currency', name: 'Currency Exchange', description: 'INR to NPR exchange receipts' },
-        { id: 'emergency_contacts_nepal', name: 'Embassy Contact Details', description: 'Indian Embassy in Nepal' },
-        { id: 'health_certificate', name: 'Health Certificate', description: 'COVID vaccination certificate' }
-      ]
-    }
-  };
+  const currentTrip = useMemo(() => {
+    return allTrips.find(t => t.slug === selectedTripSlug) || allTrips[0]
+  }, [allTrips, selectedTripSlug])
 
-  const toggleDocument = (docId) => {
-    setCheckedDocuments(prev => ({
-      ...prev,
-      [docId]: !prev[docId]
-    }));
-  };
+  const docs = currentTrip?.documents || { essential: [], recommended: [] }
+  const totalCount = docs.essential.length + docs.recommended.length
+  const completedCount = Object.values(checkedDocs).filter(Boolean).length
+  const progressPercent = totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0
 
-  const getCompletionRate = () => {
-    const currentList = documentChecklists[selectedTripType];
-    const totalDocs = currentList.essential.length + currentList.recommended.length;
-    const checkedDocs = Object.values(checkedDocuments).filter(Boolean).length;
-    return Math.round((checkedDocs / totalDocs) * 100);
-  };
+  const toggleCheck = (id) => {
+    setCheckedDocs(prev => ({ ...prev, [id]: !prev[id] }))
+  }
 
-  const downloadPDF = () => {
-    // Simulate PDF download
-    alert('PDF checklist will be downloaded with your checked items marked!');
-  };
+  const handlePrint = () => {
+    window.print()
+  }
 
-  const currentChecklist = documentChecklists[selectedTripType];
+  const waUrl = useMemo(() => {
+    if (!currentTrip) return ''
+    return getWhatsAppInquiryUrl(
+      currentTrip.title,
+      `I am preparing documents for *${currentTrip.title}*. Please guide me on required permits and biometric registration.`
+    )
+  }, [currentTrip])
+
+  if (!currentTrip) return null
 
   return (
-    <div className="max-w-4xl mx-auto p-6 bg-white rounded-xl shadow-lg">
-      <div className="mb-8 text-center">
-        <FileText className="w-16 h-16 text-orange-500 mx-auto mb-4" />
-        <h2 className="text-3xl font-bold text-gray-800 mb-2">Document Checklist</h2>
-        <p className="text-gray-600">Ensure you have all required documents for your pilgrimage</p>
+    <div className="max-w-5xl mx-auto">
+      {/* Header */}
+      <div className="text-center mb-8">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#fff7ed] border border-[#f47c20]/30 text-[#c4522a] text-xs font-bold uppercase tracking-wider mb-3">
+          <FileText className="w-4 h-4 text-[#f47c20]" />
+          Mandatory Yatra Documentation & ID Guide
+        </div>
+        <h2 className="text-2xl sm:text-3xl font-bold text-[#081847]" style={{ fontFamily: 'Cinzel, serif' }}>
+          Document Checklist Generator
+        </h2>
+        <p className="text-[#60687a] text-sm max-w-xl mx-auto mt-2">
+          Specific identity proofs, medical certificates, and yatra passes required for all {allTrips.length} circuits. Check off items as you gather them.
+        </p>
       </div>
 
-      {/* Trip Type Selection */}
-      <div className="mb-8">
-        <label className="block text-lg font-semibold text-gray-700 mb-3">
-          Select Your Trip Type:
-        </label>
-        <div className="flex flex-wrap gap-4">
-          {Object.entries(documentChecklists).map(([key, list]) => (
-            <button
-              key={key}
-              onClick={() => setSelectedTripType(key)}
-              className={`px-6 py-3 rounded-lg font-medium transition-colors ${
-                selectedTripType === key
-                  ? 'bg-orange-500 text-white'
-                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-              }`}
+      {/* Select Trip Bar */}
+      <div className="bg-white/95 border border-[#e8dcc8] rounded-3xl p-6 mb-8 shadow-xl backdrop-blur-md">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <div className="md:col-span-7">
+            <label className="block text-xs font-bold uppercase text-[#081847] mb-2 tracking-wide">
+              Select Pilgrimage Circuit
+            </label>
+            <select
+              value={selectedTripSlug}
+              onChange={(e) => {
+                setSelectedTripSlug(e.target.value)
+                setCheckedDocs({})
+              }}
+              className="w-full bg-[#fffbf3] border border-[#e8dcc8] rounded-xl px-4 py-3 text-sm font-semibold text-[#081847] focus:outline-none focus:border-[#f47c20]"
             >
-              {key.charAt(0).toUpperCase() + key.slice(1)}
-            </button>
-          ))}
-        </div>
-      </div>
+              {allTrips.map((t) => (
+                <option key={t.slug} value={t.slug}>
+                  {t.title} ({t.duration})
+                </option>
+              ))}
+            </select>
+          </div>
 
-      {/* Progress Bar */}
-      <div className="mb-8 bg-gray-100 p-4 rounded-lg">
-        <div className="flex justify-between items-center mb-2">
-          <span className="font-semibold text-gray-700">Completion Progress</span>
-          <span className="text-2xl font-bold text-orange-500">{getCompletionRate()}%</span>
-        </div>
-        <div className="w-full bg-gray-200 rounded-full h-4">
-          <div
-            className="bg-orange-500 h-4 rounded-full transition-all duration-500"
-            style={{ width: `${getCompletionRate()}%` }}
-          ></div>
-        </div>
-      </div>
-
-      <div className="mb-6">
-        <h3 className="text-2xl font-bold text-gray-800 mb-4">{currentChecklist.title}</h3>
-        
-        {/* Essential Documents */}
-        <div className="mb-8">
-          <h4 className="text-xl font-semibold text-red-600 mb-4 flex items-center">
-            <AlertTriangle className="w-5 h-5 mr-2" />
-            Essential Documents
-          </h4>
-          <div className="space-y-4">
-            {currentChecklist.essential.map((doc) => (
+          <div className="md:col-span-5 flex flex-col justify-center">
+            <div className="flex items-center justify-between text-xs font-bold text-[#081847] mb-1.5">
+              <span>Readiness Progress:</span>
+              <span className={progressPercent === 100 ? 'text-emerald-700' : 'text-[#f47c20]'}>
+                {completedCount} of {totalCount} Completed ({progressPercent}%)
+              </span>
+            </div>
+            <div className="w-full bg-[#f3ede2] h-2.5 rounded-full overflow-hidden">
               <div
-                key={doc.id}
-                className={`p-4 border rounded-lg cursor-pointer transition-all ${
-                  checkedDocuments[doc.id]
-                    ? 'bg-green-50 border-green-200'
-                    : 'bg-gray-50 border-gray-200 hover:bg-gray-100'
-                }`}
-                onClick={() => toggleDocument(doc.id)}
-              >
-                <div className="flex items-start">
-                  {checkedDocuments[doc.id] ? (
-                    <CheckCircle2 className="w-6 h-6 text-green-500 mt-1 mr-3 flex-shrink-0" />
-                  ) : (
-                    <Circle className="w-6 h-6 text-gray-400 mt-1 mr-3 flex-shrink-0" />
-                  )}
+                className="bg-gradient-to-r from-[#f47c20] to-emerald-600 h-full rounded-full transition-all duration-300"
+                style={{ width: `${progressPercent}%` }}
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Trip Information Alert */}
+      {currentTrip.circuitType === 'nepal' && (
+        <div className="bg-rose-50 border border-rose-200 rounded-2xl p-5 mb-8 flex items-start gap-4">
+          <AlertTriangle className="w-5 h-5 text-rose-600 flex-shrink-0 mt-0.5" />
+          <div className="text-xs text-rose-900 leading-relaxed">
+            <strong className="block text-sm font-bold text-rose-800 mb-1">Important International Border Notice (Nepal):</strong>
+            Indian Nationals traveling to Nepal by air or road <strong>must carry an Original Indian Passport OR Original Voter ID card</strong>.
+            Aadhaar card is <strong>NOT</strong> accepted as an international travel document for Nepal border immigration.
+          </div>
+        </div>
+      )}
+
+      {currentTrip.circuitType === 'himalayan' && (
+        <div className="bg-amber-50 border border-amber-200 rounded-2xl p-5 mb-8 flex items-start gap-4">
+          <AlertTriangle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
+          <div className="text-xs text-amber-900 leading-relaxed">
+            <strong className="block text-sm font-bold text-amber-800 mb-1">Uttarakhand Tourism Biometric e-Pass & Senior Health Notice:</strong>
+            Uttarakhand state mandates biometric registration for Kedarnath, Badrinath, Gangotri & Yamunotri.
+            Senior pilgrims aged 60+ must carry a signed doctor fitness certificate approving travel above 10,000 feet. Sonia Travels assists all registered passengers with biometric passes.
+          </div>
+        </div>
+      )}
+
+      {/* Checklists */}
+      <div className="space-y-6 mb-8">
+        {/* Essential Documents */}
+        <div className="bg-white border border-[#e8dcc8] rounded-3xl p-6 sm:p-8 shadow-sm">
+          <h3 className="text-lg font-bold text-[#081847] mb-2 flex items-center gap-2" style={{ fontFamily: 'Cinzel, serif' }}>
+            <span className="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block" />
+            Mandatory & Essential Documents
+          </h3>
+          <p className="text-xs text-[#60687a] mb-5">
+            You cannot board or check into hotels without these original proofs.
+          </p>
+
+          <div className="space-y-3">
+            {docs.essential.map((item) => {
+              const isChecked = !!checkedDocs[item.id]
+              return (
+                <div
+                  key={item.id}
+                  onClick={() => toggleCheck(item.id)}
+                  className={`p-4 rounded-2xl border transition-all duration-200 cursor-pointer flex items-start gap-3.5 ${
+                    isChecked
+                      ? 'bg-emerald-50/60 border-emerald-300 ring-1 ring-emerald-300'
+                      : 'bg-[#fffbf3] border-[#e8dcc8] hover:border-[#f47c20]/60'
+                  }`}
+                >
+                  <div className="mt-0.5 text-emerald-600">
+                    {isChecked ? (
+                      <CheckCircle2 className="w-5 h-5 fill-emerald-600 text-white" />
+                    ) : (
+                      <Circle className="w-5 h-5 text-[#9aa0b0]" />
+                    )}
+                  </div>
                   <div className="flex-1">
-                    <h5 className={`font-semibold ${
-                      checkedDocuments[doc.id] ? 'text-green-700' : 'text-gray-800'
-                    }`}>
-                      {doc.name}
-                    </h5>
-                    <p className="text-gray-600 text-sm mt-1">{doc.description}</p>
+                    <h4 className={`text-sm font-bold ${isChecked ? 'text-emerald-950 line-through opacity-80' : 'text-[#081847]'}`}>
+                      {item.name}
+                    </h4>
+                    <p className="text-xs text-[#60687a] mt-0.5 leading-relaxed">
+                      {item.description}
+                    </p>
                   </div>
                 </div>
-              </div>
-            ))}
+              )
+            })}
           </div>
         </div>
 
         {/* Recommended Documents */}
-        <div className="mb-8">
-          <h4 className="text-xl font-semibold text-blue-600 mb-4">
-            Recommended Documents
-          </h4>
-          <div className="space-y-4">
-            {currentChecklist.recommended.map((doc) => (
-              <div
-                key={doc.id}
-                className={`p-4 border rounded-lg cursor-pointer transition-all ${
-                  checkedDocuments[doc.id]
-                    ? 'bg-blue-50 border-blue-200'
-                    : 'bg-gray-50 border-gray-200 hover:bg-gray-100'
-                }`}
-                onClick={() => toggleDocument(doc.id)}
-              >
-                <div className="flex items-start">
-                  {checkedDocuments[doc.id] ? (
-                    <CheckCircle2 className="w-6 h-6 text-blue-500 mt-1 mr-3 flex-shrink-0" />
-                  ) : (
-                    <Circle className="w-6 h-6 text-gray-400 mt-1 mr-3 flex-shrink-0" />
-                  )}
+        <div className="bg-white border border-[#e8dcc8] rounded-3xl p-6 sm:p-8 shadow-sm">
+          <h3 className="text-lg font-bold text-[#081847] mb-2 flex items-center gap-2" style={{ fontFamily: 'Cinzel, serif' }}>
+            <span className="w-2.5 h-2.5 rounded-full bg-[#f47c20] inline-block" />
+            Recommended Safety & Health Records
+          </h3>
+          <p className="text-xs text-[#60687a] mb-5">
+            Highly suggested for seamless travel comfort and emergencies.
+          </p>
+
+          <div className="space-y-3">
+            {docs.recommended.map((item) => {
+              const isChecked = !!checkedDocs[item.id]
+              return (
+                <div
+                  key={item.id}
+                  onClick={() => toggleCheck(item.id)}
+                  className={`p-4 rounded-2xl border transition-all duration-200 cursor-pointer flex items-start gap-3.5 ${
+                    isChecked
+                      ? 'bg-emerald-50/60 border-emerald-300 ring-1 ring-emerald-300'
+                      : 'bg-[#fffbf3] border-[#e8dcc8] hover:border-[#f47c20]/60'
+                  }`}
+                >
+                  <div className="mt-0.5 text-emerald-600">
+                    {isChecked ? (
+                      <CheckCircle2 className="w-5 h-5 fill-emerald-600 text-white" />
+                    ) : (
+                      <Circle className="w-5 h-5 text-[#9aa0b0]" />
+                    )}
+                  </div>
                   <div className="flex-1">
-                    <h5 className={`font-semibold ${
-                      checkedDocuments[doc.id] ? 'text-blue-700' : 'text-gray-800'
-                    }`}>
-                      {doc.name}
-                    </h5>
-                    <p className="text-gray-600 text-sm mt-1">{doc.description}</p>
+                    <h4 className={`text-sm font-bold ${isChecked ? 'text-emerald-950 line-through opacity-80' : 'text-[#081847]'}`}>
+                      {item.name}
+                    </h4>
+                    <p className="text-xs text-[#60687a] mt-0.5 leading-relaxed">
+                      {item.description}
+                    </p>
                   </div>
                 </div>
-              </div>
-            ))}
+              )
+            })}
           </div>
         </div>
       </div>
 
-      {/* Action Buttons */}
-      <div className="flex flex-col sm:flex-row gap-4">
-        <button
-          onClick={downloadPDF}
-          className="flex-1 bg-orange-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-orange-600 transition-colors flex items-center justify-center"
-        >
-          <Download className="w-5 h-5 mr-2" />
-          Download PDF Checklist
-        </button>
-        <button
-          onClick={() => setCheckedDocuments({})}
-          className="flex-1 bg-gray-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-gray-600 transition-colors"
-        >
-          Reset Checklist
-        </button>
-      </div>
+      {/* CTAs */}
+      <div className="flex flex-wrap items-center justify-between gap-4 p-6 bg-white border border-[#e8dcc8] rounded-3xl shadow-sm">
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={handlePrint}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#081847] hover:bg-[#c4522a] text-white text-xs font-bold transition-colors"
+          >
+            <Download className="w-4 h-4" /> Print / Save Checklist
+          </button>
+          <button
+            type="button"
+            onClick={() => setCheckedDocs({})}
+            className="px-4 py-2.5 rounded-xl border border-[#e8dcc8] text-xs font-bold text-[#60687a] hover:text-[#081847] transition-colors"
+          >
+            Reset Checks
+          </button>
+        </div>
 
-      {/* Tips */}
-      <div className="mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
-        <h5 className="font-semibold text-blue-800 mb-2">Pro Tips:</h5>
-        <ul className="text-blue-700 text-sm space-y-1">
-          <li>• Keep photocopies separate from originals</li>
-          <li>• Scan all documents and store digitally</li>
-          <li>• Carry documents in waterproof pouches</li>
-          <li>• Share document copies with family members</li>
-        </ul>
+        <a
+          href={waUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors shadow-sm"
+        >
+          <MessageCircle className="w-4 h-4" /> Ask Documentation Specialist
+        </a>
       </div>
     </div>
-  );
-};
-
-export default DocumentChecklist;
+  )
+}

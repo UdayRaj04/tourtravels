@@ -6,7 +6,7 @@ import { trips } from '../data/trips'
 const HERO_IMG = 'https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=1920&q=80'
 
 const nepalTrips = trips.filter((t) =>
-  t.category === 'International pilgrimage'
+  t.category === 'International Yatra' || t.slug.includes('nepal')
 )
 
 const highlights = [

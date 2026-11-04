@@ -188,7 +188,7 @@ export default function TripCard({ trip, index = 0 }) {
             </div>
           ) : (
             <div className="mb-5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-medium text-slate-600">
-              Next batch announcing soon · Call for dates
+              Announcing soon · Call for dates
             </div>
           )}
         </div>
@@ -203,7 +203,7 @@ export default function TripCard({ trip, index = 0 }) {
           >
             {/* Shimmer sweep */}
             <div className="absolute inset-0 -translate-x-full group-hover/btn:translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700" />
-            <span className="uppercase tracking-wider text-xs font-black">Explore Yatra</span>
+            <span className="uppercase tracking-wider text-xs font-black">View Details</span>
             <svg
               className="w-3.5 h-3.5 transition-transform group-hover/btn:translate-x-1"
               fill="none"

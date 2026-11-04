@@ -1,335 +1,230 @@
-import { useState } from 'react'
+import React, { useState, useMemo } from 'react'
+import { getAllEnrichedTrips, formatINR, getWhatsAppInquiryUrl } from '../../utils/dynamicToolsHelper'
+import { MapPin, Navigation, Clock, Plane, ShieldAlert, CheckCircle2, ArrowRight, MessageCircle, Mountain } from 'lucide-react'
 
-const routeData = {
-  'char-dham-yatra': {
-    name: 'Char Dham Yatra',
-    gateway: 'Haridwar',
-    totalDistance: '1,200 km',
-    drivingTime: '45-50 hours',
-    flightTime: '2.5 hours to Delhi + 6 hours by road',
-    altitude: {
-      min: '314m (Haridwar)',
-      max: '3,583m (Kedarnath)'
-    },
-    roadCondition: 'Mountain roads, narrow sections, weather dependent',
-    walkingRequired: 'Heavy (16 km trek to Kedarnath)',
-    bufferDays: 3,
-    difficulty: 'High',
-    bestMonths: ['May', 'June', 'September', 'October'],
-    weatherRisk: 'High (monsoon, snowfall)',
-    seniorFriendly: 'Low',
-    highlights: [
-      'Four sacred temples in Himalayas',
-      'Scenic mountain landscapes',
-      'Helicopter option for Kedarnath',
-      'Spiritual significance high'
-    ],
-    challenges: [
-      'High altitude effects',
-      'Long mountain drives',
-      'Weather dependency',
-      'Physical trekking required'
-    ]
-  },
-  'nepal-muktinath': {
-    name: 'Nepal Muktinath Yatra',
-    gateway: 'Kathmandu',
-    totalDistance: '800 km',
-    drivingTime: '35-40 hours',
-    flightTime: '2.5 hours direct flight',
-    altitude: {
-      min: '1,350m (Kathmandu)',
-      max: '3,800m (Muktinath)'
-    },
-    roadCondition: 'Mix of highways and mountain roads',
-    walkingRequired: 'Moderate (temple visits only)',
-    bufferDays: 2,
-    difficulty: 'Medium',
-    bestMonths: ['March', 'April', 'May', 'September', 'October', 'November'],
-    weatherRisk: 'Medium',
-    seniorFriendly: 'High',
-    highlights: [
-      'International pilgrimage',
-      'Multiple sacred sites',
-      'Cultural diversity',
-      'Charter flights available'
-    ],
-    challenges: [
-      'Border crossing procedures',
-      'Altitude acclimatization',
-      'Currency exchange',
-      'Language barriers'
-    ]
-  },
-  'kashi-ayodhya': {
-    name: 'Kashi Ayodhya Prayagraj',
-    gateway: 'Varanasi',
-    totalDistance: '400 km',
-    drivingTime: '12-15 hours',
-    flightTime: '1.5 hours direct',
-    altitude: {
-      min: '75m (Varanasi)',
-      max: '98m (Ayodhya)'
-    },
-    roadCondition: 'Good highways, city traffic',
-    walkingRequired: 'Light (temple complexes)',
-    bufferDays: 1,
-    difficulty: 'Low',
-    bestMonths: ['October', 'November', 'December', 'January', 'February', 'March'],
-    weatherRisk: 'Low',
-    seniorFriendly: 'High',
-    highlights: [
-      'Historical and spiritual significance',
-      'Easy accessibility',
-      'Comfortable travel',
-      'Multiple darshan options'
-    ],
-    challenges: [
-      'Crowd management',
-      'Hot summers',
-      'Temple queues',
-      'City traffic'
-    ]
-  },
-  'gujarat-tour': {
-    name: 'Gujarat Pilgrimage',
-    gateway: 'Ahmedabad',
-    totalDistance: '900 km',
-    drivingTime: '28-32 hours',
-    flightTime: '2 hours direct',
-    altitude: {
-      min: '0m (Dwarka coast)',
-      max: '150m (Pavagadh)'
-    },
-    roadCondition: 'Excellent highways',
-    walkingRequired: 'Light to Moderate',
-    bufferDays: 2,
-    difficulty: 'Low',
-    bestMonths: ['November', 'December', 'January', 'February', 'March'],
-    weatherRisk: 'Low',
-    seniorFriendly: 'High',
-    highlights: [
-      'Coastal and heritage temples',
-      'Excellent road infrastructure',
-      'Wildlife opportunities',
-      'Cultural richness'
-    ],
-    challenges: [
-      'Hot climate in summer',
-      'Long distances between sites',
-      'Limited monsoon travel',
-      'Vegetarian food preference'
-    ]
-  }
-}
+const startingCities = [
+  { value: 'delhi', label: 'Delhi NCR (Karol Bagh)', flight: 'Direct departure hub', rail: 'Direct train / vehicle departure' },
+  { value: 'mumbai', label: 'Mumbai', flight: '2.0 - 2.5 hrs flight to Delhi', rail: 'Rajdhani / Express (16-18 hrs)' },
+  { value: 'bengaluru', label: 'Bengaluru', flight: '2.5 - 3.0 hrs flight to Delhi', rail: 'Express Train (32-34 hrs)' },
+  { value: 'hyderabad', label: 'Hyderabad', flight: '2.0 - 2.5 hrs flight to Delhi', rail: 'Express Train (22-24 hrs)' },
+  { value: 'chennai', label: 'Chennai', flight: '2.5 - 3.0 hrs flight to Delhi', rail: 'Express Train (28-30 hrs)' },
+  { value: 'kolkata', label: 'Kolkata', flight: '2.0 hrs flight to Delhi / Varanasi', rail: 'Rajdhani / Express (17-19 hrs)' }
+]
 
-export default function DistanceRoutePlanner() {
-  const [selectedRoute, setSelectedRoute] = useState('char-dham-yatra')
-  const [startingCity, setStartingCity] = useState('bengaluru')
+export default function DistanceRoutePlanner({ onBack }) {
+  const allTrips = useMemo(() => getAllEnrichedTrips(), [])
+  const [selectedTripSlug, setSelectedTripSlug] = useState(allTrips[0]?.slug || '')
+  const [startingCity, setStartingCity] = useState('delhi')
 
-  const route = routeData[selectedRoute]
+  const currentTrip = useMemo(() => {
+    return allTrips.find(t => t.slug === selectedTripSlug) || allTrips[0]
+  }, [allTrips, selectedTripSlug])
 
-  const startingCities = [
-    { value: 'bengaluru', label: 'Bengaluru', distance: '2,100 km', flight: '2-3 hours' },
-    { value: 'chennai', label: 'Chennai', distance: '2,200 km', flight: '2-3 hours' },
-    { value: 'hyderabad', label: 'Hyderabad', distance: '1,500 km', flight: '2-2.5 hours' },
-    { value: 'mumbai', label: 'Mumbai', distance: '1,400 km', flight: '2-2.5 hours' },
-    { value: 'delhi', label: 'Delhi', distance: '300 km', flight: '1.5 hours' }
-  ]
+  const selectedCityObj = useMemo(() => {
+    return startingCities.find(c => c.value === startingCity) || startingCities[0]
+  }, [startingCity])
 
-  const selectedCity = startingCities.find(city => city.value === startingCity)
+  const waUrl = useMemo(() => {
+    if (!currentTrip) return ''
+    return getWhatsAppInquiryUrl(
+      currentTrip.title,
+      `I am planning the route for *${currentTrip.title}* starting from *${selectedCityObj.label}*. Total circuit distance is ~${currentTrip.totalKm}. Please share road route schedule & pickup timings.`
+    )
+  }, [currentTrip, selectedCityObj])
 
-  const getDifficultyColor = (difficulty) => {
-    switch (difficulty) {
-      case 'Low': return 'text-green-700 bg-green-50 border-green-200'
-      case 'Medium': return 'text-yellow-700 bg-yellow-50 border-yellow-200'
-      case 'High': return 'text-red-700 bg-red-50 border-red-200'
-      default: return 'text-gray-700 bg-gray-50 border-gray-200'
-    }
-  }
-
-  const getSeniorFriendlyColor = (level) => {
-    switch (level) {
-      case 'High': return 'text-green-700 bg-green-50'
-      case 'Medium': return 'text-yellow-700 bg-yellow-50'
-      case 'Low': return 'text-red-700 bg-red-50'
-      default: return 'text-gray-700 bg-gray-50'
-    }
-  }
+  if (!currentTrip) return null
 
   return (
-    <div className="bg-white rounded-2xl border border-[#e8dcc8] shadow-sm p-6 sm:p-10">
-      <div className="mb-8">
-        <span className="text-xs font-bold uppercase tracking-widest text-[#c4522a]">
-          Route Planner
-        </span>
-        <h2 className="text-2xl sm:text-3xl font-bold text-[#081847] mt-1" style={{ fontFamily: 'Cinzel, serif' }}>
-          Distance and Route Planner
+    <div className="max-w-6xl mx-auto">
+      {/* Header */}
+      <div className="text-center mb-8">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#fef2f2] border border-rose-200 text-rose-800 text-xs font-bold uppercase tracking-wider mb-3">
+          <Navigation className="w-4 h-4 text-rose-600" />
+          Pilgrim Route & Gateway Planning Engine
+        </div>
+        <h2 className="text-2xl sm:text-3xl font-bold text-[#081847]" style={{ fontFamily: 'Cinzel, serif' }}>
+          Distance & Route Planner
         </h2>
-        <p className="text-[#60687a] text-sm mt-2">
-          Compare route effort, starting city, gateway, buffer days, walking load, and major travel legs.
+        <p className="text-[#60687a] text-sm max-w-xl mx-auto mt-2">
+          Calculate driving hours, gateway airports, elevation profiles, and transit legs for all {allTrips.length} circuits from major Indian cities.
         </p>
       </div>
 
-      {/* Route Selection */}
-      <div className="grid md:grid-cols-2 gap-6 mb-8">
-        <div>
-          <label className="block text-xs font-bold uppercase text-[#081847] mb-3 tracking-wide">
-            Select Pilgrimage Route
-          </label>
-          <select
-            value={selectedRoute}
-            onChange={(e) => setSelectedRoute(e.target.value)}
-            className="w-full bg-[#fffbf3] border border-[#e8dcc8] rounded-xl px-4 py-3 text-sm font-medium text-[#081847] focus:outline-none focus:border-[#f47c20]"
-          >
-            {Object.entries(routeData).map(([key, route]) => (
-              <option key={key} value={key}>{route.name}</option>
-            ))}
-          </select>
-        </div>
-
-        <div>
-          <label className="block text-xs font-bold uppercase text-[#081847] mb-3 tracking-wide">
-            Starting City
-          </label>
-          <select
-            value={startingCity}
-            onChange={(e) => setStartingCity(e.target.value)}
-            className="w-full bg-[#fffbf3] border border-[#e8dcc8] rounded-xl px-4 py-3 text-sm font-medium text-[#081847] focus:outline-none focus:border-[#f47c20]"
-          >
-            {startingCities.map((city) => (
-              <option key={city.value} value={city.value}>
-                {city.label} ({city.distance} by road)
-              </option>
-            ))}
-          </select>
-        </div>
-      </div>
-
-      {/* Route Summary Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-        <div className="bg-[#fffbf3] border border-[#e8dcc8] rounded-xl p-4">
-          <h3 className="font-bold text-[#081847] text-sm mb-2">Gateway City</h3>
-          <p className="text-[#60687a] text-xs">{route.gateway}</p>
-          <p className="text-[#f47c20] font-bold text-lg mt-1">{selectedCity?.flight}</p>
-          <p className="text-[#60687a] text-xs">flight from {selectedCity?.label}</p>
-        </div>
-
-        <div className="bg-[#fffbf3] border border-[#e8dcc8] rounded-xl p-4">
-          <h3 className="font-bold text-[#081847] text-sm mb-2">Total Circuit</h3>
-          <p className="text-[#f47c20] font-bold text-lg">{route.totalDistance}</p>
-          <p className="text-[#60687a] text-xs">{route.drivingTime} driving</p>
-        </div>
-
-        <div className="bg-[#fffbf3] border border-[#e8dcc8] rounded-xl p-4">
-          <h3 className="font-bold text-[#081847] text-sm mb-2">Difficulty Level</h3>
-          <span className={`inline-flex px-3 py-1 rounded-full text-xs font-bold border ${getDifficultyColor(route.difficulty)}`}>
-            {route.difficulty}
-          </span>
-        </div>
-      </div>
-
-      {/* Detailed Information */}
-      <div className="grid md:grid-cols-2 gap-8">
-        
-        {/* Left Column - Route Details */}
-        <div className="space-y-6">
+      {/* Selectors Bar */}
+      <div className="bg-white/95 border border-[#e8dcc8] rounded-3xl p-6 sm:p-8 shadow-xl mb-8 backdrop-blur-md">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
-            <h3 className="font-bold text-[#081847] mb-3">Route Characteristics</h3>
-            <div className="space-y-3">
-              <div className="flex justify-between items-center py-2 border-b border-[#e8dcc8]">
-                <span className="text-[#60687a] text-sm">Altitude Range</span>
-                <span className="text-[#081847] font-medium text-sm">{route.altitude.min} - {route.altitude.max}</span>
-              </div>
-              <div className="flex justify-between items-center py-2 border-b border-[#e8dcc8]">
-                <span className="text-[#60687a] text-sm">Road Condition</span>
-                <span className="text-[#081847] font-medium text-sm">{route.roadCondition}</span>
-              </div>
-              <div className="flex justify-between items-center py-2 border-b border-[#e8dcc8]">
-                <span className="text-[#60687a] text-sm">Walking Required</span>
-                <span className="text-[#081847] font-medium text-sm">{route.walkingRequired}</span>
-              </div>
-              <div className="flex justify-between items-center py-2 border-b border-[#e8dcc8]">
-                <span className="text-[#60687a] text-sm">Buffer Days</span>
-                <span className="text-[#081847] font-medium text-sm">{route.bufferDays} days</span>
-              </div>
-              <div className="flex justify-between items-center py-2">
-                <span className="text-[#60687a] text-sm">Senior Friendly</span>
-                <span className={`px-2 py-1 rounded text-xs font-bold ${getSeniorFriendlyColor(route.seniorFriendly)}`}>
-                  {route.seniorFriendly}
-                </span>
-              </div>
+            <label className="block text-xs font-bold uppercase text-[#081847] mb-2 tracking-wide">
+              Select Yatra Circuit
+            </label>
+            <select
+              value={selectedTripSlug}
+              onChange={(e) => setSelectedTripSlug(e.target.value)}
+              className="w-full bg-[#fffbf3] border border-[#e8dcc8] rounded-xl px-4 py-3 text-sm font-semibold text-[#081847] focus:outline-none focus:border-[#f47c20]"
+            >
+              {allTrips.map((t) => (
+                <option key={t.slug} value={t.slug}>
+                  {t.title} ({t.duration})
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label className="block text-xs font-bold uppercase text-[#081847] mb-2 tracking-wide">
+              Your Starting City / Origin
+            </label>
+            <select
+              value={startingCity}
+              onChange={(e) => setStartingCity(e.target.value)}
+              className="w-full bg-[#fffbf3] border border-[#e8dcc8] rounded-xl px-4 py-3 text-sm font-semibold text-[#081847] focus:outline-none focus:border-[#f47c20]"
+            >
+              {startingCities.map((c) => (
+                <option key={c.value} value={c.value}>
+                  {c.label}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+      </div>
+
+      {/* Top 3 KPI Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
+        <div className="bg-white border border-[#e8dcc8] rounded-2xl p-5 shadow-sm">
+          <div className="text-xs font-bold uppercase tracking-wider text-[#60687a] mb-1">
+            Gateway Hub & Transit
+          </div>
+          <div className="text-lg font-bold text-[#081847] mb-1" style={{ fontFamily: 'Cinzel, serif' }}>
+            {currentTrip.gatewayCity}
+          </div>
+          <p className="text-xs text-[#f47c20] font-semibold">
+            {selectedCityObj.flight}
+          </p>
+        </div>
+
+        <div className="bg-white border border-[#e8dcc8] rounded-2xl p-5 shadow-sm">
+          <div className="text-xs font-bold uppercase tracking-wider text-[#60687a] mb-1">
+            Circuit Road Distance
+          </div>
+          <div className="text-2xl font-bold text-emerald-700 mb-1">
+            {currentTrip.totalKm}
+          </div>
+          <p className="text-xs text-[#60687a]">
+            Approx. {currentTrip.drivingTime} road driving time
+          </p>
+        </div>
+
+        <div className="bg-white border border-[#e8dcc8] rounded-2xl p-5 shadow-sm">
+          <div className="text-xs font-bold uppercase tracking-wider text-[#60687a] mb-1">
+            Physical Route Load
+          </div>
+          <div className="flex items-center gap-2 mb-1">
+            <span className={`px-3 py-1 rounded-full text-xs font-bold ${
+              currentTrip.difficulty === 'High'
+                ? 'bg-rose-100 text-rose-800 border border-rose-300'
+                : currentTrip.difficulty === 'Moderate' || currentTrip.difficulty === 'Medium'
+                ? 'bg-amber-100 text-amber-800 border border-amber-300'
+                : 'bg-emerald-100 text-emerald-800 border border-emerald-300'
+            }`}>
+              {currentTrip.difficulty} Effort
+            </span>
+            <span className="text-xs text-[#60687a]">
+              Senior: <strong className="text-[#081847]">{currentTrip.seniorScore}</strong>
+            </span>
+          </div>
+          <p className="text-xs text-[#60687a]">
+            Recommended buffer days: <strong>{currentTrip.bufferDays} Day{currentTrip.bufferDays > 1 ? 's' : ''}</strong>
+          </p>
+        </div>
+      </div>
+
+      {/* Detailed Two-Column Breakdown */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+        {/* Left: Road & Terrain Specs */}
+        <div className="bg-white border border-[#e8dcc8] rounded-3xl p-6 shadow-sm space-y-4">
+          <h3 className="font-bold text-[#081847] text-lg pb-3 border-b border-[#e8dcc8]" style={{ fontFamily: 'Cinzel, serif' }}>
+            Route & Terrain Specifications
+          </h3>
+
+          <div className="space-y-3 text-xs">
+            <div className="flex justify-between items-center py-2 border-b border-[#f3ede2]">
+              <span className="text-[#60687a]">Altitude Elevation Range</span>
+              <strong className="text-[#081847]">{currentTrip.altitudeMin} to {currentTrip.altitudeMax}</strong>
+            </div>
+
+            <div className="flex justify-between items-start py-2 border-b border-[#f3ede2]">
+              <span className="text-[#60687a]">Walking / Trek Requirements</span>
+              <span className="text-right max-w-xs font-medium text-[#081847]">{currentTrip.walkingLoad}</span>
+            </div>
+
+            <div className="flex justify-between items-center py-2 border-b border-[#f3ede2]">
+              <span className="text-[#60687a]">Transit Vehicle Deployed</span>
+              <strong className="text-[#081847]">AC Tempo Traveller / Push-back Coach</strong>
+            </div>
+
+            <div className="flex justify-between items-center py-2 border-b border-[#f3ede2]">
+              <span className="text-[#60687a]">Boarding Point in Delhi</span>
+              <strong className="text-[#081847]">Karol Bagh Office / Delhi Airport T3</strong>
+            </div>
+
+            <div className="flex justify-between items-center py-2">
+              <span className="text-[#60687a]">Standard Package Price</span>
+              <strong className="text-emerald-700 text-sm font-bold">{formatINR(currentTrip.cleanPrice)} / person</strong>
             </div>
           </div>
+        </div>
 
-          <div>
-            <h3 className="font-bold text-[#081847] mb-3">Best Travel Months</h3>
-            <div className="flex flex-wrap gap-2">
-              {route.bestMonths.map((month) => (
-                <span key={month} className="px-3 py-1 bg-blue-50 text-blue-700 rounded-full text-xs font-medium">
-                  {month}
-                </span>
-              ))}
+        {/* Right: Key Highlights & Route Guidance */}
+        <div className="bg-white border border-[#e8dcc8] rounded-3xl p-6 shadow-sm space-y-4">
+          <h3 className="font-bold text-[#081847] text-lg pb-3 border-b border-[#e8dcc8]" style={{ fontFamily: 'Cinzel, serif' }}>
+            Major Route Highlights & Darshans
+          </h3>
+
+          <div className="space-y-2.5">
+            {currentTrip.highlights.map((item, idx) => (
+              <div key={idx} className="flex items-start gap-2.5 text-xs text-[#081847]">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5" />
+                <span>{item}</span>
+              </div>
+            ))}
+          </div>
+
+          <div className="pt-4 border-t border-[#e8dcc8]">
+            <div className="p-3.5 rounded-xl bg-[#fffbf3] border border-[#e8dcc8] text-xs text-[#60687a] leading-relaxed">
+              <span className="font-bold text-[#c4522a] block mb-1">Sonia Travels Logistics Note:</span>
+              All long driving legs include pre-vetted rest stops with clean washrooms and hygienic satvik vegetarian eateries. Senior travelers receive front seat priority in Tempo Travellers.
             </div>
           </div>
         </div>
+      </div>
 
-        {/* Right Column - Pros & Cons */}
-        <div className="space-y-6">
-          <div>
-            <h3 className="font-bold text-[#081847] mb-3">Route Highlights</h3>
-            <ul className="space-y-2">
-              {route.highlights.map((highlight, index) => (
-                <li key={index} className="flex items-start gap-2">
-                  <span className="text-green-500 mt-1">✓</span>
-                  <span className="text-[#60687a] text-sm">{highlight}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="font-bold text-[#081847] mb-3">Challenges to Consider</h3>
-            <ul className="space-y-2">
-              {route.challenges.map((challenge, index) => (
-                <li key={index} className="flex items-start gap-2">
-                  <span className="text-orange-500 mt-1">!</span>
-                  <span className="text-[#60687a] text-sm">{challenge}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+      {/* Action Footer */}
+      <div className="bg-gradient-to-r from-[#081847] to-[#142866] text-white rounded-3xl p-6 sm:p-8 flex flex-wrap items-center justify-between gap-4 shadow-xl">
+        <div>
+          <h4 className="text-xl font-bold" style={{ fontFamily: 'Cinzel, serif' }}>
+            Want a tailored departure schedule from {selectedCityObj.label}?
+          </h4>
+          <p className="text-white/80 text-xs sm:text-sm mt-1">
+            Our route planners coordinate connecting flights, airport transfers, and buffer day hotel arrangements.
+          </p>
         </div>
-      </div>
-
-      {/* Action Buttons */}
-      <div className="mt-8 flex flex-col sm:flex-row gap-3 pt-6 border-t border-[#e8dcc8]">
-        <a
-          href={`https://wa.me/918884459994?text=I'd like route details for ${route.name} starting from ${selectedCity?.label}. Please share travel options and current availability.`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex-1 text-center py-3 px-6 rounded-full text-white font-semibold"
-          style={{ background: 'linear-gradient(135deg, #f47c20, #c4522a)' }}
-        >
-          Get Detailed Route Plan
-        </a>
-        <button
-          onClick={() => {
-            setSelectedRoute('char-dham-yatra')
-            setStartingCity('bengaluru')
-          }}
-          className="flex-1 text-center py-3 px-6 rounded-full border border-[#e8dcc8] text-[#081847] font-semibold hover:border-[#f47c20] transition-colors"
-        >
-          Reset Selection
-        </button>
-      </div>
-
-      <div className="mt-6 bg-[#fff3ec] border border-[#f47c20]/30 rounded-xl p-4">
-        <p className="text-[#c4522a] text-sm font-medium mb-2">💡 Planning Tip</p>
-        <p className="text-[#60687a] text-xs leading-relaxed">
-          Route comfort depends on your travel group's fitness level, weather conditions, and available time. 
-          Consider booking helicopter services for high-altitude temples if you have mobility concerns.
-        </p>
+        <div className="flex items-center gap-3">
+          <a
+            href={waUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors"
+          >
+            <MessageCircle className="w-4 h-4" /> Plan Route via WhatsApp
+          </a>
+          <a
+            href={currentTrip.detailUrl || `/trips/${currentTrip.slug}`}
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold border border-white/20 transition-colors"
+          >
+            View Full Itinerary <ArrowRight className="w-3.5 h-3.5" />
+          </a>
+        </div>
       </div>
     </div>
   )

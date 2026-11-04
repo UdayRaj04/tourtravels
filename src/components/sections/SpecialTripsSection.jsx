@@ -19,11 +19,11 @@ const specialTrips = [
   },
   {
     id: 'gujarat',
-    title: 'Delhi Gujarat Yatra',
+    title: 'Gujarat Yatra',
     subtitle: 'Dwarka · Somnath · Girnar',
     image: '/images/hero6cb2.jpg',
     url: '/trips/delhi-gujarat-somnath-dwarka-yatra',
-    badge: '🕉️ Delhi Gujarat Somnath Dwarka',
+    badge: '🕉️ Somnath Dwarka',
   },
   {
     id: 'Delhi-Ayodhya-Varanasi',
@@ -31,7 +31,7 @@ const specialTrips = [
     subtitle: 'Varanasi · Ayodhya · Prayagraj',
     image: '/images/hero3e6e.jpg',
     url: '/trips/delhi-ayodhya-varanasi-yatra',
-    badge: '🚩 Ram Mandir Sangam',
+    badge: '🚩 Ram Sangam',
   },
   {
     id: 'Srinagar-Gulmarg-Pahalgam',
@@ -61,8 +61,7 @@ export default function SpecialTripsSection() {
           </h2>
         </div>
 
-        {/* Compact 5-Card Grid */}
-        // in mobile view show only 4 trips, in desktop view show 5 trips
+        {/* Compact 5-Card Grid in mobile view show only 4 trips, in desktop view show 5 trips */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-4">
           {specialTrips.map((trip) => (
             <Link

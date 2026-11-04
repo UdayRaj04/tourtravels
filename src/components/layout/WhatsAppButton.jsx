@@ -1,5 +1,5 @@
 const WA_URL =
-  'https://wa.me/918882027219?text=Namaste%20Sonia%20Travels%2C%20please%20share%20upcoming%20yatra%20packages%20from%20Delhi.'
+  'https://wa.me/918882027219?text=Namaste%20Sonia%20Travels%2C%20please%20share%20upcoming%20trip%20packages%20.'
 
 export default function WhatsAppButton({ message = 'general', className = '', children, ...params }) {
   const handleClick = () => {

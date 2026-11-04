@@ -163,7 +163,7 @@ export default function HeroSection() {
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#ffad13] opacity-80" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-[#ffad13] shadow-[0_0_8px_#ffad13]" />
           </span>
-          <span>Fixed Departure Pilgrimages · Ex-New Delhi</span>
+          <span>Travel Specialists</span>
         </motion.div>
 
         {/* ── H1 Title with Bebas Neue Font & Radiant Accents ── */}
@@ -300,7 +300,7 @@ export default function HeroSection() {
           </a>
 
           {/* Secondary CTA */}
-          <Link
+          {/* <Link
             to="/trips"
             className="inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-full border border-white/25 bg-white/10 px-8 py-4 text-xs font-bold text-white uppercase tracking-wider backdrop-blur-xl shadow-[0_8px_30px_rgba(0,0,0,0.3)] hover:bg-white/20 hover:border-[#ffad13]/80 hover:scale-105 active:scale-95 transition-all duration-300"
           >
@@ -308,12 +308,12 @@ export default function HeroSection() {
             <svg className="h-4 w-4 text-[#ffad13]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
               <path d="M5 12h14M12 5l7 7-7 7" />
             </svg>
-          </Link>
+          </Link> */}
 
           {/* 3D Explorer Button */}
           <Link
             to="/explore"
-            className="group inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-full border border-[#ffad13]/60 bg-gradient-to-r from-[#ffad13]/20 via-[#081847]/70 to-[#0280f5]/20 px-8 py-4 text-xs font-bold text-[#ffad13] uppercase tracking-wider backdrop-blur-xl shadow-[0_8px_30px_rgba(255,173,19,0.2)] hover:border-[#ffad13] hover:shadow-[0_0_35px_rgba(255,173,19,0.5)] hover:scale-105 active:scale-95 transition-all duration-300"
+            className="group inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-full border border-[#ffad13]/60 bg-gradient-to-r from-[#ffad13]/5 via-[#081847]/70 to-[#0280f5]/20 px-8 py-4 text-xs font-bold text-[#ffad13] uppercase tracking-wider backdrop-blur-xl shadow-[0_8px_30px_rgba(255,173,19,0.2)] hover:border-[#ffad13] hover:shadow-[0_0_35px_rgba(255,173,19,0.5)] hover:scale-105 active:scale-95 transition-all duration-300"
           >
             <span className="text-base transition-transform group-hover:rotate-45 duration-500">🧭</span>
             <span>Explore 3D World</span>

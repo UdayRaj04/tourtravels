@@ -150,25 +150,37 @@ export default function TripDetailPage() {
 
   const GallerySection = () => (
     <div>
-      <h2 className="text-xl font-bold text-[#081847] mb-4" style={{ fontFamily: 'Cinzel, serif' }}>
-        Photo Gallery
-      </h2>
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+      <div className="flex items-center justify-between mb-4">
+        <div>
+          <h2 className="text-xl font-bold text-[#081847]" style={{ fontFamily: 'Cinzel, serif' }}>
+            Photo Gallery
+          </h2>
+          <p className="text-xs text-[#60687a]">Visual moments & highlights from {trip.title} ({details.gallery?.length || 0} Photos)</p>
+        </div>
+      </div>
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5">
         {details.gallery?.map((img, i) => (
           <div
             key={i}
             onClick={() => setSelectedImage(img)}
-            className="group relative h-40 sm:h-52 rounded-2xl overflow-hidden cursor-pointer shadow-md"
+            className="group relative h-40 sm:h-52 rounded-2xl overflow-hidden cursor-pointer shadow-md border border-[#e8dcc8]/60 bg-[#081847]"
           >
             <img
               src={img.src}
               alt={img.alt}
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              loading="lazy"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-80" />
-            <p className="absolute bottom-2 left-3 right-3 text-white text-[11px] font-semibold leading-tight">
-              {img.caption}
-            </p>
+            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent opacity-85 group-hover:opacity-95 transition-opacity" />
+            <div className="absolute bottom-2.5 left-3 right-3">
+              <span className="text-[10px] uppercase font-bold text-[#ffad13] block mb-0.5">Photo {i + 1}</span>
+              <p className="text-white text-[11px] sm:text-xs font-semibold leading-tight line-clamp-2">
+                {img.caption}
+              </p>
+            </div>
+            <div className="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-black/40 backdrop-blur-sm flex items-center justify-center text-white/80 group-hover:text-white group-hover:scale-110 transition-all opacity-0 group-hover:opacity-100">
+              <span className="text-xs">🔍</span>
+            </div>
           </div>
         ))}
       </div>
@@ -295,7 +307,7 @@ export default function TripDetailPage() {
         {/* Background cover image */}
         <div
           className="absolute inset-0 bg-cover bg-center opacity-50 pointer-events-none"
-          style={{ backgroundImage: `url(${trip.image})` }}
+          style={{ backgroundImage: `url(${trip.heroImage || details?.heroImage || trip.image})` }}
         />
         {/* Dark gradient */}
         <div className="absolute inset-0 bg-gradient-to-b from-[#081847]/60 via-[#081847]/80 to-[#081847]" />

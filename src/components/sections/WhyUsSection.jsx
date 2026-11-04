@@ -160,7 +160,7 @@ function InteractivePillarCard({ item, index }) {
 
 export default function WhyUsSection() {
   return (
-    <section className="relative z-20 py-20 lg:py-28 overflow-hidden bg-gradient-to-b from-[#060f2a]/95 via-[#081847]/90 to-[#060f2a]/95 backdrop-blur-2xl text-white border-t border-b border-white/10">
+    <section className="relative z-20 py-20 lg:py-28 overflow-hidden bg-gradient-to-b from-[#060f2a]/60 via-[#081847]/90 to-[#060f2a]/95 backdrop-blur-2xl text-white border-t border-b border-white/10">
       {/* ── Vibrant Organic Ambient Gradient Blobs ── */}
       <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] rounded-full organic-orb-blue blur-[140px] pointer-events-none animate-aura-breath" />
       <div className="absolute bottom-1/4 right-1/4 w-[480px] h-[480px] rounded-full organic-orb-saffron blur-[130px] pointer-events-none animate-aura-breath" style={{ animationDelay: '3.5s' }} />

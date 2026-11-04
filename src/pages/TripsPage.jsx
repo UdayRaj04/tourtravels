@@ -33,19 +33,19 @@ export default function TripsPage() {
       />
       {/* ── Hero banner ── */}
       <section className="relative flex items-end overflow-hidden bg-[#081847]/75 backdrop-blur-md" style={{ minHeight: '60vh' }}>
-        <div className="absolute inset-0 scale-[1.06] opacity-45 pointer-events-none">
+        <div className="absolute inset-0 scale-[1.06] opacity-65 pointer-events-none">
           <img
             src={HERO_IMG}
             alt="Varanasi ghats at dawn"
             className="absolute inset-0 w-full h-full object-cover"
           />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-b from-[#081847]/30 via-[#081847]/60 to-[#081847]/90" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#f47c20]/20 via-[#081847]/60 to-[#081847]/90" />
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-14 pt-10 sm:pt-20 sm:px-8 lg:px-10">
           <div className="mb-8 h-px w-24 origin-left bg-gradient-to-r from-[#f47c20] to-transparent" />
           <p className="text-[#ffad13] text-[0.62rem] font-semibold uppercase tracking-[0.48em]">
-            All pilgrimage packages · From New Delhi
+            All pilgrimage packages
           </p>
           <h1
             className="text-white text-4xl font-normal leading-tight mt-5 sm:text-5xl lg:text-7xl"
@@ -56,7 +56,7 @@ export default function TripsPage() {
           </h1>
           <p className="text-white/80 mt-5 max-w-2xl text-base leading-8">
             Compare circuits, upcoming departure windows, duration, and what each yatra is best suited for.
-            Call our Karol Bagh, New Delhi team for the latest seat availability and detailed inclusions.
+            Contact us for the latest seat availability and detailed inclusions.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a

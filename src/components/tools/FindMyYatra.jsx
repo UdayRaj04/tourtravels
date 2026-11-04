@@ -1,291 +1,359 @@
-import { useState } from 'react'
-import { trips } from '../../data/trips'
+import React, { useState, useMemo } from 'react'
+import { getAllEnrichedTrips, formatINR, getWhatsAppInquiryUrl } from '../../utils/dynamicToolsHelper'
+import { Target, ArrowRight, RotateCcw, CheckCircle2, Calendar, IndianRupee, Sparkles, MessageCircle } from 'lucide-react'
 
 const questions = [
   {
     id: 'duration',
-    question: 'How many days are you available for travel?',
+    title: 'How many days do you have available for your yatra?',
+    subtitle: 'Choose your preferred vacation window from Delhi',
     options: [
-      { value: '3-5', label: '3-5 days', weight: { short: 3, medium: 1, long: 0 } },
-      { value: '6-8', label: '6-8 days', weight: { short: 2, medium: 3, long: 1 } },
-      { value: '9-12', label: '9-12 days', weight: { short: 0, medium: 2, long: 3 } },
-      { value: '13+', label: '13+ days', weight: { short: 0, medium: 1, long: 3 } },
+      { value: 'short', label: '3 to 5 Days', desc: 'Weekend or quick darshan circuit' },
+      { value: 'medium', label: '6 to 8 Days', desc: 'Balanced 1-week family pilgrimage' },
+      { value: 'long', label: '9 to 12 Days', desc: 'Complete pilgrimage & scenic circuit' },
+      { value: 'extended', label: '13+ Days', desc: 'Extended Himalayan or multi-state yatra' }
     ]
   },
   {
     id: 'budget',
-    question: 'What is your approximate budget per person?',
+    title: 'What is your approximate budget per person?',
+    subtitle: 'Includes 3-star hotels, transport & meals',
     options: [
-      { value: 'budget', label: 'Under ₹25,000', weight: { budget: 3, mid: 1, premium: 0 } },
-      { value: 'mid', label: '₹25,000 - ₹40,000', weight: { budget: 2, mid: 3, premium: 1 } },
-      { value: 'premium', label: '₹40,000 - ₹60,000', weight: { budget: 0, mid: 2, premium: 3 } },
-      { value: 'luxury', label: 'Above ₹60,000', weight: { budget: 0, mid: 0, premium: 3 } },
+      { value: 'economy', label: 'Under ₹20,000', desc: 'Best value spiritual yatras' },
+      { value: 'mid', label: '₹20,000 - ₹35,000', desc: 'Most popular standard family packages' },
+      { value: 'premium', label: '₹35,000 - ₹55,000', desc: 'Comprehensive circuits & hill retreats' },
+      { value: 'luxury', label: 'Above ₹55,000', desc: 'VIP darshan, private vehicles & extended tours' }
     ]
   },
   {
-    id: 'interests',
-    question: 'What type of experience interests you most?',
+    id: 'circuit',
+    title: 'Which yatra category or experience calls to you most?',
+    subtitle: 'Filter by our 5 signature pilgrimage circuits',
     options: [
-      { value: 'pilgrimage', label: 'Pilgrimage & Spiritual', weight: { pilgrimage: 3, cultural: 1, adventure: 0, leisure: 0 } },
-      { value: 'cultural', label: 'Cultural & Heritage', weight: { pilgrimage: 1, cultural: 3, adventure: 1, leisure: 1 } },
-      { value: 'adventure', label: 'Adventure & Nature', weight: { pilgrimage: 0, cultural: 1, adventure: 3, leisure: 1 } },
-      { value: 'leisure', label: 'Leisure & Relaxation', weight: { pilgrimage: 0, cultural: 1, adventure: 0, leisure: 3 } },
+      { value: 'Himalayan Yatra', label: 'Himalayan Yatra', desc: 'Kedarnath, Badrinath, Amarnath, Yamunotri' },
+      { value: 'Temple Circuit', label: 'Temple Circuit', desc: 'Ayodhya, Kashi, Prayagraj, Mathura, Gaya, Puri' },
+      { value: 'Heritage Tour', label: 'Heritage Tour', desc: 'Somnath, Dwarka, Statue of Unity, Rajasthan' },
+      { value: 'International Yatra', label: 'International Yatra', desc: 'Pashupatinath, Pokhara, Phewa Lake, Muktinath' },
+      { value: 'Scenic Holiday', label: 'Scenic Holiday', desc: 'Kashmir Valley, Gulmarg, Pahalgam, Meghalaya' }
     ]
   },
   {
-    id: 'difficulty',
-    question: 'How comfortable are you with physical activities?',
+    id: 'mobility',
+    title: 'How would you describe your group\'s walking ability?',
+    subtitle: 'Helps us recommend senior-friendly or active routes',
     options: [
-      { value: 'easy', label: 'Minimal walking, senior-friendly', weight: { easy: 3, moderate: 1, challenging: 0 } },
-      { value: 'moderate', label: 'Some walking and stairs', weight: { easy: 2, moderate: 3, challenging: 1 } },
-      { value: 'challenging', label: 'Long walks, trekking, high altitude', weight: { easy: 0, moderate: 1, challenging: 3 } },
+      { value: 'easy', label: 'Senior Friendly & Minimal Walking', desc: 'Vehicle accessible, flat grounds, e-rickshaw support' },
+      { value: 'moderate', label: 'Moderate Walking & Temple Stairs', desc: 'Can handle stairs and temple courtyards easily' },
+      { value: 'active', label: 'Comfortable with Trekking & Altitude', desc: 'Fit for mountain walks, 10+ km trails or pony tracks' }
     ]
   },
   {
-    id: 'season',
-    question: 'When are you planning to travel?',
+    id: 'travelWindow',
+    title: 'Which time of the year do you prefer to travel?',
+    subtitle: 'We match according to optimal weather and temple portals',
     options: [
-      { value: 'spring', label: 'March - May', weight: { spring: 3, summer: 1, monsoon: 0, winter: 1 } },
-      { value: 'summer', label: 'June - August', weight: { spring: 1, summer: 3, monsoon: 1, winter: 0 } },
-      { value: 'autumn', label: 'September - November', weight: { spring: 2, summer: 1, monsoon: 0, winter: 2 } },
-      { value: 'winter', label: 'December - February', weight: { spring: 1, summer: 0, monsoon: 0, winter: 3 } },
+      { value: 'winter', label: 'October - February (Winter)', desc: 'Pleasant plains, Kashi Dev Deepawali, Gujarat festival' },
+      { value: 'spring', label: 'March - May (Spring & Opening)', desc: 'Nepal, Char Dham portals opening, Kashmir blooms' },
+      { value: 'summer', label: 'June - August (Summer / Monsoon)', desc: 'Summer holiday getaways, Amarnath, Sawan festival' },
+      { value: 'autumn', label: 'September - October (Autumn Clarity)', desc: 'Post-monsoon crystal skies, Char Dham peak clarity' }
     ]
   }
 ]
 
-// Trip scoring logic based on characteristics
-const tripCharacteristics = {
-  'char-dham-yatra': { duration: 'long', budget: 'mid', type: 'pilgrimage', difficulty: 'challenging', season: 'summer' },
-  'nepal-muktinath-premium-charter': { duration: 'medium', budget: 'premium', type: 'pilgrimage', difficulty: 'moderate', season: 'spring' },
-  'nepal-spiritual-circuit': { duration: 'medium', budget: 'mid', type: 'pilgrimage', difficulty: 'moderate', season: 'spring' },
-  'kashi-ayodhya-prayagraj-yatra': { duration: 'short', budget: 'budget', type: 'pilgrimage', difficulty: 'easy', season: 'winter' },
-  'maa-vaishno-devi-darshan': { duration: 'short', budget: 'mid', type: 'pilgrimage', difficulty: 'moderate', season: 'spring' },
-  'kedarnath-badrinath-do-dham-yatra': { duration: 'medium', budget: 'mid', type: 'pilgrimage', difficulty: 'challenging', season: 'summer' },
-  'gujarat-group-tour': { duration: 'medium', budget: 'mid', type: 'cultural', difficulty: 'easy', season: 'winter' },
-  'kashmir-special': { duration: 'medium', budget: 'premium', type: 'leisure', difficulty: 'easy', season: 'summer' },
-  'exclusive-royal-rajasthan': { duration: 'medium', budget: 'premium', type: 'cultural', difficulty: 'easy', season: 'winter' },
-  'assam-meghalaya-tour': { duration: 'medium', budget: 'premium', type: 'adventure', difficulty: 'moderate', season: 'autumn' },
-}
-
-export default function FindMyYatra() {
-  const [currentQuestion, setCurrentQuestion] = useState(0)
+export default function FindMyYatra({ onBack }) {
+  const [currentStep, setCurrentStep] = useState(0)
   const [answers, setAnswers] = useState({})
   const [showResults, setShowResults] = useState(false)
-  const [results, setResults] = useState([])
 
-  const handleAnswer = (questionId, option) => {
-    const newAnswers = { ...answers, [questionId]: option }
-    setAnswers(newAnswers)
+  // Dynamically load all enriched trips
+  const allTrips = useMemo(() => getAllEnrichedTrips(), [])
 
-    if (currentQuestion < questions.length - 1) {
-      setCurrentQuestion(currentQuestion + 1)
+  const handleSelectOption = (questionId, optionValue) => {
+    const updated = { ...answers, [questionId]: optionValue }
+    setAnswers(updated)
+
+    if (currentStep < questions.length - 1) {
+      setCurrentStep(currentStep + 1)
     } else {
-      // Calculate results
-      calculateResults(newAnswers)
+      setShowResults(true)
     }
   }
 
-  const calculateResults = (userAnswers) => {
-    const scores = {}
-    
-    // Initialize scores for all trips
-    trips.forEach(trip => {
-      scores[trip.id] = 0
-    })
+  // Calculate dynamic ranking across all trips
+  const scoredTrips = useMemo(() => {
+    if (!showResults) return []
 
-    // Calculate scores based on answers
-    Object.entries(userAnswers).forEach(([questionId, selectedOption]) => {
-      const question = questions.find(q => q.id === questionId)
-      if (question) {
-        Object.entries(selectedOption.weight || {}).forEach(([characteristic, weight]) => {
-          // Find trips matching this characteristic and add weight
-          Object.entries(tripCharacteristics).forEach(([tripId, tripChar]) => {
-            if (tripChar[questionId] === characteristic || 
-                (questionId === 'interests' && tripChar.type === characteristic)) {
-              scores[tripId] = (scores[tripId] || 0) + weight
-            }
-          })
-        })
+    return allTrips.map((trip) => {
+      let score = 0
+      let maxScore = 50
+
+      // 1. Duration match (up to 15 pts)
+      const days = trip.days
+      const prefDur = answers.duration
+      if (prefDur === 'short' && days <= 5) score += 15
+      else if (prefDur === 'medium' && days >= 5 && days <= 8) score += 15
+      else if (prefDur === 'long' && days >= 9 && days <= 12) score += 15
+      else if (prefDur === 'extended' && days >= 12) score += 15
+      else if (Math.abs(days - (prefDur === 'short' ? 4 : prefDur === 'medium' ? 7 : prefDur === 'long' ? 10 : 13)) <= 2) score += 9
+      else score += 4
+
+      // 2. Budget match (up to 12 pts)
+      const p = trip.cleanPrice
+      const prefBudget = answers.budget
+      if (prefBudget === 'economy' && p <= 22000) score += 12
+      else if (prefBudget === 'mid' && p >= 18000 && p <= 36000) score += 12
+      else if (prefBudget === 'premium' && p >= 32000 && p <= 55000) score += 12
+      else if (prefBudget === 'luxury' && p >= 50000) score += 12
+      else score += 5
+
+      // 3. Category match (up to 15 pts)
+      if (answers.circuit && trip.category === answers.circuit) {
+        score += 15
+      } else {
+        score += 3
       }
-    })
 
-    // Sort trips by score and get top matches
-    const sortedTrips = Object.entries(scores)
-      .map(([tripId, score]) => ({
-        trip: trips.find(t => t.id === tripId),
+      // 4. Mobility / Difficulty match (up to 8 pts)
+      if (answers.mobility === 'easy') {
+        if (trip.difficulty === 'Low') score += 8
+        else if (trip.difficulty === 'Moderate' || trip.difficulty === 'Medium') score += 4
+        else score += 1
+      } else if (answers.mobility === 'moderate') {
+        score += 7
+      } else {
+        if (trip.difficulty === 'High' || trip.circuitType === 'himalayan') score += 8
+        else score += 5
+      }
+
+      const matchPercentage = Math.min(99, Math.max(55, Math.round((score / maxScore) * 100)))
+
+      return {
+        trip,
         score,
-        matchPercentage: Math.round((score / 15) * 100) // Max possible score is ~15
-      }))
-      .filter(result => result.trip && result.score > 0)
-      .sort((a, b) => b.score - a.score)
-      .slice(0, 5)
+        matchPercentage
+      }
+    }).sort((a, b) => b.matchPercentage - a.matchPercentage || b.score - a.score)
+  }, [allTrips, answers, showResults])
 
-    setResults(sortedTrips)
-    setShowResults(true)
-  }
-
-  const resetQuiz = () => {
-    setCurrentQuestion(0)
+  const restartQuiz = () => {
     setAnswers({})
+    setCurrentStep(0)
     setShowResults(false)
-    setResults([])
   }
 
-  const goBack = () => {
-    if (currentQuestion > 0) {
-      setCurrentQuestion(currentQuestion - 1)
-    }
-  }
-
-  if (showResults) {
-    return (
-      <div className="bg-white rounded-2xl border border-[#e8dcc8] shadow-sm p-6 sm:p-10">
-        <div className="text-center mb-8">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#c4522a]">
-            Your Results
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-bold text-[#081847] mt-1" style={{ fontFamily: 'Cinzel, serif' }}>
-            Your Perfect Yatra Matches
-          </h2>
-          <p className="text-[#60687a] text-sm mt-2">
-            Based on your preferences, here are the tours that best match your needs:
-          </p>
-        </div>
-
-        <div className="space-y-4 mb-8">
-          {results.map((result, index) => (
-            <div key={result.trip.id} className="bg-[#fffbf3] border border-[#e8dcc8] rounded-xl p-6">
-              <div className="flex items-start gap-4">
-                <div className="flex-shrink-0">
-                  <span className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold text-white ${
-                    index === 0 ? 'bg-[#f47c20]' : index === 1 ? 'bg-[#c4522a]' : 'bg-[#60687a]'
-                  }`}>
-                    {index + 1}
-                  </span>
-                </div>
-                
-                <div className="flex-1">
-                  <div className="flex items-start justify-between mb-2">
-                    <h3 className="font-bold text-[#081847] text-lg">{result.trip.title}</h3>
-                    <span className={`px-3 py-1 rounded-full text-xs font-bold ${
-                      result.matchPercentage >= 80 ? 'bg-green-100 text-green-700' :
-                      result.matchPercentage >= 60 ? 'bg-yellow-100 text-yellow-700' :
-                      'bg-gray-100 text-gray-600'
-                    }`}>
-                      {result.matchPercentage}% Match
-                    </span>
-                  </div>
-                  
-                  <p className="text-[#60687a] text-sm mb-3">{result.trip.subtitle}</p>
-                  
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    <span className="bg-blue-50 text-blue-700 px-2 py-1 rounded text-xs">
-                      {result.trip.duration}
-                    </span>
-                    <span className="bg-orange-50 text-orange-700 px-2 py-1 rounded text-xs">
-                      {result.trip.price}
-                    </span>
-                    <span className="bg-purple-50 text-purple-700 px-2 py-1 rounded text-xs">
-                      {result.trip.category}
-                    </span>
-                  </div>
-                  
-                  <div className="flex gap-3">
-                    <a
-                      href={result.trip.detailUrl}
-                      className="text-[#f47c20] text-sm font-semibold hover:underline"
-                    >
-                      View Details →
-                    </a>
-                    <a
-                      href={`https://wa.me/918884459994?text=I'm interested in ${result.trip.title} based on my yatra quiz results.`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-green-600 text-sm font-semibold hover:underline"
-                    >
-                      Book Now →
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="text-center">
-          <button
-            onClick={resetQuiz}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-[#e8dcc8] text-[#081847] font-semibold hover:border-[#f47c20] hover:text-[#f47c20] transition-colors"
-          >
-            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z" />
-            </svg>
-            Take Quiz Again
-          </button>
-        </div>
-      </div>
-    )
-  }
-
-  const question = questions[currentQuestion]
-  const progress = ((currentQuestion + 1) / questions.length) * 100
+  const currentQ = questions[currentStep]
 
   return (
-    <div className="bg-white rounded-2xl border border-[#e8dcc8] shadow-sm p-6 sm:p-10">
-      <div className="mb-8">
-        <div className="flex items-center justify-between mb-4">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#c4522a]">
-            Question {currentQuestion + 1} of {questions.length}
-          </span>
-          {currentQuestion > 0 && (
-            <button
-              onClick={goBack}
-              className="text-[#60687a] hover:text-[#081847] text-sm font-medium"
-            >
-              ← Go Back
-            </button>
-          )}
+    <div className="max-w-4xl mx-auto">
+      {/* Header */}
+      <div className="text-center mb-8">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#fff4e5] border border-[#f47c20]/30 text-[#c4522a] text-xs font-bold uppercase tracking-wider mb-3">
+          <Target className="w-4 h-4 text-[#f47c20]" />
+          Smart Pilgrimage Matching Engine
         </div>
-        
-        <div className="w-full bg-[#e8dcc8] rounded-full h-2 mb-6">
-          <div 
-            className="bg-gradient-to-r from-[#f47c20] to-[#c4522a] h-2 rounded-full transition-all duration-500"
-            style={{ width: `${progress}%` }}
-          />
-        </div>
-
-        <h2 className="text-xl sm:text-2xl font-bold text-[#081847] mb-2">
-          {question.question}
+        <h2 className="text-2xl sm:text-3xl font-bold text-[#081847]" style={{ fontFamily: 'Cinzel, serif' }}>
+          Find My Perfect Yatra
         </h2>
-        <p className="text-[#60687a] text-sm">
-          Select the option that best describes your preference:
+        <p className="text-[#60687a] text-sm max-w-xl mx-auto mt-2">
+          Answer 5 quick travel questions. Our algorithm dynamically searches all {allTrips.length} active Sonia Travels circuits to find the best match for your family.
         </p>
       </div>
 
-      <div className="space-y-3">
-        {question.options.map((option, index) => (
-          <button
-            key={index}
-            onClick={() => handleAnswer(question.id, option)}
-            className="w-full text-left p-4 rounded-xl border border-[#e8dcc8] hover:border-[#f47c20] hover:bg-[#fff3ec] transition-all duration-200 group"
-          >
-            <div className="flex items-center justify-between">
-              <span className="text-[#081847] font-medium group-hover:text-[#f47c20]">
-                {option.label}
-              </span>
-              <svg width="16" height="16" className="text-[#60687a] group-hover:text-[#f47c20]" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z" />
-              </svg>
+      {!showResults ? (
+        <div className="bg-white/95 border border-[#e8dcc8] rounded-3xl p-6 sm:p-10 shadow-xl backdrop-blur-md">
+          {/* Progress Bar */}
+          <div className="mb-8">
+            <div className="flex items-center justify-between text-xs font-semibold text-[#60687a] mb-2">
+              <span>Question {currentStep + 1} of {questions.length}</span>
+              <span className="text-[#f47c20]">{Math.round(((currentStep + 1) / questions.length) * 100)}% Completed</span>
             </div>
-          </button>
-        ))}
-      </div>
+            <div className="w-full bg-[#f3ede2] h-2 rounded-full overflow-hidden">
+              <div
+                className="bg-gradient-to-r from-[#f47c20] to-[#c4522a] h-full rounded-full transition-all duration-300"
+                style={{ width: `${((currentStep + 1) / questions.length) * 100}%` }}
+              />
+            </div>
+          </div>
 
-      <div className="mt-8 text-center">
-        <p className="text-xs text-[#60687a]">
-          This quiz helps us recommend the most suitable yatra packages based on your preferences.
-        </p>
-      </div>
+          {/* Question Box */}
+          <div className="mb-8">
+            <h3 className="text-xl sm:text-2xl font-bold text-[#081847] mb-1" style={{ fontFamily: 'Cinzel, serif' }}>
+              {currentQ.title}
+            </h3>
+            <p className="text-xs sm:text-sm text-[#60687a]">
+              {currentQ.subtitle}
+            </p>
+          </div>
+
+          {/* Options Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+            {currentQ.options.map((opt) => {
+              const isSelected = answers[currentQ.id] === opt.value
+              return (
+                <button
+                  key={opt.value}
+                  onClick={() => handleSelectOption(currentQ.id, opt.value)}
+                  className={`p-5 rounded-2xl border text-left transition-all duration-200 group relative ${
+                    isSelected
+                      ? 'bg-gradient-to-br from-[#fff7ed] to-[#fff1e0] border-[#f47c20] shadow-md ring-2 ring-[#f47c20]/20'
+                      : 'bg-white border-[#e8dcc8] hover:border-[#f47c20]/60 hover:bg-[#fffbf6] hover:shadow-sm'
+                  }`}
+                >
+                  <div className="flex items-start justify-between mb-1.5">
+                    <span className="font-bold text-[#081847] group-hover:text-[#c4522a] text-base transition-colors">
+                      {opt.label}
+                    </span>
+                    <span className={`w-5 h-5 rounded-full border flex items-center justify-center text-xs ${
+                      isSelected ? 'border-[#f47c20] bg-[#f47c20] text-white' : 'border-[#d0c4b2]'
+                    }`}>
+                      {isSelected ? '✓' : ''}
+                    </span>
+                  </div>
+                  <p className="text-xs text-[#60687a] leading-relaxed">
+                    {opt.desc}
+                  </p>
+                </button>
+              )
+            })}
+          </div>
+
+          {/* Navigation Controls */}
+          <div className="flex items-center justify-between pt-4 border-t border-[#e8dcc8]">
+            <button
+              onClick={() => setCurrentStep(Math.max(0, currentStep - 1))}
+              disabled={currentStep === 0}
+              className="px-4 py-2 text-xs font-semibold text-[#60687a] hover:text-[#081847] disabled:opacity-30 disabled:pointer-events-none transition-colors"
+            >
+              ← Previous Question
+            </button>
+            <span className="text-xs text-[#9aa0b0]">
+              Click any option above to proceed
+            </span>
+          </div>
+        </div>
+      ) : (
+        /* ── Results View ── */
+        <div className="space-y-8">
+          <div className="bg-gradient-to-br from-[#081847] to-[#142866] text-white p-6 sm:p-8 rounded-3xl shadow-xl flex flex-wrap items-center justify-between gap-6">
+            <div>
+              <div className="inline-flex items-center gap-2 text-[#ffad13] text-xs font-bold uppercase tracking-wider mb-2">
+                <Sparkles className="w-4 h-4" />
+                Algorithm Recommendation
+              </div>
+              <h3 className="text-2xl sm:text-3xl font-bold" style={{ fontFamily: 'Cinzel, serif' }}>
+                Top Matched Pilgrimages
+              </h3>
+              <p className="text-white/80 text-sm mt-1 max-w-xl">
+                We scored all {allTrips.length} active Sonia Travels packages based on your duration, budget, circuit preference, and comfort level.
+              </p>
+            </div>
+            <button
+              onClick={restartQuiz}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold border border-white/20 backdrop-blur-md transition-colors"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              Retake Quiz
+            </button>
+          </div>
+
+          {/* Top 4 Ranked Cards */}
+          <div className="space-y-5">
+            {scoredTrips.slice(0, 4).map(({ trip, matchPercentage }, index) => {
+              const waUrl = getWhatsAppInquiryUrl(
+                trip.title,
+                `I completed the Find My Yatra Quiz with a ${matchPercentage}% match for ${trip.title} (${trip.durationLabel}, ${formatINR(trip.cleanPrice)}).`
+              )
+
+              return (
+                <div
+                  key={trip.id}
+                  className="bg-white border border-[#e8dcc8] rounded-3xl p-6 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col md:flex-row gap-6 items-center"
+                >
+                  {/* Trip Thumbnail */}
+                  <div className="w-full md:w-56 h-44 rounded-2xl overflow-hidden relative flex-shrink-0 bg-slate-100">
+                    <img
+                      src={trip.image}
+                      alt={trip.title}
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute top-3 left-3 bg-[#081847]/85 text-white text-[11px] font-bold px-2.5 py-1 rounded-full backdrop-blur-sm">
+                      Rank #{index + 1}
+                    </div>
+                  </div>
+
+                  {/* Content */}
+                  <div className="flex-1 w-full">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#c4522a] bg-[#fff4e5] px-3 py-1 rounded-full border border-[#f47c20]/20">
+                        {trip.category}
+                      </span>
+                      <div className="flex items-center gap-2">
+                        <span className={`text-xs font-bold px-3 py-1 rounded-full ${
+                          matchPercentage >= 85
+                            ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
+                            : 'bg-amber-100 text-amber-800 border border-amber-300'
+                        }`}>
+                          ⭐ {matchPercentage}% Match
+                        </span>
+                      </div>
+                    </div>
+
+                    <h4 className="text-xl font-bold text-[#081847] mb-1" style={{ fontFamily: 'Cinzel, serif' }}>
+                      {trip.title}
+                    </h4>
+                    <p className="text-xs text-[#60687a] line-clamp-2 mb-3">
+                      {trip.subtitle || trip.description}
+                    </p>
+
+                    {/* Quick Metrics */}
+                    <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-[#081847] mb-4">
+                      <span className="flex items-center gap-1.5 bg-[#fffbf3] px-3 py-1.5 rounded-lg border border-[#e8dcc8]">
+                        <Calendar className="w-3.5 h-3.5 text-[#f47c20]" />
+                        {trip.duration}
+                      </span>
+                      <span className="flex items-center gap-1.5 bg-[#fffbf3] px-3 py-1.5 rounded-lg border border-[#e8dcc8]">
+                        <IndianRupee className="w-3.5 h-3.5 text-emerald-600" />
+                        {formatINR(trip.cleanPrice)} / person
+                      </span>
+                      <span className="bg-[#fffbf3] px-3 py-1.5 rounded-lg border border-[#e8dcc8] text-[#60687a]">
+                        Gateway: <strong className="text-[#081847]">{trip.gatewayCity}</strong>
+                      </span>
+                    </div>
+
+                    {/* CTAs */}
+                    <div className="flex flex-wrap items-center gap-3 pt-3 border-t border-[#e8dcc8]/60">
+                      <a
+                        href={trip.detailUrl || `/trips/${trip.slug}`}
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#081847] hover:bg-[#c4522a] text-white text-xs font-bold transition-colors shadow-sm"
+                      >
+                        Explore Itinerary <ArrowRight className="w-3.5 h-3.5" />
+                      </a>
+                      <a
+                        href={waUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors shadow-sm"
+                      >
+                        <MessageCircle className="w-3.5 h-3.5" /> Book via WhatsApp
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+
+          {/* Fallback button */}
+          <div className="text-center pt-4">
+            <button
+              onClick={onBack}
+              className="text-xs font-bold text-[#c4522a] hover:underline"
+            >
+              ← Back to Tools Dashboard
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

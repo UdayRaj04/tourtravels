@@ -1,422 +1,225 @@
-import React, { useState } from 'react';
-import { Clock, MapPin, Star, Calendar, Users, Plane } from 'lucide-react';
+import React, { useState, useMemo } from 'react'
+import { getAllEnrichedTrips, formatINR, getWhatsAppInquiryUrl } from '../../utils/dynamicToolsHelper'
+import { PREDEFINED_CATEGORIES } from '../../data/trips'
+import { Clock, MapPin, Star, Calendar, Users, IndianRupee, ArrowRight, MessageCircle, CheckCircle2 } from 'lucide-react'
 
-const ItineraryDuration = () => {
-  const [preferences, setPreferences] = useState({
-    destination: 'chardham',
-    travelStyle: 'moderate',
-    groupType: 'family',
-    budget: 'standard',
-    timeAvailable: '7-10'
-  });
+export default function ItineraryDuration({ onBack }) {
+  const allTrips = useMemo(() => getAllEnrichedTrips(), [])
 
-  const [recommendations, setRecommendations] = useState([]);
+  const [selectedDuration, setSelectedDuration] = useState('all')
+  const [selectedCircuit, setSelectedCircuit] = useState('all')
+  const [selectedBudget, setSelectedBudget] = useState('all')
 
-  const destinationOptions = [
-    { value: 'chardham', label: 'Char Dham Yatra' },
-    { value: 'gujarat', label: 'Gujarat Pilgrimage' },
-    { value: 'nepal', label: 'Nepal Yatra' },
-    { value: 'south_india', label: 'South India Temples' },
-    { value: 'rajasthan', label: 'Rajasthan Pilgrimage' }
-  ];
+  const filteredTrips = useMemo(() => {
+    return allTrips.filter((trip) => {
+      // Duration filter
+      if (selectedDuration === '3-5' && (trip.days < 3 || trip.days > 5)) return false
+      if (selectedDuration === '6-8' && (trip.days < 6 || trip.days > 8)) return false
+      if (selectedDuration === '9-12' && (trip.days < 9 || trip.days > 12)) return false
+      if (selectedDuration === '13+' && trip.days < 13) return false
 
-  const travelStyleOptions = [
-    { value: 'relaxed', label: 'Relaxed - Plenty of rest time' },
-    { value: 'moderate', label: 'Moderate - Balanced pace' },
-    { value: 'active', label: 'Active - Full itinerary' }
-  ];
+      // Category filter
+      if (selectedCircuit !== 'all' && trip.category !== selectedCircuit) return false
 
-  const groupTypeOptions = [
-    { value: 'solo', label: 'Solo Traveler' },
-    { value: 'couple', label: 'Couple' },
-    { value: 'family', label: 'Family with Kids' },
-    { value: 'senior', label: 'Senior Citizens Group' },
-    { value: 'friends', label: 'Friends Group' }
-  ];
+      // Budget filter
+      if (selectedBudget === 'under25' && trip.cleanPrice > 25000) return false
+      if (selectedBudget === '25to40' && (trip.cleanPrice < 25000 || trip.cleanPrice > 40000)) return false
+      if (selectedBudget === 'above40' && trip.cleanPrice < 40000) return false
 
-  const budgetOptions = [
-    { value: 'budget', label: 'Budget - Basic comfort' },
-    { value: 'standard', label: 'Standard - Good comfort' },
-    { value: 'premium', label: 'Premium - Luxury experience' }
-  ];
-
-  const timeOptions = [
-    { value: '3-5', label: '3-5 Days' },
-    { value: '6-8', label: '6-8 Days' },
-    { value: '7-10', label: '7-10 Days' },
-    { value: '10-14', label: '10-14 Days' },
-    { value: '15+', label: '15+ Days' }
-  ];
-
-  const itineraryDatabase = {
-    chardham: {
-      '3-5': [],
-      '6-8': [
-        {
-          title: 'Express Char Dham - 6 Days',
-          duration: '6 Days / 5 Nights',
-          suitability: ['active'],
-          highlights: ['All 4 Dhams', 'Helicopter service for 2 dhams', 'Quick temple visits'],
-          price: { budget: 35000, standard: 45000, premium: 65000 },
-          rating: 4.2,
-          difficulty: 'High',
-          bestFor: 'Time-constrained but physically fit travelers'
-        }
-      ],
-      '7-10': [
-        {
-          title: 'Classic Char Dham Yatra - 10 Days',
-          duration: '10 Days / 9 Nights',
-          suitability: ['moderate', 'active'],
-          highlights: ['All 4 Dhams by road', 'Comfortable pace', 'Sightseeing included'],
-          price: { budget: 38000, standard: 48000, premium: 68000 },
-          rating: 4.7,
-          difficulty: 'Medium',
-          bestFor: 'Most pilgrims seeking balanced experience'
-        },
-        {
-          title: 'Comfortable Char Dham - 9 Days',
-          duration: '9 Days / 8 Nights',
-          suitability: ['relaxed', 'moderate'],
-          highlights: ['Senior citizen friendly', 'Medical support', 'Rest days included'],
-          price: { budget: 42000, standard: 52000, premium: 75000 },
-          rating: 4.8,
-          difficulty: 'Low-Medium',
-          bestFor: 'Senior citizens and families'
-        }
-      ],
-      '10-14': [
-        {
-          title: 'Complete Char Dham with Rishikesh - 12 Days',
-          duration: '12 Days / 11 Nights',
-          suitability: ['moderate', 'active', 'relaxed'],
-          highlights: ['All 4 Dhams', 'Rishikesh exploration', 'Ganga Aarti', 'Adventure activities'],
-          price: { budget: 45000, standard: 58000, premium: 85000 },
-          rating: 4.9,
-          difficulty: 'Medium',
-          bestFor: 'Complete spiritual and cultural experience'
-        },
-        {
-          title: 'Luxury Char Dham Experience - 14 Days',
-          duration: '14 Days / 13 Nights',
-          suitability: ['relaxed'],
-          highlights: ['Luxury accommodations', 'Helicopter services', 'Private guides', 'Spa treatments'],
-          price: { budget: 0, standard: 75000, premium: 120000 },
-          rating: 4.9,
-          difficulty: 'Low',
-          bestFor: 'Luxury seekers and VIP experience'
-        }
-      ],
-      '15+': [
-        {
-          title: 'Extended Uttarakhand Pilgrimage - 18 Days',
-          duration: '18 Days / 17 Nights',
-          suitability: ['relaxed', 'moderate'],
-          highlights: ['Char Dham + Hemkund Sahib', 'Valley of Flowers', 'Extended Rishikesh stay'],
-          price: { budget: 55000, standard: 72000, premium: 110000 },
-          rating: 4.8,
-          difficulty: 'Medium-High',
-          bestFor: 'Adventure and nature lovers'
-        }
-      ]
-    },
-    gujarat: {
-      '3-5': [
-        {
-          title: 'Gujarat Highlights - 4 Days',
-          duration: '4 Days / 3 Nights',
-          suitability: ['active'],
-          highlights: ['Dwarka', 'Somnath', 'Quick temple visits'],
-          price: { budget: 18000, standard: 25000, premium: 38000 },
-          rating: 4.3,
-          difficulty: 'Medium',
-          bestFor: 'Quick weekend pilgrimage'
-        }
-      ],
-      '6-8': [
-        {
-          title: 'Classic Gujarat Pilgrimage - 7 Days',
-          duration: '7 Days / 6 Nights',
-          suitability: ['moderate', 'active'],
-          highlights: ['Dwarka', 'Somnath', 'Bet Dwarka', 'Nageshwar', 'Cultural shows'],
-          price: { budget: 25000, standard: 35000, premium: 52000 },
-          rating: 4.6,
-          difficulty: 'Medium',
-          bestFor: 'Most Gujarat pilgrims'
-        }
-      ],
-      '7-10': [
-        {
-          title: 'Complete Gujarat & Rajasthan - 9 Days',
-          duration: '9 Days / 8 Nights',
-          suitability: ['moderate', 'relaxed'],
-          highlights: ['All major Gujarat temples', 'Rajasthan temples', 'Cultural experiences'],
-          price: { budget: 32000, standard: 42000, premium: 65000 },
-          rating: 4.7,
-          difficulty: 'Medium',
-          bestFor: 'Comprehensive western India pilgrimage'
-        }
-      ]
-    },
-    nepal: {
-      '3-5': [
-        {
-          title: 'Nepal Express - 4 Days',
-          duration: '4 Days / 3 Nights',
-          suitability: ['active'],
-          highlights: ['Pashupatinath', 'Muktinath by helicopter', 'Quick temple visits'],
-          price: { budget: 35000, standard: 45000, premium: 65000 },
-          rating: 4.4,
-          difficulty: 'Medium',
-          bestFor: 'Time-constrained travelers'
-        }
-      ],
-      '6-8': [
-        {
-          title: 'Nepal Pilgrimage Classic - 6 Days',
-          duration: '6 Days / 5 Nights',
-          suitability: ['moderate', 'active'],
-          highlights: ['Pashupatinath', 'Muktinath', 'Janakpur', 'Cultural sightseeing'],
-          price: { budget: 42000, standard: 55000, premium: 78000 },
-          rating: 4.6,
-          difficulty: 'Medium',
-          bestFor: 'Complete Nepal pilgrimage experience'
-        }
-      ]
-    }
-  };
-
-  const generateRecommendations = () => {
-    const { destination, travelStyle, groupType, budget, timeAvailable } = preferences;
-    const availableItineraries = itineraryDatabase[destination]?.[timeAvailable] || [];
-    
-    const filtered = availableItineraries.filter(itinerary => {
-      return itinerary.suitability.includes(travelStyle) && 
-             itinerary.price[budget] > 0;
-    });
-
-    setRecommendations(filtered);
-  };
-
-  React.useEffect(() => {
-    generateRecommendations();
-  }, [preferences]);
-
-  const handlePreferenceChange = (key, value) => {
-    setPreferences(prev => ({ ...prev, [key]: value }));
-  };
-
-  const getDifficultyColor = (difficulty) => {
-    switch (difficulty) {
-      case 'Low': return 'text-green-600 bg-green-100';
-      case 'Low-Medium': return 'text-green-600 bg-green-100';
-      case 'Medium': return 'text-yellow-600 bg-yellow-100';
-      case 'Medium-High': return 'text-orange-600 bg-orange-100';
-      case 'High': return 'text-red-600 bg-red-100';
-      default: return 'text-gray-600 bg-gray-100';
-    }
-  };
+      return true
+    })
+  }, [allTrips, selectedDuration, selectedCircuit, selectedBudget])
 
   return (
-    <div className="max-w-6xl mx-auto p-6 bg-white rounded-xl shadow-lg">
-      <div className="mb-8 text-center">
-        <Clock className="w-16 h-16 text-indigo-500 mx-auto mb-4" />
-        <h2 className="text-3xl font-bold text-gray-800 mb-2">Itinerary Duration Planner</h2>
-        <p className="text-gray-600">Find the perfect trip duration based on your preferences</p>
+    <div className="max-w-7xl mx-auto">
+      {/* Header */}
+      <div className="text-center mb-8">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#f3e8ff] border border-purple-200 text-purple-800 text-xs font-bold uppercase tracking-wider mb-3">
+          <Clock className="w-4 h-4 text-purple-600" />
+          Vacation Leave & Duration Finder
+        </div>
+        <h2 className="text-2xl sm:text-3xl font-bold text-[#081847]" style={{ fontFamily: 'Cinzel, serif' }}>
+          Itinerary vs. Duration Finder
+        </h2>
+        <p className="text-[#60687a] text-sm max-w-xl mx-auto mt-2">
+          Find which pilgrimage circuit fits your available vacation leave (weekend 3-5 days, standard 6-8 days, or complete 9-12 days).
+        </p>
       </div>
 
-      {/* Preference Form */}
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-        <div>
-          <label className="block text-lg font-semibold text-gray-700 mb-3 flex items-center">
-            <MapPin className="w-5 h-5 mr-2" />
-            Destination:
-          </label>
-          <select
-            value={preferences.destination}
-            onChange={(e) => handlePreferenceChange('destination', e.target.value)}
-            className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
-          >
-            {destinationOptions.map(option => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
+      {/* Filter Strip */}
+      <div className="bg-white/95 border border-[#e8dcc8] rounded-3xl p-6 mb-8 shadow-xl backdrop-blur-md">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+          {/* Duration Selector */}
+          <div>
+            <label className="block text-xs font-bold uppercase text-[#081847] mb-2 tracking-wide flex items-center gap-1.5">
+              <Clock className="w-3.5 h-3.5 text-[#f47c20]" />
+              Available Vacation Days
+            </label>
+            <select
+              value={selectedDuration}
+              onChange={(e) => setSelectedDuration(e.target.value)}
+              className="w-full bg-[#fffbf3] border border-[#e8dcc8] rounded-xl px-4 py-2.5 text-xs font-semibold text-[#081847] focus:outline-none focus:border-[#f47c20]"
+            >
+              <option value="all">Any Duration ({allTrips.length} Yatras)</option>
+              <option value="3-5">3 to 5 Days (Quick Weekend / Short)</option>
+              <option value="6-8">6 to 8 Days (Standard 1-Week Circuit)</option>
+              <option value="9-12">9 to 12 Days (Grand Pilgrimage)</option>
+              <option value="13+">13+ Days (Complete Comprehensive)</option>
+            </select>
+          </div>
+
+          {/* Category */}
+          <div>
+            <label className="block text-xs font-bold uppercase text-[#081847] mb-2 tracking-wide flex items-center gap-1.5">
+              <MapPin className="w-3.5 h-3.5 text-[#f47c20]" />
+              Yatra Category
+            </label>
+            <select
+              value={selectedCircuit}
+              onChange={(e) => setSelectedCircuit(e.target.value)}
+              className="w-full bg-[#fffbf3] border border-[#e8dcc8] rounded-xl px-4 py-2.5 text-xs font-semibold text-[#081847] focus:outline-none focus:border-[#f47c20]"
+            >
+              <option value="all">All Categories ({allTrips.length} Packages)</option>
+              {PREDEFINED_CATEGORIES.map((cat) => (
+                <option key={cat} value={cat}>{cat}</option>
+              ))}
+            </select>
+          </div>
+
+          {/* Budget Range */}
+          <div>
+            <label className="block text-xs font-bold uppercase text-[#081847] mb-2 tracking-wide flex items-center gap-1.5">
+              <IndianRupee className="w-3.5 h-3.5 text-[#f47c20]" />
+              Price Range Per Person
+            </label>
+            <select
+              value={selectedBudget}
+              onChange={(e) => setSelectedBudget(e.target.value)}
+              className="w-full bg-[#fffbf3] border border-[#e8dcc8] rounded-xl px-4 py-2.5 text-xs font-semibold text-[#081847] focus:outline-none focus:border-[#f47c20]"
+            >
+              <option value="all">All Price Ranges</option>
+              <option value="under25">Under ₹25,000</option>
+              <option value="25to40">₹25,000 to ₹40,000</option>
+              <option value="above40">Above ₹40,000</option>
+            </select>
+          </div>
         </div>
 
-        <div>
-          <label className="block text-lg font-semibold text-gray-700 mb-3 flex items-center">
-            <Clock className="w-5 h-5 mr-2" />
-            Available Time:
-          </label>
-          <select
-            value={preferences.timeAvailable}
-            onChange={(e) => handlePreferenceChange('timeAvailable', e.target.value)}
-            className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
-          >
-            {timeOptions.map(option => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div>
-          <label className="block text-lg font-semibold text-gray-700 mb-3 flex items-center">
-            <Users className="w-5 h-5 mr-2" />
-            Travel Style:
-          </label>
-          <select
-            value={preferences.travelStyle}
-            onChange={(e) => handlePreferenceChange('travelStyle', e.target.value)}
-            className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
-          >
-            {travelStyleOptions.map(option => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div>
-          <label className="block text-lg font-semibold text-gray-700 mb-3 flex items-center">
-            <Users className="w-5 h-5 mr-2" />
-            Group Type:
-          </label>
-          <select
-            value={preferences.groupType}
-            onChange={(e) => handlePreferenceChange('groupType', e.target.value)}
-            className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
-          >
-            {groupTypeOptions.map(option => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div>
-          <label className="block text-lg font-semibold text-gray-700 mb-3">
-            Budget Level:
-          </label>
-          <select
-            value={preferences.budget}
-            onChange={(e) => handlePreferenceChange('budget', e.target.value)}
-            className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
-          >
-            {budgetOptions.map(option => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
+        {/* Counter & Reset */}
+        <div className="flex items-center justify-between pt-4 mt-4 border-t border-[#e8dcc8] text-xs">
+          <span className="font-medium text-[#60687a]">
+            Matching Yatras: <strong className="text-[#081847]">{filteredTrips.length} packages</strong>
+          </span>
+          {(selectedDuration !== 'all' || selectedCircuit !== 'all' || selectedBudget !== 'all') && (
+            <button
+              type="button"
+              onClick={() => { setSelectedDuration('all'); setSelectedCircuit('all'); setSelectedBudget('all') }}
+              className="font-bold text-[#c4522a] hover:underline"
+            >
+              Reset All Filters
+            </button>
+          )}
         </div>
       </div>
 
-      {/* Recommendations */}
-      <div className="mb-8">
-        <h3 className="text-2xl font-bold text-gray-800 mb-6">
-          Recommended Itineraries ({recommendations.length} found)
-        </h3>
+      {/* Trips Grid */}
+      {filteredTrips.length === 0 ? (
+        <div className="bg-white border border-[#e8dcc8] rounded-3xl p-12 text-center">
+          <Clock className="w-12 h-12 text-[#9aa0b0] mx-auto mb-3" />
+          <h3 className="text-lg font-bold text-[#081847]">No Packages Matching Your Duration</h3>
+          <p className="text-xs text-[#60687a] mt-1 max-w-md mx-auto">
+            Try adjusting your vacation day filters or contact our itinerary planners to craft a personalized schedule matching your exact leave dates.
+          </p>
+          <button
+            onClick={() => { setSelectedDuration('all'); setSelectedCircuit('all'); setSelectedBudget('all') }}
+            className="mt-4 px-5 py-2 rounded-xl bg-[#081847] text-white text-xs font-bold"
+          >
+            Show All Yatras
+          </button>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filteredTrips.map((trip) => {
+            const waUrl = getWhatsAppInquiryUrl(
+              trip.title,
+              `I am interested in booking *${trip.title}* (${trip.duration}, ${formatINR(trip.cleanPrice)}). Please check seat availability for my leave dates.`
+            )
 
-        {recommendations.length > 0 ? (
-          <div className="grid lg:grid-cols-2 gap-6">
-            {recommendations.map((itinerary, index) => (
-              <div key={index} className="bg-white border border-gray-200 rounded-xl shadow-md hover:shadow-lg transition-shadow overflow-hidden">
-                <div className="p-6">
-                  <div className="flex justify-between items-start mb-4">
-                    <div>
-                      <h4 className="text-xl font-bold text-gray-800 mb-2">{itinerary.title}</h4>
-                      <div className="flex items-center text-gray-600 text-sm">
-                        <Calendar className="w-4 h-4 mr-1" />
-                        {itinerary.duration}
-                      </div>
+            return (
+              <div
+                key={trip.id}
+                className="bg-white border border-[#e8dcc8] rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
+              >
+                <div>
+                  {/* Image banner */}
+                  <div className="h-48 w-full overflow-hidden relative bg-slate-100">
+                    <img
+                      src={trip.image}
+                      alt={trip.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute top-3 left-3 bg-[#081847]/85 backdrop-blur-sm text-white text-[11px] font-bold px-3 py-1 rounded-full">
+                      {trip.duration}
                     </div>
-                    <div className="flex items-center">
-                      <Star className="w-4 h-4 text-yellow-400 fill-current" />
-                      <span className="ml-1 text-sm font-semibold">{itinerary.rating}</span>
-                    </div>
-                  </div>
-
-                  <div className="mb-4">
-                    <div className={`inline-block px-3 py-1 rounded-full text-sm font-medium ${getDifficultyColor(itinerary.difficulty)}`}>
-                      {itinerary.difficulty} Difficulty
-                    </div>
-                  </div>
-
-                  <div className="mb-4">
-                    <h5 className="font-semibold text-gray-700 mb-2">Highlights:</h5>
-                    <ul className="text-gray-600 text-sm space-y-1">
-                      {itinerary.highlights.map((highlight, idx) => (
-                        <li key={idx} className="flex items-start">
-                          <span className="w-1.5 h-1.5 bg-indigo-500 rounded-full mt-2 mr-2 flex-shrink-0"></span>
-                          {highlight}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="mb-4 p-3 bg-gray-50 rounded-lg">
-                    <div className="flex justify-between items-center">
-                      <span className="text-gray-700 font-medium">Price per person:</span>
-                      <span className="text-2xl font-bold text-indigo-600">
-                        ₹{itinerary.price[preferences.budget].toLocaleString()}
-                      </span>
+                    <div className="absolute top-3 right-3 bg-emerald-600 text-white text-[11px] font-bold px-3 py-1 rounded-full shadow-sm">
+                      {formatINR(trip.cleanPrice)}
                     </div>
                   </div>
 
-                  <div className="mb-4">
-                    <p className="text-sm text-gray-600 italic">
-                      <span className="font-semibold">Best for:</span> {itinerary.bestFor}
+                  {/* Body */}
+                  <div className="p-6">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#c4522a] bg-[#fff4e5] px-2.5 py-0.5 rounded-full border border-[#f47c20]/20 inline-block mb-2">
+                      {trip.category}
+                    </span>
+
+                    <h4 className="text-lg font-bold text-[#081847] group-hover:text-[#c4522a] transition-colors mb-2" style={{ fontFamily: 'Cinzel, serif' }}>
+                      {trip.title}
+                    </h4>
+
+                    <p className="text-xs text-[#60687a] line-clamp-2 mb-4">
+                      {trip.subtitle || trip.description}
                     </p>
-                  </div>
 
-                  <div className="flex gap-3">
-                    <button className="flex-1 bg-indigo-500 text-white px-4 py-2 rounded-lg font-semibold hover:bg-indigo-600 transition-colors">
-                      View Detailed Itinerary
-                    </button>
-                    <button className="flex-1 bg-green-500 text-white px-4 py-2 rounded-lg font-semibold hover:bg-green-600 transition-colors">
-                      Get Quote
-                    </button>
+                    {/* Highlights list */}
+                    <div className="space-y-1.5 mb-4">
+                      {trip.highlights.slice(0, 3).map((item, idx) => (
+                        <div key={idx} className="flex items-start gap-2 text-xs text-[#081847]">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0 mt-0.5" />
+                          <span className="line-clamp-1">{item}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* Quick Specs */}
+                    <div className="pt-3 border-t border-[#e8dcc8]/60 flex items-center justify-between text-xs text-[#60687a]">
+                      <span>Effort: <strong className="text-[#081847]">{trip.difficulty}</strong></span>
+                      <span>Gateway: <strong className="text-[#081847]">{trip.gatewayCity.split('/')[0]}</strong></span>
+                    </div>
                   </div>
                 </div>
+
+                {/* Footer CTAs */}
+                <div className="p-6 pt-0 flex items-center gap-2">
+                  <a
+                    href={waUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition-colors shadow-sm"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5" /> Inquire on WhatsApp
+                  </a>
+                  <a
+                    href={trip.detailUrl || `/trips/${trip.slug}`}
+                    className="inline-flex items-center justify-center py-2.5 px-3 rounded-xl bg-[#fffbf3] hover:bg-[#fff0db] text-[#081847] font-bold text-xs border border-[#e8dcc8] transition-colors"
+                  >
+                    Itinerary <ArrowRight className="w-3 h-3 ml-1" />
+                  </a>
+                </div>
               </div>
-            ))}
-          </div>
-        ) : (
-          <div className="text-center py-12 bg-gray-50 rounded-lg">
-            <Clock className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-            <h4 className="text-xl font-semibold text-gray-600 mb-2">No matching itineraries found</h4>
-            <p className="text-gray-500 mb-4">Try adjusting your preferences or contact our travel experts for custom options</p>
-            <button className="bg-indigo-500 text-white px-6 py-2 rounded-lg font-semibold hover:bg-indigo-600 transition-colors">
-              Contact Travel Expert
-            </button>
-          </div>
-        )}
-      </div>
-
-      {/* Planning Tips */}
-      <div className="bg-blue-50 p-6 rounded-xl border border-blue-200">
-        <h4 className="text-lg font-semibold text-blue-800 mb-3">Duration Planning Tips:</h4>
-        <div className="grid md:grid-cols-2 gap-4 text-blue-700 text-sm">
-          <ul className="space-y-2">
-            <li>• <span className="font-semibold">3-5 Days:</span> Perfect for weekend getaways and express visits</li>
-            <li>• <span className="font-semibold">6-8 Days:</span> Ideal for covering main destinations comfortably</li>
-            <li>• <span className="font-semibold">9-12 Days:</span> Best for comprehensive pilgrimage experience</li>
-          </ul>
-          <ul className="space-y-2">
-            <li>• <span className="font-semibold">13+ Days:</span> Allows for extended exploration and rest</li>
-            <li>• <span className="font-semibold">Senior Citizens:</span> Add 2-3 extra days for comfortable pace</li>
-            <li>• <span className="font-semibold">First-time visitors:</span> Choose longer durations for better experience</li>
-          </ul>
+            )
+          })}
         </div>
-      </div>
+      )}
     </div>
-  );
-};
-
-export default ItineraryDuration;
+  )
+}

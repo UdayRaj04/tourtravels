@@ -10,11 +10,12 @@ import AllYatraPackagesSection from '../components/sections/AllYatraPackagesSect
 import GalleryCarouselSection from '../components/sections/GalleryCarouselSection'
 import ReviewAndTransportMarquee from '../components/sections/ReviewAndTransportMarquee'
 import SpecialTripsSection from '../components/sections/SpecialTripsSection'
+import FAQAndBookingSection from '../components/sections/FAQAndBookingSection'
 import { featuredTrips } from '../data/trips'
 import { upcomingDepartures } from '../data/departures'
 
 const WA_URL =
-  'https://wa.me/918882027219?text=Namaste%20Sonia%20Travels%2C%20please%20share%20upcoming%20yatra%20packages%20from%20Delhi.'
+  'https://wa.me/918882027219?text=Namaste%20Sonia%20Travels%2C%20please%20share%20upcoming%20trip%20packages.'
 const PHONE = '8882027219'
 
 const inclusions = [
@@ -47,24 +48,7 @@ const testimonials = [
   },
 ]
 
-const faqs = [
-  {
-    q: 'What is included in the tour packages?',
-    a: 'All our packages include accommodation, vegetarian meals, AC transportation, temple darshan facilitation, and a personal tour manager. Airport/station transfers are also included.',
-  },
-  {
-    q: 'Are the tours suitable for senior citizens?',
-    a: 'Yes, our tours are designed to be senior-friendly with comfortable accommodations, manageable walking distances, medical support, and a caring tour manager.',
-  },
-  {
-    q: 'How do I book a tour?',
-    a: 'You can book by calling us at +91 88820 27219 or messaging us on WhatsApp. We\'ll help you choose the right package and departure date.',
-  },
-  {
-    q: 'What is your cancellation policy?',
-    a: 'Cancellation charges vary by timing and package. Please contact us for specific terms. We offer flexible rescheduling options when possible.',
-  },
-]
+
 
 function useReveal(ref, delay = 0) {
   useEffect(() => {
@@ -114,7 +98,7 @@ export default function HomePage() {
       <StatsSection />
 
       {/* ── Wave divider ── */}
-      <div className="relative -mb-1 overflow-hidden pointer-events-none" style={{ background: 'transparent' }}>
+      <div className="relative -mb-1 overflow-hidden pointer-events-none" style={{ background: 'linear-gradient(180deg, #ff7700 -20%, #f3f7ff 100%)' }}>
         <svg viewBox="0 0 1440 90" preserveAspectRatio="none" className="block w-full opacity-90" style={{ height: 'clamp(48px, 7vw, 90px)' }}>
           <path d="M0,90 C240,20 480,80 720,40 C960,0 1200,70 1440,30 L1440,90 Z" fill="rgba(255, 251, 243, 0.85)" />
         </svg>
@@ -140,7 +124,7 @@ export default function HomePage() {
       </div>
 
       {/* ── 5. Featured Trips Grid ── */}
-      <section
+      {/* <section
         className="relative pt-16 pb-16 overflow-hidden bg-[#fffbf3]/85 backdrop-blur-md"
       >
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
@@ -173,7 +157,9 @@ export default function HomePage() {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
+      {/* ── 7. ALL YATRA PACKAGES — EVERY SACRED CIRCUIT WE OFFER ── */}
+      <AllYatraPackagesSection />
 
       {/* ── 6. Why Sonia Travels ('A journey of trust and devotion') ── */}
       <WhyUsSection />
@@ -182,7 +168,7 @@ export default function HomePage() {
       <SpecialTripsSection />
 
       {/* ── 7. ALL YATRA PACKAGES — EVERY SACRED CIRCUIT WE OFFER ── */}
-      <AllYatraPackagesSection />
+      {/* <AllYatraPackagesSection /> */}
 
       {/* ── 8. Interactive Photo Gallery Carousel ── */}
       <GalleryCarouselSection />
@@ -222,33 +208,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── 10. FAQ Accordion ── */}
-      <section className="bg-[#f8f8f8]/85 backdrop-blur-md py-16 lg:py-20">
-        <div className="max-w-4xl mx-auto px-5 sm:px-8 lg:px-10">
-          <RevealDiv delay={0} className="text-center mb-12">
-            <h2 className="text-3xl lg:text-4xl font-bold text-[#081847]" style={{ fontFamily: 'Cinzel, serif' }}>
-              Frequently Asked Questions
-            </h2>
-          </RevealDiv>
-          <div className="space-y-4">
-            {faqs.map((faq, i) => (
-              <details
-                key={i}
-                className="bg-white/90 p-6 rounded-2xl border border-[#e8dcc8] group backdrop-blur-sm"
-              >
-                <summary className="font-semibold text-[#081847] cursor-pointer hover:text-[#f47c20] flex items-center justify-between">
-                  {faq.q}
-                  <span className="ml-4 text-[#f47c20] transition-transform group-open:rotate-180">▾</span>
-                </summary>
-                <p className="mt-3 text-[#60687a] leading-relaxed text-sm">{faq.a}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* ── 10. Everything You Need Before You Book (FAQ + WhatsApp Planner) ── */}
+      <FAQAndBookingSection />
 
       {/* ── 11. Bottom CTA Banner ── */}
-      <section
+      {/* <section
         className="py-16 lg:py-20 relative overflow-hidden bg-[#081847]/80 backdrop-blur-md"
       >
         <div className="max-w-4xl mx-auto px-5 sm:px-8 lg:px-10 text-center relative z-10">
@@ -290,7 +254,7 @@ export default function HomePage() {
             </div>
           </RevealDiv>
         </div>
-      </section>
+      </section> */}
     </div>
   )
 }
